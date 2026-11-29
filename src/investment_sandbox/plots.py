@@ -135,7 +135,7 @@ def hurdle(result: Run, year: int, contract_years: int | None = None) -> go.Figu
     labels, cost, caution, expected = [], [], [], []
     for tech in settings.tech_costs:
         for term in (0, years):
-            test = appraise(tech, view, result.caution, exposure(term, tech.life_years))
+            test = appraise(tech, view, result.caution, exposure(term, tech.life_years, tech.wacc))
             labels.append(TECHNOLOGY[tech.technology] if term == 0 else f"with a {years}-year contract")
             cost.append(test.fixed_cost / 1e3)
             caution.append(test.caution_cost / 1e3)

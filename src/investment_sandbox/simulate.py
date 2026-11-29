@@ -78,8 +78,8 @@ class Year:
 
     @property
     def resource_cost(self) -> float:
-        """What supplying the year's electricity used up: fuel, upkeep, capital and unmet demand at the price cap."""
-        return self.running_cost + self.fixed_cost + self.capital_cost + self.unserved_cost
+        """What building and running the system cost in the year: fuel, maintenance and capital."""
+        return self.running_cost + self.fixed_cost + self.capital_cost
 
     @property
     def price_paid(self) -> float:

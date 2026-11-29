@@ -36,7 +36,7 @@ class Contract:
 
 def fixed_sum(tech: TechCost, view: View, caution: float, contract_years: int) -> float:
     """The lowest yearly sum per megawatt at which a firm would build under a contract of this length."""
-    exposed = exposure(contract_years, tech.life_years)
+    exposed = exposure(contract_years, tech.life_years, tech.wacc)
     if exposed == 0:
         return tech.fixed_cost_per_mw_year
     # The firm counts the years after the contract at their certain worth, and the fixed sums make up the rest of the plant's cost

@@ -29,9 +29,12 @@ def certainty_equivalent(payoffs: np.ndarray, weights: np.ndarray, a: float) -> 
     return worst - np.log(float(weights @ np.exp(-a * (payoffs - worst)))) / a
 
 
-def exposure(contract_years: int, life_years: int) -> float:
-    """The share of a plant's life that a contract of this length leaves to the market."""
-    return max(0.0, 1.0 - contract_years / life_years)
+def exposure(contract_years: int, life_years: int, rate: float) -> float:
+    """The share of a plant's value over its life, discounted at its cost of capital, that a contract of this length leaves to the market."""
+    if rate <= 0:
+        return max(0.0, 1.0 - contract_years / life_years)
+    worth = lambda years: 1.0 - (1.0 + rate) ** -years
+    return max(0.0, 1.0 - worth(contract_years) / worth(life_years))
 
 
 @dataclass(frozen=True)
