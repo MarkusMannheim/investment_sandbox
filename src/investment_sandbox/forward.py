@@ -24,7 +24,7 @@ class View:
     """A forecast made in one year, with one entry an outlook in every array."""
 
     year: int
-    target_year: int                    # the nearest year the forecast looks at
+    target_year: int                    # the farthest year the forecast looks at
     futures: tuple[Future, ...]
     weights: np.ndarray
     rents: dict[str, np.ndarray]        # technology -> $ per MW-year above running cost
@@ -103,7 +103,8 @@ def forward_view(units: tuple[Unit, ...], year: int, average_mw: float, settings
         # A plant is judged on the years by which it could be running
         running = [v.rents[tech.technology] for k, v in zip(distances, views) if k >= tech.lead_years]
         rents[tech.technology] = np.mean(running, axis=0)
-    nearest = views[0]
-    return View(year=year, target_year=nearest.target_year, futures=nearest.futures, weights=nearest.weights,
-                rents=rents, unserved_mwh=nearest.unserved_mwh, demand_mwh=nearest.demand_mwh,
-                mean_price=nearest.mean_price)
+    # Unmet demand is read from the farthest year, the one every technology can be built in time for
+    farthest = views[-1]
+    return View(year=year, target_year=farthest.target_year, futures=farthest.futures, weights=farthest.weights,
+                rents=rents, unserved_mwh=farthest.unserved_mwh, demand_mwh=farthest.demand_mwh,
+                mean_price=farthest.mean_price)
