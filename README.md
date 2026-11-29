@@ -52,7 +52,9 @@ pip install -e ".[notebook]"
 jupyter lab notebooks/investment_sandbox.ipynb
 ```
 
-It needs Python 3.11 or later. There is no solver to install and no data to download.
+In VS Code, open the notebook and select the environment you installed into as its kernel.
+
+The model needs Python 3.11 or later. There is no solver to install and no data to download.
 
 ## What to change
 
