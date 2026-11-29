@@ -29,8 +29,8 @@ years_ahead = [3, 6]
 # How strongly the firms dislike risk. Zero is a firm that builds whatever breaks even.
 # One is a coefficient of absolute risk aversion of 1 per $100,000 a megawatt a year
 caution = 1.0
-# One block of new plant, as a share of peak demand, rounded to whole units
-block_fraction_of_peak = 0.05
+# One block of new plant, as a share of peak demand, rounded to a whole megawatt
+block_fraction_of_peak = 0.04
 # A safety stop on the blocks committed in a year, reported if it is ever reached
 max_blocks_per_year = 30
 

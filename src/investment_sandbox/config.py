@@ -78,7 +78,6 @@ class TechCost:
     wacc: float
     lead_years: int
     life_years: int
-    unit_size_mw: float
     duration_h: float | None
 
     @property
@@ -188,7 +187,6 @@ def load_settings(overrides: dict[str, dict[str, Any]] | None = None) -> Setting
             wacc=_num(r, "wacc", 0.07),
             lead_years=int(_num(r, "lead_years", 2)),
             life_years=int(_num(r, "life_years", 25)),
-            unit_size_mw=_num(r, "unit_size_mw", 100.0),
             duration_h=_num(r, "duration_h"),
         )
         for r in read_csv("tech_costs.csv")

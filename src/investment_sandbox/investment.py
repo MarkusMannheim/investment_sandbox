@@ -71,10 +71,9 @@ def appraise(tech: TechCost, view: View, caution: float, exposed: float = 1.0) -
     return Test(tech.technology, tech.fixed_cost_per_mw_year, expected, ce, exposed)
 
 
-def block_mw(tech: TechCost, peak_mw: float, settings: Settings) -> float:
-    """One block of a technology, in MW: a share of peak demand in whole units."""
-    wanted = float(settings.investment["block_fraction_of_peak"]) * peak_mw
-    return max(1, round(wanted / tech.unit_size_mw)) * tech.unit_size_mw
+def block_mw(peak_mw: float, settings: Settings) -> float:
+    """One block of new plant, in whole megawatts: a share of peak demand."""
+    return float(max(1, round(float(settings.investment["block_fraction_of_peak"]) * peak_mw)))
 
 
 def new_unit(tech: TechCost, name: str, mw: float, year: int) -> Unit:
@@ -127,7 +126,7 @@ def decide(units: tuple[Unit, ...], year: int, average_mw: float, peak_mw: float
             break
         best = max(passing, key=lambda t: t.surplus)
         tech = settings.tech(best.technology)
-        unit = new_unit(tech, f"{tech.technology}_{year}_{len(builds) + 1}", block_mw(tech, peak_mw, settings), year)
+        unit = new_unit(tech, f"{tech.technology}_{year}_{len(builds) + 1}", block_mw(peak_mw, settings), year)
         builds.append(Build(unit, best, year))
         units = units + (unit,)
         view = forward_view(units, year, average_mw, settings, weather, pace_mw, arriving)

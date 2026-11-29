@@ -14,12 +14,12 @@ The table compares three runs on the same demand and weather: firms with no caut
 
 | | No caution | Caution | Caution and tender |
 | --- | --- | --- | --- |
-| Unmet demand (GWh) | 4.8 | 220.5 | 6.6 |
-| Years with unmet demand (of 20) | 2 | 15 | 2 |
-| Average price paid ($/MWh) | 110 | 159 | 111 |
-| Consumers' bill ($bn) | 162.2 | 239.4 | 163.9 |
-| Cost of the tender's contracts during the run ($bn) | 0 | 0 | 28.2 |
-| Resource cost ($bn) | 141.2 | 145.3 | 141.8 |
+| Unmet demand (GWh) | 5.2 | 258.5 | 7.9 |
+| Years with unmet demand (of 20) | 3 | 14 | 2 |
+| Average price paid ($/MWh) | 112 | 161 | 111 |
+| Consumers' bill ($bn) | 165.6 | 243.2 | 163.2 |
+| Cost of the tender's contracts during the run ($bn) | 0 | 0 | 29.7 |
+| Resource cost ($bn) | 140.9 | 146.8 | 141.6 |
 
 Caution leaves demand unmet and raises what consumers pay, while the system costs about the same to build and run. The tender closes most of the gap, at a cost to the government that runs it.
 

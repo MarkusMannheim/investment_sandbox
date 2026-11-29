@@ -61,7 +61,7 @@ def hold(units: tuple[Unit, ...], year: int, average_mw: float, peak_mw: float, 
         best = None
         for tech in bidders:
             name = f"tender_{tech.technology}_{year}_{len(bought) + 1}"
-            unit = new_unit(tech, name, block_mw(tech, peak_mw, settings), year)
+            unit = new_unit(tech, name, block_mw(peak_mw, settings), year)
             after = forward_view(units + (unit,), year, average_mw, settings, weather, pace_mw, arriving)
             removed = (view.expected_unserved_mwh - after.expected_unserved_mwh) / unit.capacity_mw
             if removed <= 0:
