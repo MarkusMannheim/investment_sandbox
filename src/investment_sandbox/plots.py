@@ -31,8 +31,9 @@ def _finish(fig: go.Figure, height: int, unit: str, rows: int = 1) -> go.Figure:
 
 
 def _panels(runs: dict[str, Run]) -> go.Figure:
-    """One panel a run, stacked down the page so that it reads on a phone."""
-    fig = make_subplots(rows=len(runs), cols=1, shared_xaxes=True, vertical_spacing=0.1 / len(runs) + 0.04,
+    """One panel a run on a shared value axis, stacked down the page so that it reads on a phone."""
+    fig = make_subplots(rows=len(runs), cols=1, shared_xaxes=True, shared_yaxes="all",
+                        vertical_spacing=0.1 / len(runs) + 0.04,
                         subplot_titles=[CASE.get(name, name) for name in runs])
     fig.update_annotations(font_size=13, x=0, xanchor="left")
     return fig

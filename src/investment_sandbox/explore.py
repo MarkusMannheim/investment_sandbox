@@ -12,12 +12,12 @@ CASE = {"risk_neutral": "No caution", "cautious": "Caution", "tender": "Caution 
 TECHNOLOGY = {"coal": "Coal", "ccgt": "Combined cycle gas", "ocgt": "Gas peakers", "wind": "Wind",
               "solar": "Solar", "battery_4h": "Four-hour batteries", "battery_8h": "Eight-hour batteries",
               "demand_response": "Demand response"}
-HEADLINE = {"unserved_gwh": "Unmet demand, GWh", "price_paid": "Average price paid, $/MWh",
-            "cap_hours": "Hours at the price cap", "bill_bn": "The bill, $bn",
-            "underwriting_bn": "Underwriting paid in the run, $bn",
-            "expected_underwriting_bn": "Underwriting expected over the contracts' terms, $bn",
-            "resource_cost_bn": "Resource cost, $bn",
-            "built_mw": "Committed by firms, MW", "bought_mw": "Bought by tender, MW"}
+HEADLINE = {"unserved_gwh": "Unmet demand (GWh)", "price_paid": "Average price paid ($/MWh)",
+            "cap_hours": "Hours at the price cap", "bill_bn": "The bill ($bn)",
+            "underwriting_bn": "Underwriting paid in the run ($bn)",
+            "expected_underwriting_bn": "Underwriting expected over the contracts' terms ($bn)",
+            "resource_cost_bn": "Resource cost ($bn)",
+            "built_mw": "Committed by firms (MW)", "bought_mw": "Bought by tender (MW)"}
 
 
 def summary(result: Run) -> dict[str, float]:
@@ -46,7 +46,7 @@ def headline(runs: dict[str, Run]) -> dict[str, dict[str, float]]:
         numbers = summary(result)
         column = {label: numbers[key] for key, label in HEADLINE.items()}
         for tech in result.settings.tech_costs:
-            column[f"{TECHNOLOGY[tech.technology]} committed, MW"] = numbers[f"{tech.technology}_mw"]
+            column[f"{TECHNOLOGY[tech.technology]} committed (MW)"] = numbers[f"{tech.technology}_mw"]
         out[CASE.get(name, name)] = column
     return out
 
