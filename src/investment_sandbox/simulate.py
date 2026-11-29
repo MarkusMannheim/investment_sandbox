@@ -212,13 +212,14 @@ def run(settings: Settings, seed: int = 1, caution: float | None = None, tender:
 
         peak = float(demand.max())
         recent = pace(decided)
-        decision = decide(units, year, average, peak, settings, weather, caution, recent)
+        arriving = the_draw.growth.annual_growth
+        decision = decide(units, year, average, peak, settings, weather, caution, recent, arriving)
         units = units + tuple(b.unit for b in decision.builds)
         awards, tender_stopped = [], False
         if tender:
             # The tender is held after the firms decide, so it buys only what they leave short
             awards, tender_stopped = hold(units, year, average, peak, decision.last_view, settings,
-                                          weather, caution, recent)
+                                          weather, caution, recent, arriving)
             units = units + tuple(c.unit for c in awards)
             result.contracts += awards
 

@@ -108,11 +108,11 @@ class Decision:
 
 def decide(units: tuple[Unit, ...], year: int, average_mw: float, peak_mw: float, settings: Settings,
            weather: Weather, caution: float | None = None,
-           pace_mw: dict[str, float] | None = None) -> Decision:
+           pace_mw: dict[str, float] | None = None, arriving: float | None = None) -> Decision:
     """Commit one block at a time of the technology furthest past its hurdle, rebuilding the forecast after each, until nothing clears."""
     caution = float(settings.investment["caution"]) if caution is None else float(caution)
     limit = int(settings.investment["max_blocks_per_year"])
-    first_view = view = forward_view(units, year, average_mw, settings, weather, pace_mw)
+    first_view = view = forward_view(units, year, average_mw, settings, weather, pace_mw, arriving)
     first_tests: list[Test] = []
     builds: list[Build] = []
     stopped = False
@@ -130,5 +130,5 @@ def decide(units: tuple[Unit, ...], year: int, average_mw: float, peak_mw: float
         unit = new_unit(tech, f"{tech.technology}_{year}_{len(builds) + 1}", block_mw(tech, peak_mw, settings), year)
         builds.append(Build(unit, best, year))
         units = units + (unit,)
-        view = forward_view(units, year, average_mw, settings, weather, pace_mw)
+        view = forward_view(units, year, average_mw, settings, weather, pace_mw, arriving)
     return Decision(builds, first_view, view, first_tests, stopped)

@@ -58,8 +58,15 @@ def anticipated_entry(pace_mw: dict[str, float], year: int, ahead: int, settings
     return tuple(out)
 
 
+def outlook_growth(settings: Settings, arriving: float | None = None) -> list[float]:
+    """Each demand outlook's growth rate, with the paths' spread centred on the growth that is arriving."""
+    rates = [path.annual_growth for path in settings.growth]
+    shift = 0.0 if arriving is None else arriving - float(np.median(rates))
+    return [rate + shift for rate in rates]
+
+
 def one_year(units: tuple[Unit, ...], year: int, ahead: int, average_mw: float, settings: Settings,
-             weather: Weather, pace_mw: dict[str, float] | None = None) -> View:
+             weather: Weather, pace_mw: dict[str, float] | None = None, arriving: float | None = None) -> View:
     """Dispatch one year ahead in every outlook and work out what a megawatt of each technology would earn in it."""
     target = year + ahead
     fleet = units + anticipated_entry(pace_mw or {}, year, ahead, settings)
@@ -71,10 +78,10 @@ def one_year(units: tuple[Unit, ...], year: int, ahead: int, average_mw: float, 
     stack = build_stack(fleet, target, settings)
     futures, rents = [], {t.technology: [] for t in settings.tech_costs}
     unserved, energy, mean_price = [], [], []
-    for path in settings.growth:
-        average = average_mw * (1.0 + path.annual_growth) ** ahead
+    for path, growth in zip(settings.growth, outlook_growth(settings, arriving)):
+        average = average_mw * (1.0 + growth) ** ahead
         for w, weather_year in enumerate(weather.years):
-            futures.append(Future(path.path, path.annual_growth, weather_year, path.weight / len(weather)))
+            futures.append(Future(path.path, growth, weather_year, path.weight / len(weather)))
             demand = demand_mw(weather.demand_shape[w], average)
             result = dispatch_year(stack, demand, weather.wind_cf[w], weather.solar_cf[w], settings)
             stored = battery_income_per_mw(result, stack)
@@ -94,10 +101,10 @@ def one_year(units: tuple[Unit, ...], year: int, ahead: int, average_mw: float, 
 
 
 def forward_view(units: tuple[Unit, ...], year: int, average_mw: float, settings: Settings, weather: Weather,
-                 pace_mw: dict[str, float] | None = None) -> View:
+                 pace_mw: dict[str, float] | None = None, arriving: float | None = None) -> View:
     """Forecast each year ahead that the settings name and average what each technology would earn across them."""
     distances = [int(k) for k in settings.forward["years_ahead"]]
-    views = [one_year(units, year, k, average_mw, settings, weather, pace_mw) for k in distances]
+    views = [one_year(units, year, k, average_mw, settings, weather, pace_mw, arriving) for k in distances]
     rents = {}
     for tech in settings.tech_costs:
         # A plant is judged on the years by which it could be running

@@ -46,7 +46,7 @@ def fixed_sum(tech: TechCost, view: View, caution: float, contract_years: int) -
 
 def hold(units: tuple[Unit, ...], year: int, average_mw: float, peak_mw: float, view: View,
          settings: Settings, weather: Weather, caution: float,
-         pace_mw: dict[str, float] | None = None) -> tuple[list[Contract], bool]:
+         pace_mw: dict[str, float] | None = None, arriving: float | None = None) -> tuple[list[Contract], bool]:
     """Buy blocks of plant, cheapest for consumers first, until the forecast's unmet demand is back at the reliability standard."""
     standard = float(settings.tender["reliability_standard"])
     limit = int(settings.investment["max_blocks_per_year"])
@@ -62,7 +62,7 @@ def hold(units: tuple[Unit, ...], year: int, average_mw: float, peak_mw: float, 
         for tech in bidders:
             name = f"tender_{tech.technology}_{year}_{len(bought) + 1}"
             unit = new_unit(tech, name, block_mw(tech, peak_mw, settings), year)
-            after = forward_view(units + (unit,), year, average_mw, settings, weather, pace_mw)
+            after = forward_view(units + (unit,), year, average_mw, settings, weather, pace_mw, arriving)
             removed = (view.expected_unserved_mwh - after.expected_unserved_mwh) / unit.capacity_mw
             if removed <= 0:
                 continue
