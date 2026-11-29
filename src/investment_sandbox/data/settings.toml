@@ -22,8 +22,8 @@ day_start_hour = 7
 
 [forward]
 # The years ahead that the forecast looks at. A firm averages what a plant would earn
-# across them, and the tender reads the nearest
-years_ahead = [4, 8]
+# across those by which the plant could be running, and the tender reads the farthest
+years_ahead = [3, 6]
 
 [investment]
 # How strongly the firms dislike risk. Zero is a firm that builds whatever breaks even.
