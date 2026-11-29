@@ -60,6 +60,7 @@ class Year:
     generation_mwh: dict[str, float]
     income: dict[str, float]        # each plant's income above its running cost
     view: View                      # the forecast before anything was committed
+    last_view: View                 # the forecast after the firms committed, before any tender
     first_tests: list[Test]
     builds: list[Build]             # committed by the firms
     awards: list[Contract]          # bought by the tender
@@ -232,7 +233,8 @@ def run(settings: Settings, seed: int = 1, caution: float | None = None, tender:
             unserved_mwh=dispatched.unserved_mwh,
             capacity_mw=capacity_by_technology(units, year),
             generation_mwh=generation_by_technology(dispatched, stack),
-            income=income, view=decision.first_view, first_tests=decision.first_tests,
+            income=income, view=decision.first_view, last_view=decision.last_view,
+            first_tests=decision.first_tests,
             builds=decision.builds, awards=awards, stopped=decision.stopped or tender_stopped,
             energy_cost=float((dispatched.price * served).sum()),
             unserved_cost=dispatched.unserved_mwh * cap,

@@ -42,39 +42,42 @@ def _panels(runs: dict[str, Run]) -> go.Figure:
     return fig
 
 
-def _stacked(runs: dict[str, Run], pick, unit: str, scale: float = 1.0) -> go.Figure:
+def _stacked(runs: dict[str, Run], picks: dict, unit: str, scale: float = 1.0) -> go.Figure:
     """Stacked bars by technology and year, one panel a run, with buttons for the differences between runs."""
     fig = _panels(runs)
     names = list(runs)
     years = [y.year for y in runs[names[0]].years]
-    values = {name: {tech: [pick(y).get(tech, 0.0) / scale for y in result.years] for tech in ORDER}
-              for name, result in runs.items()}
+    values = {name: {(tech, hatch): [pick(y).get(tech, 0.0) / scale for y in result.years]
+                     for tech in ORDER for hatch, pick in picks.items()} for name, result in runs.items()}
     panels = {EACH_RUN: [values[name] for name in names]}
     titles = {EACH_RUN: [CASE.get(name, name) for name in names]}
     if len(names) > 2:
         # Each run less the one before it, then the last less the first
         pairs = [*zip(names[1:], names), (names[-1], names[0])]
-        panels[DIFFERENCES] = [{tech: [a - b for a, b in zip(values[later][tech], values[earlier][tech])]
-                                for tech in ORDER} for later, earlier in pairs]
+        panels[DIFFERENCES] = [{key: [a - b for a, b in zip(values[later][key], values[earlier][key])]
+                                for key in values[later]} for later, earlier in pairs]
         titles[DIFFERENCES] = [f"{CASE.get(later, later)} minus {CASE.get(earlier, earlier).lower()}"
                                for later, earlier in pairs]
     for view, rows in panels.items():
         shown: set[str] = set()
-        for row, by_tech in enumerate(rows, start=1):
-            for tech in ORDER:
-                if not any(by_tech[tech]):
+        for row, bars in enumerate(rows, start=1):
+            for (tech, hatch), series in bars.items():
+                if not any(series):
                     continue
-                fig.add_trace(go.Bar(x=years, y=by_tech[tech], name=TECHNOLOGY[tech], marker_color=COLOUR[tech],
-                                     legendgroup=f"{view} {tech}", showlegend=tech not in shown, meta=view,
-                                     visible=view == EACH_RUN,
+                fig.add_trace(go.Bar(x=years, y=series, name=TECHNOLOGY[tech], legendgroup=f"{view} {tech}",
+                                     marker=dict(color=COLOUR[tech], pattern_shape=hatch, pattern_fgcolor="white"),
+                                     showlegend=tech not in shown, meta=view, visible=view == EACH_RUN,
                                      hovertemplate="%{y:,.0f}" if view == EACH_RUN else "%{y:+,.0f}"),
                               row=row, col=1)
                 shown.add(tech)
+    if "/" in picks and any(result.contracts for result in runs.values()):
+        fig.add_trace(go.Bar(x=[None], y=[None], name="Hatched: bought by tender",
+                             marker=dict(color=MUTED, pattern_shape="/", pattern_fgcolor="white")), row=1, col=1)
     fig.update_layout(barmode="relative")
     _finish(fig, PANEL_HEIGHT * len(runs) + 110, unit, len(runs))
     if DIFFERENCES in panels:
         buttons = [dict(label=view, method="update",
-                        args=[{"visible": [trace.meta == view for trace in fig.data]},
+                        args=[{"visible": [trace.meta in (view, None) for trace in fig.data]},
                               {f"annotations[{i}].text": text for i, text in enumerate(titles[view])}])
                    for view in panels]
         fig.update_layout(updatemenus=[dict(type="buttons", direction="right", buttons=buttons, showactive=True,
@@ -85,34 +88,17 @@ def _stacked(runs: dict[str, Run], pick, unit: str, scale: float = 1.0) -> go.Fi
 
 def capacity(runs: dict[str, Run]) -> go.Figure:
     """Plant in service each year, by technology."""
-    return _stacked(runs, lambda y: y.capacity_mw, "MW in service")
+    return _stacked(runs, {"": lambda y: y.capacity_mw}, "MW in service")
 
 
 def generation(runs: dict[str, Run]) -> go.Figure:
     """Energy supplied each year, by technology."""
-    return _stacked(runs, lambda y: y.generation_mwh, "GWh supplied", scale=1e3)
+    return _stacked(runs, {"": lambda y: y.generation_mwh}, "GWh supplied", scale=1e3)
 
 
 def committed(runs: dict[str, Run]) -> go.Figure:
     """Megawatts committed each year by technology, with plant bought by tender hatched."""
-    fig = _panels(runs)
-    shown: set[str] = set()
-    for row, result in enumerate(runs.values(), start=1):
-        years = [y.year for y in result.years]
-        for tech in ORDER:
-            for pick, hatch in ((lambda y: y.built_mw, ""), (lambda y: y.bought_mw, "/")):
-                values = [pick(y).get(tech, 0.0) for y in result.years]
-                if not any(values):
-                    continue
-                fig.add_trace(go.Bar(x=years, y=values, name=TECHNOLOGY[tech], legendgroup=tech,
-                                     marker=dict(color=COLOUR[tech], pattern_shape=hatch, pattern_fgcolor="white"),
-                                     showlegend=tech not in shown, hovertemplate="%{y:,.0f}"), row=row, col=1)
-                shown.add(tech)
-    if any(result.contracts for result in runs.values()):
-        fig.add_trace(go.Bar(x=[None], y=[None], name="Hatched: bought by tender",
-                             marker=dict(color=MUTED, pattern_shape="/", pattern_fgcolor="white")), row=1, col=1)
-    fig.update_layout(barmode="stack")
-    return _finish(fig, PANEL_HEIGHT * len(runs) + 80, "MW committed", len(runs))
+    return _stacked(runs, {"": lambda y: y.built_mw, "/": lambda y: y.bought_mw}, "MW committed")
 
 
 def prices(runs: dict[str, Run]) -> go.Figure:
@@ -154,14 +140,14 @@ def costs(runs: dict[str, Run]) -> go.Figure:
 
 
 def hurdle(result: Run, year: int | None = None, contract_years: int | None = None) -> go.Figure:
-    """Each technology's hurdle with and without a contract, against expected income, with a slider for the year."""
+    """Each technology's hurdle after the firms have built, with and without a contract, with a slider for the year."""
     settings = result.settings
     term = int(settings.tender["contract_years"]) if contract_years is None else contract_years
     labels = [TECHNOLOGY[tech.technology] if length == 0 else f"with a {term}-year contract"
               for tech in settings.tech_costs for length in (0, term)]
     by_year = {}
     for y in result.years:
-        tests = [appraise(tech, y.view, result.caution, exposure(length, tech.life_years, tech.wacc))
+        tests = [appraise(tech, y.last_view, result.caution, exposure(length, tech.life_years, tech.wacc))
                  for tech in settings.tech_costs for length in (0, term)]
         by_year[y.year] = [[getattr(test, field) / 1e3 for test in tests]
                            for field in ("fixed_cost", "caution_cost", "expected")]
@@ -186,6 +172,8 @@ def hurdle(result: Run, year: int | None = None, contract_years: int | None = No
         currentvalue=dict(prefix="Forecast made in ", font=dict(size=13, color=INK)),
         bgcolor="white", activebgcolor=MUTED, bordercolor=GRID, tickcolor=MUTED, font=dict(color=MUTED))])
     fig.update_yaxes(autorange="reversed", title_text=None, tickvals=rows, ticktext=labels, zeroline=False)
+    # One range for every year, so that the bars can be compared as the slider moves
+    longest = max(max(a + b, c) for series in by_year.values() for a, b, c in zip(*series))
     fig.update_xaxes(title_text="$ thousand per megawatt a year", title_font_color=MUTED, tickformat=",",
-                     rangemode="nonnegative")
+                     range=[0, 1.05 * longest])
     return fig
