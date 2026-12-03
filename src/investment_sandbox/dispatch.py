@@ -11,7 +11,7 @@ from .config import Settings, TechCost, Unit
 
 @dataclass(frozen=True)
 class Stack:
-    """The merit order for one fleet state: thermal rows, then demand response."""
+    """One fleet state's rows, plant then demand response, with the order they are dispatched in."""
 
     thermal: tuple[Unit, ...]
     available_mw: np.ndarray        # thermal rows then demand-response rungs
@@ -24,6 +24,7 @@ class Stack:
     wind_units: tuple[Unit, ...]
     solar_units: tuple[Unit, ...]
     battery_units: tuple[Unit, ...]
+    order: np.ndarray               # the rows in the order they are dispatched
 
 
 def build_stack(units: tuple[Unit, ...], year: int, settings: Settings) -> Stack:
@@ -37,12 +38,14 @@ def build_stack(units: tuple[Unit, ...], year: int, settings: Settings) -> Stack
                    for hours in sorted({u.duration_h for u in stores}))
     available = [u.available_mw for u in thermal] + [t.capacity_mw for t in settings.dsr]
     offer = [u.srmc_per_mwh for u in thermal] + [t.price_per_mwh for t in settings.dsr]
+    # A stable sort keeps plant ahead of demand response at one price
+    order = np.argsort(np.array(offer, dtype=float), kind="stable")
     return Stack(
         thermal=tuple(thermal), available_mw=np.array(available, dtype=float),
         offer=np.array(offer, dtype=float), thermal_rows=len(thermal),
         wind_mw=sum(u.capacity_mw for u in wind), solar_mw=sum(u.capacity_mw for u in solar),
         battery_mw=sum(mw for _, mw in groups), battery_groups=groups,
-        wind_units=wind, solar_units=solar, battery_units=stores,
+        wind_units=wind, solar_units=solar, battery_units=stores, order=order,
     )
 
 
@@ -94,22 +97,24 @@ def battery_dispatch(net: np.ndarray, power_mw: float, hours: float, stack: Stac
     # The battery's day starts at the hour it is taken to be empty
     start = int(settings.storage["day_start_hour"])
     days = np.roll(net, -start).reshape(-1, 24)
-    # Plant offering at one price is one step; demand response follows as the stack has it
-    first = np.flatnonzero(np.diff(stack.offer[:stack.thermal_rows], prepend=-1.0) > 0)
-    plant = first.size
-    rest = slice(stack.thermal_rows, None)
-    steps = np.concatenate((np.add.reduceat(stack.available_mw[:stack.thermal_rows], first) if plant else [],
-                            stack.available_mw[rest]))
+    # Plant offering at one price is one step; each demand response tier is a step, wherever the stack has it
+    offer, available = stack.offer[stack.order], stack.available_mw[stack.order]
+    is_plant = stack.order < stack.thermal_rows
+    starts = np.ones(offer.size, dtype=bool)
+    starts[1:] = ~is_plant[1:] | ~is_plant[:-1] | (np.diff(offer) > 0)
+    first = np.flatnonzero(starts)
+    steps = np.add.reduceat(available, first)
     # Net demand at which each step starts, and the price below, on and above the steps
     edges = np.concatenate(([0.0], np.cumsum(steps)))
-    prices = np.concatenate(([0.0], stack.offer[first], stack.offer[rest],
-                             [float(settings.market["price_cap_per_mwh"])]))
+    prices = np.concatenate(([0.0], offer[first], [float(settings.market["price_cap_per_mwh"])]))
+    # The levels a battery may fill the day to: zero, and the top of each step of plant
+    fill = np.concatenate(([0], 1 + np.flatnonzero(is_plant[first])))
 
     # Energy sold by shaving the day down to the foot of each step, and bought by filling it to the top of each step of plant
     sold = np.clip(days[:, None, :] - edges[None, :, None], 0.0, power_mw).sum(axis=2)
-    bought = np.clip(edges[None, :plant + 1, None] - days[:, None, :], 0.0, power_mw).sum(axis=2)
+    bought = np.clip(edges[None, fill, None] - days[:, None, :], 0.0, power_mw).sum(axis=2)
     # Selling on a step pays only against energy bought on steps cheap enough to cover the losses
-    cheap_enough = np.searchsorted(prices[:plant + 1], efficiency * prices[1:], side="left") - 1
+    cheap_enough = np.searchsorted(prices[fill], efficiency * prices[1:], side="left") - 1
     worth = np.minimum(sold, efficiency * bought[:, cheap_enough.clip(min=0)] * (cheap_enough >= 0))
     energy = np.minimum(worth.max(axis=1), power_mw * hours)
 
@@ -135,16 +140,19 @@ def dispatch_year(stack: Stack, demand: np.ndarray, wind_cf: np.ndarray,
     curtailed = np.maximum(-net, 0.0)
     net = np.maximum(net, 0.0)
 
-    cumulative = np.cumsum(stack.available_mw)
+    offer, available = stack.offer[stack.order], stack.available_mw[stack.order]
+    cumulative = np.cumsum(available)
     # A battery that has just displaced a plant sells at that plant's offer
     nudge = np.where(discharge > 0, ROUNDING_MW, -ROUNDING_MW)
     marginal = np.searchsorted(cumulative, net + nudge, side="left")
-    rows = stack.available_mw.size
-    price = np.where(marginal < rows, stack.offer[np.minimum(marginal, rows - 1)],
+    rows = available.size
+    price = np.where(marginal < rows, offer[np.minimum(marginal, rows - 1)],
                      float(settings.market["price_cap_per_mwh"]))
     price = np.where(net > ROUNDING_MW, price, 0.0)
     before = np.concatenate(([0.0], cumulative[:-1]))
-    generation = np.clip(net[None, :] - before[:, None], 0.0, stack.available_mw[:, None])
+    # Generation is kept in the stack's own row order, plant then demand response, whatever order was dispatched
+    generation = np.empty((rows, net.size))
+    generation[stack.order] = np.clip(net[None, :] - before[:, None], 0.0, available[:, None])
     unserved = np.maximum(net - cumulative[-1], 0.0)
 
     vre_avail = wind_avail + solar_avail

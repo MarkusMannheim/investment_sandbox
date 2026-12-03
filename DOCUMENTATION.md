@@ -18,7 +18,7 @@ Each hour, the plant available is stacked cheapest first, and the price is the r
 
 Batteries work within a day. Each day they move energy from the cheapest hours to the dearest, wherever the gap in price covers their losses. They deliver 85% of what they store, charge only from plant that would otherwise not be used and start each day empty at 7 am.
 
-When the plant runs out, customers are paid to use less. This demand response comes in four steps, priced from $300 to $10,000 per megawatt hour. Past the last step the price is the cap of $20,300, and demand that still cannot be met is counted at that price.
+Customers are paid to use less where that is cheaper than running the dearest plant. This demand response comes in four steps, priced from $300 to $10,000 per megawatt hour, and each step takes its place in the stack by its price. Past the last step the price is the cap of $20,300, and demand that still cannot be met is counted at that price.
 
 The table shows the stack in 2027, the first year of the run. It leaves out batteries, which have no offer price.
 
@@ -28,8 +28,9 @@ The table shows the stack in 2027, the first year of the run. It leaves out batt
 | Coal | 8,800 | 44 to 52 |
 | Combined cycle gas | 1,000 | 96 |
 | Gas peakers | 2,600 | 181 |
+| Demand response, first step | 1 | 300 |
 | Distillate peaker | 600 | 480 |
-| Demand response, four steps | 476 | 300 to 10,000 |
+| Demand response, three further steps | 363 | 500 to 10,000 |
 | Price cap | | 20,300 |
 
 ## The forecast and foresight
@@ -70,10 +71,10 @@ The table compares the two against firms with no caution.
 
 | | No caution | No caution, AEMO's rates by technology | Caution at 1 |
 | --- | --- | --- | --- |
-| Years with unmet demand (of 20) | 3 | 4 | 14 |
-| Resource cost ($bn) | 140.8 | 149.8 | 141.6 |
-| Gas committed (MW) | 18,285 | 17,302 | 11,484 |
-| Wind committed (MW) | 4,332 | 5,515 | 13,185 |
+| Years with unmet demand (of 20) | 3 | 5 | 14 |
+| Resource cost ($bn) | 140.4 | 149.8 | 141.1 |
+| Gas committed (MW) | 17,956 | 17,276 | 11,484 |
+| Wind committed (MW) | 4,815 | 5,541 | 13,210 |
 
 With AEMO's rates the plant is still built, at a higher cost, and the mix moves a little from gas to wind. With caution the cost barely changes, the mix moves much further from gas to wind and demand goes unmet in 14 of the 20 years.
 
@@ -87,7 +88,7 @@ Six technologies can be built: gas peakers, combined cycle gas, wind, solar and 
 
 The starting fleet has four coal stations, which close in 2029, 2033, 2036 and 2040. They are 8,800 MW of the model's 22,000 MW of plant in 2027, so the firms have to replace them as well as meet growing demand.
 
-No firm can build its way out of a shortfall that is nearer than the lead times. In the default run the first closure takes out 3,000 MW in 2029, when the only new plant that can be running is solar, and between 4 and 5 GWh goes unmet that year with or without caution or a tender.
+No firm can build its way out of a shortfall that is nearer than the lead times. In the default run the first closure takes out 3,000 MW in 2029, when the only new plant that can be running is solar, and between 6 and 7 GWh goes unmet that year with or without caution or a tender.
 
 ## How the tender works
 
@@ -97,15 +98,15 @@ Each block goes to the technology whose contract is expected to cost least for e
 
 A contract pays the plant a fixed sum each year and takes the plant's market income in return, for 12 years. After that the plant earns what the market pays. The fixed sum is the lowest at which a firm would build. The firm counts what it expects to earn in the years after the contract, less its caution, and the fixed sums make up the rest of what the plant costs over its life.
 
-The government that runs the tender pays the fixed sums and receives the market income. The difference is the underwriting cost, and the model reports it apart from the consumers' bill. In the default run the tender is held in 16 of the 20 years and buys 18,150 megawatts. The firms commit 20,559 megawatts for themselves, against 44,353 with no tender.
+The government that runs the tender pays the fixed sums and receives the market income. The difference is the underwriting cost, and the model reports it apart from the consumers' bill. In the default run the tender is held in 15 of the 20 years and buys 18,822 megawatts. The firms commit 20,486 megawatts for themselves, against 43,672 with no tender.
 
 ## The length of the contract
 
-Changing the length of the contracts changes their cost and does not change reliability. Unmet demand in the default run is 7.9 GWh whether the contracts last 4, 12 or 25 years, because the tender keeps buying plant until the forecast meets the reliability standard.
+Changing the length of the contracts changes their cost and does not change reliability. Unmet demand in the default run is 11.9 GWh whether the contracts last 4, 12 or 25 years, because the tender keeps buying plant until the forecast meets the reliability standard.
 
 A longer contract fixes more of a plant's income. Less of the income is exposed to the market, so the firm adds less caution to its bid. The model weights each year by its value at the 7% cost of capital, and on that basis a 12-year contract fixes 68% of the income of a plant that lasts 25 years.
 
-A longer contract costs less each year and is paid for more years. In the default run the contracts are expected to cost $385,000 per megawatt a year at 4 years, $145,000 at 12 and $96,000 at 25. Added up over their whole terms, that is $29.0bn, $31.6bn and $37.7bn. During the 20 years of the run they cost $23.0bn, $20.9bn and $14.6bn.
+A longer contract costs less each year and is paid for more years. In the default run the contracts are expected to cost $400,000 per megawatt a year at 4 years, $145,000 at 12 and $88,000 at 25. Added up over their whole terms, that is $29.9bn, $32.8bn and $38.7bn. During the 20 years of the run they cost $23.9bn, $19.0bn and $16.2bn.
 
 The model puts no price on the risk the government carries under the contracts, and a longer contract moves more of that risk to the government.
 
@@ -119,9 +120,9 @@ The model puts no price on the risk the government carries under the contracts, 
 - The resource cost is what it costs to build and run the system: fuel and demand response, the maintenance of plant and the capital cost of plant committed during the run.
 - Megawatts committed are reported by technology, for the firms and for the tender.
 
-Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 258.5 GWh over the run, which is 0.0175% of demand and almost nine times the standard of 0.002%. It measures the gap that a government or market operator would have to see coming and fill from outside the market, as the tender does. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $8.1bn with caution at 1.
+Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 287.1 GWh over the run, which is 0.0195% of demand and almost ten times the standard of 0.002%. It measures the gap that a government or market operator would have to see coming and fill from outside the market, as the tender does. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $8.9bn with caution at 1.
 
-The bill and the resource cost can move apart. With caution at 1 the average price rises from $112 to $161 per megawatt hour and the bill from $166bn to $243bn, while the resource cost moves only from $140.8bn to $141.6bn. The system costs about the same to build and run. Consumers pay producers more for it, through high prices in the hours when supply is short, and more demand goes unmet.
+The bill and the resource cost can move apart. With caution at 1 the average price rises from $112 to $163 per megawatt hour and the bill from $166bn to $246bn, while the resource cost moves only from $140.4bn to $141.1bn. The system costs about the same to build and run. Consumers pay producers more for it, through high prices in the hours when supply is short, and more demand goes unmet.
 
 ## Settings to change
 
