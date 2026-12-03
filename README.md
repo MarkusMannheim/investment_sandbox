@@ -12,14 +12,15 @@ The model is illustrative. Its region is stylised, sized on public data for New 
 
 The table compares three runs on the same demand and weather: firms with no caution, cautious firms and cautious firms with a government reliability tender.
 
+
 | | No caution | Caution | Caution and tender |
 | --- | --- | --- | --- |
-| Unmet demand (GWh) | 5.2 | 258.5 | 7.9 |
+| Unmet demand (GWh) | 15.1 | 287.1 | 11.9 |
 | Years with unmet demand (of 20) | 3 | 14 | 2 |
-| Average price paid ($/MWh) | 112 | 161 | 111 |
-| Consumers' bill ($bn) | 165.6 | 243.2 | 164.2 |
-| Cost of the tender's contracts during the run ($bn) | 0 | 0 | 20.9 |
-| Resource cost ($bn) | 140.8 | 141.6 | 141.1 |
+| Average price paid ($/MWh) | 112 | 163 | 113 |
+| Consumers' bill ($bn) | 165.9 | 246.4 | 167.4 |
+| Cost of the tender's contracts during the run ($bn) | 0 | 0 | 19.0 |
+| Resource cost ($bn) | 140.4 | 141.1 | 141.3 |
 
 Caution leaves demand unmet and raises what consumers pay, while the system costs about the same to build and run. The tender closes most of the gap, at a cost to the government that runs it.
 
