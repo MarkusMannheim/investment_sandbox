@@ -62,7 +62,7 @@ The model needs Python 3.11 or later. There is no solver to install and no data 
 The notebook's settings sit in one cell. Start with these three.
 
 - Lower `CAUTION` from 1.0 towards 0.0, where the firms build whatever breaks even.
-- Change the tender's `CONTRACT_YEARS` (default is 12) and see what it does to the government's cost and the huddle bidders face.
+- Change the tender's `CONTRACT_YEARS` (default is 12) and see what it does to the government's cost and the hurdle bidders face.
 - Change the `DEMAND_PATH` from `central` to `low` or `high`.
 
 ## Licence and data
