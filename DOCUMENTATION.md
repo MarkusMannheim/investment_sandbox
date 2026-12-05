@@ -37,25 +37,21 @@ The table shows the stack in 2027, the first year of the run. It leaves out batt
 
 The forecast looks at two years, 3 and 6 years ahead. It dispatches each of them in nine outlooks: three paths for demand growth, each in three historical weather years. The nine are treated as equally likely.
 
-The three paths are centred on the growth that is arriving. One grows at that rate, one 1.4 percentage points a year slower and one 1.4 percentage points faster. On the central path, which grows 1.9% a year, they are 0.5%, 1.9% and 3.3%. The firms expect demand to keep its pace on average and do not know whether it will speed up or slow down.
+The three paths are centred on the growth that is arriving. One grows at that rate, one 1.4 percentage points a year slower and one 1.4 percentage points faster. On the central path, which grows 1.9% a year, they are 0.5%, 1.9% and 3.3%.
 
 Inside an outlook everything is known and the cheapest plant runs first, as in a least-cost model. No firm knows which outlook will arrive.
 
-The plant in a forecast year is the plant standing or already committed, less what will have retired, plus what others are assumed to add if building continues at the pace of the last 5 years. The forecast does not work out what would be cheapest to add. The assumed additions are the same on every demand path, and they do not respond to the prices the forecast shows.
+The plant in a forecast year is the plant standing or already committed, less what will have retired, plus what others are assumed to add if building continues at the pace of the last 5 years. The assumed additions are the same on every demand path, and they do not respond to the prices the forecast shows.
 
-There is one forecast at a time and every firm reads the same one. What a firm takes from it is the income per megawatt of each technology would earn above its running cost in each outlook. A plant is judged on the forecast years by which it could be running. Wind, solar and batteries can be built within 3 years, so their income is averaged over the two years. Gas takes 5 or 6 years, so it is judged on the sixth year alone.
+There is one forecast at a time, and every firm and the government's tender use the same one. What a firm takes from it is the income per megawatt that each technology would earn above its running cost in each outlook. A plant is judged on the forecast years by which it could be running. Wind, solar and batteries can be built within 3 years, so their income is averaged over the two years. Gas takes 5 or 6 years, so it is judged on the sixth year alone.
 
 ## The investment hurdle
 
-A plant is built when the income it expects clears a hurdle. The hurdle is the cost of owning the plant plus the firm's caution.
+A plant is built when the income it expects clears a hurdle, the cost of owning the plant plus the firm's caution. The cost of owning is the plant's capital cost spread over its life at a cost of capital of 7%, plus its yearly maintenance. A firm that ignored risk would build whenever expected income covered that cost.
 
-The cost of owning a plant is its capital cost spread over its life, at a cost of capital of 7%, plus its yearly maintenance. A firm that ignored risk would build whenever expected income covered that cost. That is break-even, and it is all a least-cost model asks of a plant.
+The firms here dislike risk. A firm values an uncertain income at the certain sum it would accept in its place, which is less than the average, and the gap between the two is its caution. The caution setting fixes how strong the dislike is, and at 0 there is none. At 1, a firm facing an even chance of gaining or losing $100,000 per megawatt a year would give up about $43,000 a year to be rid of the gamble.
 
-The firms here dislike risk. A firm values an uncertain income at the certain sum it would accept in its place, which is less than the average. The gap between the two is its caution.
-
-The caution setting fixes how strong the dislike is. At 0 there is none. At 1, a firm facing an even chance of gaining or losing $100,000 per megawatt a year would give up about $43,000 a year to be rid of the gamble. The firms are identical and share the setting.
-
-The value of 1 is a starting point and is not calibrated to any published figure. Most of its effect arrives between 0.1 and 1.
+The default of 1 is a round number. [How caution decides what gets built](CAUTION.md) walks through the calculation using a forecast from the default run.
 
 ## Caution and the cost of capital
 
@@ -65,7 +61,7 @@ A least-cost model can represent risk by giving each technology its own cost of 
 
 Caution depends on how widely a plant's income is spread. It is large for a gas peaker, a plant that runs only when supply is tight and so earns in a few hours that may not come. It is small for a wind farm, which earns in most hours on every path.
 
-A cost of capital stays fixed through a run. The caution setting is fixed too, but what it adds to a hurdle is worked out from each forecast, so it changes from year to year with what has been built and what is about to close.
+A cost of capital adds the same share to a plant's capital cost in every year of a run. What caution adds is worked out from each forecast, so it changes from year to year with what has been built and what is about to close.
 
 The table compares the two against firms with no caution.
 
@@ -76,7 +72,7 @@ The table compares the two against firms with no caution.
 | Gas committed (MW) | 18,235 | 17,113 | 11,424 |
 | Wind committed (MW) | 3,641 | 6,646 | 13,232 |
 
-With AEMO's rates the plant is still built, at a higher cost, and the mix moves from gas to wind. With caution the cost barely changes, the mix moves much further from gas to wind and demand goes unmet in 14 of the 20 years.
+With AEMO's rates the system costs $9.5bn more and demand goes unmet in four of the 20 years. With caution it costs $0.3bn less and demand goes unmet in 14.
 
 The model keeps the single 7% and charges caution on top, so caution takes the place of the premium that differs by technology. The 7% still includes a general return for risk, so the two may overlap.
 
@@ -98,15 +94,17 @@ Each block goes to the technology whose contract is expected to cost least for e
 
 A contract pays the plant a fixed sum each year and takes the plant's market income in return, for 12 years. After that the plant earns what the market pays. The fixed sum is the lowest at which a firm would build. The firm counts what it expects to earn in the years after the contract, less its caution, and the fixed sums make up the rest of what the plant costs over its life.
 
-The government that runs the tender pays the fixed sums and receives the market income. The difference is the underwriting cost, and the model reports it apart from the consumers' bill. In the default run the tender is held in 15 of the 20 years and buys 18,825 megawatts. The firms commit 19,202 megawatts for themselves, against 44,423 with no tender.
+The government that runs the tender pays the fixed sums and receives the market income. The difference is the underwriting cost, and the model reports it apart from the consumers' bill.
+
+The plant the tender buys enters later forecasts and lowers what new plant can expect to earn, so the firms build less for themselves. In the default run they commit less than half as much as they do without the tender.
 
 ## The length of the contract
 
 Changing the length of the contracts changes their cost and changes reliability very little. Unmet demand in the default run is 14.3 GWh with contracts of 4 years and 13.8 GWh with contracts of 12 or 25 years, because the tender keeps buying plant until the forecast meets the reliability standard.
 
-A longer contract fixes more of a plant's income. Less of the income is exposed to the market, so the firm adds less caution to its bid. The model weights each year by its value at the 7% cost of capital, and on that basis a 12-year contract fixes 68% of the income of a plant that lasts 25 years.
+A longer contract fixes more of a plant's income, and the firm adds caution only for the share left to the market. The model weights each year by its value at the 7% cost of capital, and on that basis a 12-year contract fixes 68% of the income of a plant that lasts 25 years.
 
-A longer contract costs less each year and is paid for more years. In the default run the contracts are expected to cost $399,000 per megawatt a year at 4 years, $154,000 at 12 and $88,000 at 25. Added up over their whole terms, that is $29.9bn, $34.9bn and $38.4bn. During the 20 years of the run they cost $23.2bn, $21.2bn and $16.1bn.
+A longer contract costs less each year but is paid for more years. In the default run the extra years outweigh the lower yearly cost, so the total over the term rises with the length of the contract.
 
 The model puts no price on the risk the government carries under the contracts, and a longer contract moves more of that risk to the government.
 
@@ -120,15 +118,15 @@ The model puts no price on the risk the government carries under the contracts, 
 - The resource cost is what it costs to build and run the system: fuel and demand response, the maintenance of plant and the capital cost of plant committed during the run.
 - Megawatts committed are reported by technology, for the firms and for the tender.
 
-Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 225.3 GWh over the run, which is 0.0153% of demand and 7.6 times the standard of 0.002%. It measures the gap that a government or market operator would have to see coming and fill from outside the market, as the tender does. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $7.1bn with caution at 1.
+Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 225.3 GWh over the run, which is 0.0153% of demand and 7.6 times the standard of 0.002%. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $7.1bn with caution at 1.
 
-The bill and the resource cost can move apart. With caution at 1 the average price rises from $113 to $165 per megawatt hour and the bill from $168bn to $247bn, while the resource cost moves only from $140.9bn to $140.6bn. The system costs about the same to build and run. Consumers pay producers more for it, through high prices in the hours when supply is short, and more demand goes unmet.
+The bill and the resource cost can move apart. With caution at 1 the average price rises from $113 to $165 per megawatt hour and the bill from $168bn to $247bn, while the resource cost moves only from $140.9bn to $140.6bn. Consumers pay more through high prices in the hours when supply is short.
 
 ## Settings to change
 
 | Setting | What it changes | What to look for |
 | --- | --- | --- |
-| Caution | How strongly the firms dislike risk | Unmet demand and the price rise with it, and the resource cost barely moves |
+| Caution | How strongly the firms dislike risk | Little changes up to about 0.25. Above that, unmet demand and the price rise with the setting and the resource cost barely moves |
 | Demand path | Whether the low, central or high path arrives | How much is built and how much the contracts cost |
 | Seed | The weather year drawn for each year of the run | Prices and unmet demand change, and what is built changes little |
 | Bidders | The technologies that can bid in the tender | What the tender buys and whether it closes the gap |

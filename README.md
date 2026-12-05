@@ -36,11 +36,11 @@ The model repeats five steps each year.
 4. If the forecast still shows too much unmet demand, a government tender buys enough plant to close the gap, under long contracts.
 5. Demand grows and the next year begins.
 
-[DOCUMENTATION.md](DOCUMENTATION.md) explains each step, the outputs and what the model leaves out.
+[DOCUMENTATION.md](DOCUMENTATION.md) explains each step, the outputs and what the model leaves out. [CAUTION.md](CAUTION.md) explains the caution calculation with an example from the default run.
 
 ## Run it
 
-The model is run from a Python notebook. The badge below opens it in Colab, which requires a Google account. The notebook runs the three cases, which takes about half a minute, then shows the table and a set of charts.
+The model is run from a Python notebook. The button below opens it in Colab, which requires a Google account. The notebook runs the three cases, which takes about half a minute, then shows the table and a set of charts.
 
 [![Open the notebook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MarkusMannheim/investment_sandbox/blob/main/notebooks/investment_sandbox.ipynb)
 
