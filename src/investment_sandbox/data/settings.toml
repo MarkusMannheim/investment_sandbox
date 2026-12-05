@@ -17,8 +17,8 @@ average_mw = 7000.0
 [storage]
 # The share of the energy a battery stores that it delivers
 round_trip_efficiency = 0.85
-# The hour a battery's day starts, when it is taken to be empty
-day_start_hour = 7
+# The hour a battery's day starts. Its charge and discharge balance over each day, in whatever order the hours fall
+day_start_hour = 0
 
 [forward]
 # The years ahead that the forecast looks at. A firm averages what a plant would earn
@@ -36,7 +36,7 @@ max_blocks_per_year = 30
 
 [tender]
 # The technologies that can bid. An empty list means no tender is held
-technologies = ["ocgt", "ccgt", "battery_4h", "battery_8h"]
+technologies = ["ocgt", "ccgt", "battery_4h"]
 # The most unmet demand the government accepts in the forecast, as a share of demand.
 # The National Electricity Market's reliability standard is 0.002%
 reliability_standard = 0.00002

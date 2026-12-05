@@ -16,7 +16,7 @@ At the start of each year, plant that has been finished starts up and plant at t
 
 Each hour, the plant available is stacked cheapest first, and the price is the running cost of the last plant needed. Wind and solar offer at zero. Every plant offers at its running cost, so no one bids strategically.
 
-Batteries work within a day. Each day they move energy from the cheapest hours to the dearest, wherever the gap in price covers their losses. They deliver 85% of what they store, charge only from plant that would otherwise not be used and start each day empty at 7 am.
+Batteries work within a calendar day. Each day they move energy from the cheapest hours to the dearest, wherever the gap in price covers their losses. They deliver 85% of what they store. They charge only from spare capacity, either wind and solar that would otherwise be curtailed or coal and gas plant not running at full output, and never from demand response. The model does not track how full a battery is. It requires only that each day's charging and discharging balance, so a battery can discharge in the small hours with energy it charges later the same day.
 
 Customers are paid to use less where that is cheaper than running the dearest plant. This demand response comes in four steps, priced from $300 to $10,000 per megawatt hour, and each step takes its place in the stack by its price. Past the last step the price is the cap of $20,300, and demand that still cannot be met is counted at that price.
 
@@ -71,12 +71,12 @@ The table compares the two against firms with no caution.
 
 | | No caution | No caution, AEMO's rates by technology | Caution at 1 |
 | --- | --- | --- | --- |
-| Years with unmet demand (of 20) | 3 | 5 | 14 |
-| Resource cost ($bn) | 140.4 | 149.8 | 141.1 |
-| Gas committed (MW) | 17,956 | 17,276 | 11,484 |
-| Wind committed (MW) | 4,815 | 5,541 | 13,210 |
+| Years with unmet demand (of 20) | 3 | 4 | 14 |
+| Resource cost ($bn) | 140.9 | 150.4 | 140.6 |
+| Gas committed (MW) | 18,235 | 17,113 | 11,424 |
+| Wind committed (MW) | 3,641 | 6,646 | 13,232 |
 
-With AEMO's rates the plant is still built, at a higher cost, and the mix moves a little from gas to wind. With caution the cost barely changes, the mix moves much further from gas to wind and demand goes unmet in 14 of the 20 years.
+With AEMO's rates the plant is still built, at a higher cost, and the mix moves from gas to wind. With caution the cost barely changes, the mix moves much further from gas to wind and demand goes unmet in 14 of the 20 years.
 
 The model keeps the single 7% and charges caution on top, so caution takes the place of the premium that differs by technology. The 7% still includes a general return for risk, so the two may overlap.
 
@@ -84,7 +84,7 @@ The model keeps the single 7% and charges caution on top, so caution takes the p
 
 When any technology clears its hurdle, a firm commits one block of the technology furthest past it. A block is 4% of peak demand, about 500 MW in 2027. The forecast is rebuilt with that block in it, which usually lowers what the next plant can expect to earn, and the firms look again. The year's building stops when nothing clears.
 
-Six technologies can be built: gas peakers, combined cycle gas, wind, solar and batteries of 4 and 8 hours. Solar takes 2 years to build, wind and batteries 3, gas peakers 5 and combined cycle gas 6. These lead times are AEMO's, from the inputs to its Integrated System Plan.
+Five technologies can be built: gas peakers, combined cycle gas, wind, solar and batteries of 4 hours. Solar takes 2 years to build, wind and batteries 3, gas peakers 5 and combined cycle gas 6. These lead times are AEMO's, from the inputs to its Integrated System Plan.
 
 The starting fleet has four coal stations, which close in 2029, 2033, 2036 and 2040. They are 8,800 MW of the model's 22,000 MW of plant in 2027, so the firms have to replace them as well as meet growing demand.
 
@@ -94,19 +94,19 @@ No firm can build its way out of a shortfall that is nearer than the lead times.
 
 The tender is held each year after the firms decide, so it buys only what they leave short. It reads the forecast 6 years ahead, which is far enough for any bidder to be built in time. It is held when that forecast shows unmet demand, averaged over the nine outlooks, above the reliability standard, which is 0.002% of demand, as in the National Electricity Market. It buys plant a block at a time until the forecast is back at the standard.
 
-Each block goes to the technology whose contract is expected to cost least for each megawatt hour of unmet demand it removes. The model measures that by adding each bid to the forecast in turn. Gas peakers, combined cycle gas and both batteries can bid.
+Each block goes to the technology whose contract is expected to cost least for each megawatt hour of unmet demand it removes. The model measures that by adding each bid to the forecast in turn. Gas peakers, combined cycle gas and batteries can bid.
 
 A contract pays the plant a fixed sum each year and takes the plant's market income in return, for 12 years. After that the plant earns what the market pays. The fixed sum is the lowest at which a firm would build. The firm counts what it expects to earn in the years after the contract, less its caution, and the fixed sums make up the rest of what the plant costs over its life.
 
-The government that runs the tender pays the fixed sums and receives the market income. The difference is the underwriting cost, and the model reports it apart from the consumers' bill. In the default run the tender is held in 15 of the 20 years and buys 18,822 megawatts. The firms commit 20,486 megawatts for themselves, against 43,672 with no tender.
+The government that runs the tender pays the fixed sums and receives the market income. The difference is the underwriting cost, and the model reports it apart from the consumers' bill. In the default run the tender is held in 15 of the 20 years and buys 18,825 megawatts. The firms commit 19,202 megawatts for themselves, against 44,423 with no tender.
 
 ## The length of the contract
 
-Changing the length of the contracts changes their cost and does not change reliability. Unmet demand in the default run is 11.9 GWh whether the contracts last 4, 12 or 25 years, because the tender keeps buying plant until the forecast meets the reliability standard.
+Changing the length of the contracts changes their cost and changes reliability very little. Unmet demand in the default run is 14.3 GWh with contracts of 4 years and 13.8 GWh with contracts of 12 or 25 years, because the tender keeps buying plant until the forecast meets the reliability standard.
 
 A longer contract fixes more of a plant's income. Less of the income is exposed to the market, so the firm adds less caution to its bid. The model weights each year by its value at the 7% cost of capital, and on that basis a 12-year contract fixes 68% of the income of a plant that lasts 25 years.
 
-A longer contract costs less each year and is paid for more years. In the default run the contracts are expected to cost $400,000 per megawatt a year at 4 years, $145,000 at 12 and $88,000 at 25. Added up over their whole terms, that is $29.9bn, $32.8bn and $38.7bn. During the 20 years of the run they cost $23.9bn, $19.0bn and $16.2bn.
+A longer contract costs less each year and is paid for more years. In the default run the contracts are expected to cost $399,000 per megawatt a year at 4 years, $154,000 at 12 and $88,000 at 25. Added up over their whole terms, that is $29.9bn, $34.9bn and $38.4bn. During the 20 years of the run they cost $23.2bn, $21.2bn and $16.1bn.
 
 The model puts no price on the risk the government carries under the contracts, and a longer contract moves more of that risk to the government.
 
@@ -120,9 +120,9 @@ The model puts no price on the risk the government carries under the contracts, 
 - The resource cost is what it costs to build and run the system: fuel and demand response, the maintenance of plant and the capital cost of plant committed during the run.
 - Megawatts committed are reported by technology, for the firms and for the tender.
 
-Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 287.1 GWh over the run, which is 0.0195% of demand and almost ten times the standard of 0.002%. It measures the gap that a government or market operator would have to see coming and fill from outside the market, as the tender does. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $8.9bn with caution at 1.
+Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 225.3 GWh over the run, which is 0.0153% of demand and 7.6 times the standard of 0.002%. It measures the gap that a government or market operator would have to see coming and fill from outside the market, as the tender does. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $7.1bn with caution at 1.
 
-The bill and the resource cost can move apart. With caution at 1 the average price rises from $112 to $163 per megawatt hour and the bill from $166bn to $246bn, while the resource cost moves only from $140.4bn to $141.1bn. The system costs about the same to build and run. Consumers pay producers more for it, through high prices in the hours when supply is short, and more demand goes unmet.
+The bill and the resource cost can move apart. With caution at 1 the average price rises from $113 to $165 per megawatt hour and the bill from $168bn to $247bn, while the resource cost moves only from $140.9bn to $140.6bn. The system costs about the same to build and run. Consumers pay producers more for it, through high prices in the hours when supply is short, and more demand goes unmet.
 
 ## Settings to change
 
@@ -144,8 +144,8 @@ It simplifies the market in these ways.
 - There is one region, with no network inside it and no interconnectors to other regions.
 - Dispatch is hourly, and nothing limits how quickly a plant starts or changes its output.
 - The weather comes from three historical years.
-- The plant is 21 stylised stations, with six technologies to build.
-- Storage is batteries of 4 and 8 hours, which move energy within a day. There is no pumped hydro and there are no dams.
+- The plant is 21 stylised stations, with five technologies to build.
+- Storage is batteries of 4 hours, which move energy within a day. There is no pumped hydro and there are no dams.
 - The forecast's three demand paths keep the same spread and the same odds every year, whatever demand has done.
 - The firms are identical. They share one forecast and one caution setting.
 - A firm judges each plant on its own income and ignores the rest of its portfolio. Whether a new plant would complement or undermine the income from what the firm already owns does not change that plant's hurdle.

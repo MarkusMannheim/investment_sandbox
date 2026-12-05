@@ -11,10 +11,10 @@ from .simulate import Run
 
 INK, MUTED, GRID = "#333333", "#708090", "#e5e5e5"
 COLOUR = {"coal": "#333333", "ccgt": "#fb6542", "ocgt": "#fda58f", "battery_4h": "#375e97",
-          "battery_8h": "#6992cf", "wind": "#3bb16a", "solar": "#ffbb00", "demand_response": "#708090"}
+          "wind": "#3bb16a", "solar": "#ffbb00", "demand_response": "#708090"}
 CASE_COLOUR = {"risk_neutral": "#708090", "cautious": "#fb6542", "tender": "#375e97"}
 # The order technologies stack in, bottom to top
-ORDER = ("coal", "ccgt", "ocgt", "battery_4h", "battery_8h", "wind", "solar", "demand_response")
+ORDER = ("coal", "ccgt", "ocgt", "battery_4h", "wind", "solar", "demand_response")
 PANEL_HEIGHT = 240
 EACH_RUN, DIFFERENCES = "Each run", "Differences between runs"
 # A chart with no width set stretches to fill a wide screen

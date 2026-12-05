@@ -10,7 +10,7 @@ from .weather import load_weather
 
 CASE = {"risk_neutral": "No caution", "cautious": "Caution", "tender": "Caution and tender"}
 TECHNOLOGY = {"coal": "Coal", "ccgt": "Combined cycle gas", "ocgt": "Gas peakers", "wind": "Wind",
-              "solar": "Solar", "battery_4h": "Four-hour batteries", "battery_8h": "Eight-hour batteries",
+              "solar": "Solar", "battery_4h": "Four-hour batteries",
               "demand_response": "Demand response"}
 HEADLINE = {"unserved_gwh": "Unmet demand (GWh)", "price_paid": "Average price paid ($/MWh)",
             "cap_hours": "Hours at the price cap", "bill_bn": "The bill ($bn)",

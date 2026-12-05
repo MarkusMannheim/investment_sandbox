@@ -20,7 +20,7 @@ class Stack:
     wind_mw: float
     solar_mw: float
     battery_mw: float
-    battery_groups: tuple[tuple[float, float], ...]     # (hours of storage, MW), shortest first
+    battery_groups: tuple[tuple[float, float], ...]     # (hours of storage, MW), one length at most
     wind_units: tuple[Unit, ...]
     solar_units: tuple[Unit, ...]
     battery_units: tuple[Unit, ...]
@@ -36,6 +36,9 @@ def build_stack(units: tuple[Unit, ...], year: int, settings: Settings) -> Stack
     stores = tuple(u for u in live if u.is_storage)
     groups = tuple((hours, sum(u.capacity_mw for u in stores if u.duration_h == hours))
                    for hours in sorted({u.duration_h for u in stores}))
+    # Lengths dispatched one after another would favour whichever went first
+    if len(groups) > 1:
+        raise ValueError("the dispatch takes batteries of one length only")
     available = [u.available_mw for u in thermal] + [t.capacity_mw for t in settings.dsr]
     offer = [u.srmc_per_mwh for u in thermal] + [t.price_per_mwh for t in settings.dsr]
     # A stable sort keeps plant ahead of demand response at one price
@@ -94,7 +97,7 @@ def battery_dispatch(net: np.ndarray, power_mw: float, hours: float, stack: Stac
     if power_mw <= 0 or hours <= 0:
         return np.zeros_like(net), np.zeros_like(net)
     efficiency = float(settings.storage["round_trip_efficiency"])
-    # The battery's day starts at the hour it is taken to be empty
+    # Charge and discharge balance over each day from this hour, in whatever order the hours fall
     start = int(settings.storage["day_start_hour"])
     days = np.roll(net, -start).reshape(-1, 24)
     # Plant offering at one price is one step; each demand response tier is a step, wherever the stack has it
