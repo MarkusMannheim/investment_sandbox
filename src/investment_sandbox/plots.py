@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import plotly.graph_objects as go
+import plotly.io as pio
 from plotly.subplots import make_subplots
 
 from .explore import CASE, TECHNOLOGY
@@ -19,6 +20,30 @@ PANEL_HEIGHT = 240
 EACH_RUN, DIFFERENCES = "Each run", "Differences between runs"
 # A chart with no width set stretches to fill a wide screen
 WIDTH, HEIGHT = 800, 450
+
+# A chart drawn while its browser tab is hidden measures its text as zero and keeps those sizes, which clips its
+# labels and piles up its legend, so the notebook renderers hold each chart until its tab is shown
+DRAW_WHEN_SHOWN = ("(function () { return function () { var args = arguments; return new Promise(function (resolve) {"
+                   " function draw() { resolve(Plotly.newPlot.apply(Plotly, args)); }"
+                   " if (!document.hidden) { draw(); return; }"
+                   " document.addEventListener('visibilitychange', function shown() {"
+                   " if (document.hidden) { return; }"
+                   " document.removeEventListener('visibilitychange', shown); draw(); }); }); }; })()(")
+
+
+def _draw_when_shown(render):
+    """Wrap a renderer so that a chart it sends to a hidden tab is drawn when the tab is shown."""
+    def to_mimebundle(fig_dict):
+        bundle = render(fig_dict)
+        if "text/html" in bundle:
+            bundle["text/html"] = bundle["text/html"].replace("Plotly.newPlot(", DRAW_WHEN_SHOWN, 1)
+        return bundle
+    return to_mimebundle
+
+
+for _name in pio.renderers:
+    if hasattr(pio.renderers[_name], "to_mimebundle"):
+        pio.renderers[_name].to_mimebundle = _draw_when_shown(pio.renderers[_name].to_mimebundle)
 
 
 def _finish(fig: go.Figure, height: int, unit: str, rows: int = 1) -> go.Figure:
