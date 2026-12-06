@@ -47,7 +47,7 @@ There is one forecast at a time, and every firm and the government's tender use 
 
 ## The investment hurdle
 
-A plant is built when the income it expects clears a hurdle, the cost of owning the plant plus the firm's caution. The cost of owning is the plant's capital cost spread over its life at a cost of capital of 7%, plus its yearly maintenance. A firm that ignored risk would build whenever expected income covered that cost.
+A plant is built when the income it expects clears a hurdle: the cost of owning the plant plus the firm's caution. The cost of owning is the plant's capital cost spread over its life at a cost of capital of 7%, plus its yearly maintenance. A firm that ignored risk would build whenever expected income covered that cost.
 
 The firms here dislike risk. A firm values an uncertain income at the certain sum it would accept in its place, which is less than the average, and the gap between the two is its caution. The caution setting fixes how strong the dislike is, and at 0 there is none. At 1, a firm facing an even chance of gaining or losing $100,000 per megawatt a year would give up about $43,000 a year to be rid of the gamble.
 

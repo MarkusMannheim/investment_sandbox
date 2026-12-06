@@ -1,12 +1,14 @@
 # How caution decides what gets built
 
-In the model a plant is built when its expected income clears a hurdle, the cost of owning it plus the firm's caution, as [How the model works](DOCUMENTATION.md#the-investment-hurdle) explains. The forecast gives each technology nine possible incomes above its running cost, one for each outlook for demand growth and weather, and treats the nine as equally likely. The certainty equivalent is the fixed yearly sum the firm would accept in place of those incomes, and caution is the gap between it and their average.
+A firm in the model does not know what a new plant will earn. The forecast gives it nine possible yearly incomes after running costs, one for each outlook for demand growth and weather, and treats them as equally likely. A firm with no caution values the plant at the average of the nine. A cautious firm values it at less, because it gives more weight to the outlooks in which the plant earns little.
+
+The sum the firm would accept for certain in place of the nine incomes is called the certainty equivalent, and caution is how far it falls below the average. The firm builds the plant if the certainty equivalent covers the cost of owning it. Put the other way round, the average must cover the cost of owning plus caution. [How the model works](DOCUMENTATION.md#the-investment-hurdle) calls that sum the hurdle.
 
 ## The caution setting
 
-The setting fixes a yardstick for swings in income, equal to $100,000 per megawatt a year divided by the setting. Economists call the yardstick the firm's risk tolerance. At 0 there is no yardstick and the firm values every plant at its average income. The setting has no upper limit.
+The caution setting says how much a firm dislikes uncertain income. At 0 the firm values every plant at its average income. The higher the setting, the larger its caution on any plant whose income is uncertain. The setting has no upper limit.
 
-The table shows what a firm would give up to avoid an even gamble, an equal chance of gaining or losing $100,000 per megawatt a year, at each setting.
+A coin toss shows what a setting means in dollars. Suppose a firm is offered an even gamble: on the toss of a coin it gains or loses $100,000 per megawatt a year. On average the gamble is worth nothing, the same as turning it down, so a firm at 0 does not mind whether it plays. A cautious firm would pay to avoid it, and that payment is its caution on the gamble. The table shows what the firm would give up at each setting.
 
 | Caution setting | Given up ($/MW a year) |
 | --- | --- |
@@ -28,11 +30,11 @@ The chart shows what the firm gives up to avoid an even gamble of up to $250,000
 
 At 1, the firm gives up 5% of the sum at stake to avoid an even gamble of $10,000, 43% for $100,000 and 66% for $200,000. What it gives up grows faster than the sum at stake but never exceeds the whole downside, because a firm never values a gamble below its worst outcome. A firm at 1 would need an even chance of gaining about $105,000 before it would risk losing $50,000.
 
-What the firm gives up depends only on how far apart the outcomes are in dollars. It gives up the same $43,378 on an even chance of earning $100,000 or $300,000 as on an even gamble of $100,000, and the same again on an even chance of earning $1.9 million or $2.1 million. Economists call this constant absolute risk aversion.
+What the firm gives up depends only on how far the outcomes sit from the average. An even chance of earning $100,000 or $300,000 puts each outcome $100,000 from the average of $200,000, as in the coin toss. A firm at 1 would accept $156,622 for certain in its place, so it gives up $43,378, the same as on the coin toss. On an even chance of earning $1.9 million or $2.1 million it would accept $1,956,622 and again give up $43,378. Economists call this constant absolute risk aversion.
 
 ## Why gas peakers are held back
 
-The table gives the incomes per megawatt in the forecast made in 2040, after that year's building, in the notebook's default run with caution at 1 and no tender. The notebook's last chart opens on the same forecast. The peaker is judged on its income in 2046 alone, because it takes 5 years to build, and wind on the average of 2043 and 2046.
+The table gives the incomes per megawatt in the forecast made in 2040, after that year's building, in the notebook's default run with caution at 1 and no tender. The notebook's last chart opens on the same forecast. The peaker is judged on its income in 2046 alone, because it takes 5 years to build, and wind on the average of 2043 and 2046. The rows below the nine outlooks work through the test for each technology, with the certainty equivalent from [the formula](#the-formula) at the end of the page.
 
 | Demand growth (% a year) | Weather year | Wind ($'000/MW a year) | Gas peaker ($'000/MW a year) |
 | --- | --- | --- | --- |
@@ -47,11 +49,15 @@ The table gives the incomes per megawatt in the forecast made in 2040, after tha
 | 3.3 | 2021 | 772 | 4,565 |
 | Average | | 406 | 1,373 |
 | Certainty equivalent at 1 | | 298 | 148 |
+| Caution (average less certainty equivalent) | | 107 | 1,224 |
 | Cost of owning | | 303 | 184 |
+| Hurdle (cost of owning plus caution) | | 410 | 1,408 |
 
-The peaker's average income is 7.5 times its cost of owning, yet its caution of $1.22 million per megawatt a year puts its hurdle above that average, and the firms do not build it. In two of the nine outlooks slow demand growth leaves it earning $3,000 and $6,000, and without those two its certainty equivalent would be more than twice its cost.
+Figures are rounded to the nearest $1,000, so caution can differ by 1 from the average less the certainty equivalent.
 
-Wind's income is spread far less. Its worst outlook earns $214,000 against a cost of $303,000, and its caution is $107,000 per megawatt a year.
+The peaker's average income is 7.5 times its cost of owning, but its certainty equivalent is below that cost, so the firms do not build it. Its income swings from almost nothing to $4.6 million between outlooks. In two of the three outlooks with slow demand growth it earns $3,000 and $6,000, and at a setting of 1 those two decide its certainty equivalent. Even if the other seven earned $1 billion each, its certainty equivalent would be $155,000, still below the cost of owning.
+
+Wind's income is spread far less. Its worst outlook earns $214,000 against a cost of $303,000, and its caution is less than a tenth of the peaker's.
 
 The chart shows each technology's certainty equivalent in the same forecast as a multiple of its cost of owning, as the caution setting rises from 0 to 2. A firm builds a technology while its line is above the cost of owning.
 
@@ -78,4 +84,4 @@ The certainty equivalent of the nine incomes is
 \text{certainty equivalent} = -\frac{1}{a}\ln\left(\sum_{i=1}^{9} p_i\,e^{-a x_i}\right), \qquad a = \frac{\text{caution setting}}{100{,}000}
 ```
 
-In it, *x*<sub>*i*</sub> is the income in outlook *i* and *p*<sub>*i*</sub> its weight, one ninth. This is the certainty equivalent under exponential utility. *a* is the coefficient of absolute risk aversion, and the yardstick is its inverse. The model computes it in `certainty_equivalent` in [investment.py](src/investment_sandbox/investment.py).
+In it, *x*<sub>*i*</sub> is the income in outlook *i* and *p*<sub>*i*</sub> its weight, one ninth. This is the certainty equivalent under exponential utility. *a* is the coefficient of absolute risk aversion, and its inverse is called the firm's risk tolerance. The model computes it in `certainty_equivalent` in [investment.py](src/investment_sandbox/investment.py).
