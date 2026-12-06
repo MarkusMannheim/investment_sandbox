@@ -16,6 +16,8 @@ class Stack:
     thermal: tuple[Unit, ...]
     available_mw: np.ndarray        # thermal rows then demand-response rungs
     offer: np.ndarray               # the price each row offers at
+    emissions: np.ndarray           # tonnes a megawatt hour from each row
+    carbon_price: float             # $ a tonne in the stack's year
     thermal_rows: int
     wind_mw: float
     solar_mw: float
@@ -27,10 +29,16 @@ class Stack:
     order: np.ndarray               # the rows in the order they are dispatched
 
 
+def offer_per_mwh(plant: TechCost | Unit, carbon_price: float) -> float:
+    """A plant's running cost a megawatt hour, with the carbon price on its emissions."""
+    return plant.srmc_per_mwh + plant.emissions_t_per_mwh * carbon_price
+
+
 def build_stack(units: tuple[Unit, ...], year: int, settings: Settings) -> Stack:
+    carbon = settings.carbon_price(year)
     live = [u for u in units if u.in_service(year)]
     thermal = sorted((u for u in live if not u.is_storage and not u.is_variable),
-                     key=lambda u: u.srmc_per_mwh)
+                     key=lambda u: offer_per_mwh(u, carbon))
     wind = tuple(u for u in live if u.technology == "wind")
     solar = tuple(u for u in live if u.technology == "solar")
     stores = tuple(u for u in live if u.is_storage)
@@ -40,12 +48,14 @@ def build_stack(units: tuple[Unit, ...], year: int, settings: Settings) -> Stack
     if len(groups) > 1:
         raise ValueError("the dispatch takes batteries of one length only")
     available = [u.available_mw for u in thermal] + [t.capacity_mw for t in settings.dsr]
-    offer = [u.srmc_per_mwh for u in thermal] + [t.price_per_mwh for t in settings.dsr]
+    offer = [offer_per_mwh(u, carbon) for u in thermal] + [t.price_per_mwh for t in settings.dsr]
+    emissions = [u.emissions_t_per_mwh for u in thermal] + [0.0 for _ in settings.dsr]
     # A stable sort keeps plant ahead of demand response at one price
     order = np.argsort(np.array(offer, dtype=float), kind="stable")
     return Stack(
         thermal=tuple(thermal), available_mw=np.array(available, dtype=float),
-        offer=np.array(offer, dtype=float), thermal_rows=len(thermal),
+        offer=np.array(offer, dtype=float), emissions=np.array(emissions, dtype=float), carbon_price=carbon,
+        thermal_rows=len(thermal),
         wind_mw=sum(u.capacity_mw for u in wind), solar_mw=sum(u.capacity_mw for u in solar),
         battery_mw=sum(mw for _, mw in groups), battery_groups=groups,
         wind_units=wind, solar_units=solar, battery_units=stores, order=order,
@@ -167,13 +177,14 @@ def dispatch_year(stack: Stack, demand: np.ndarray, wind_cf: np.ndarray,
                     charge=charge, discharge=discharge, unserved=unserved, stored=stored)
 
 
-def rent_per_mw(price: np.ndarray, tech: TechCost | Unit, wind_cf: np.ndarray, solar_cf: np.ndarray) -> float:
+def rent_per_mw(price: np.ndarray, tech: TechCost | Unit, wind_cf: np.ndarray, solar_cf: np.ndarray,
+                carbon_price: float) -> float:
     """What one MW of plant, wind or solar would earn above its running cost at these prices, as a price-taker, per year."""
     if tech.technology == "wind":
         return float((wind_cf * price).sum())
     if tech.technology == "solar":
         return float((solar_cf * price).sum())
-    return float(tech.availability * np.maximum(price - tech.srmc_per_mwh, 0.0).sum())
+    return float(tech.availability * np.maximum(price - offer_per_mwh(tech, carbon_price), 0.0).sum())
 
 
 def battery_income_per_mw(dispatch: Dispatch, stack: Stack) -> dict[float, float]:
@@ -198,7 +209,7 @@ def unit_income(dispatch: Dispatch, stack: Stack) -> dict[str, float]:
     """Each plant's realised income above its running cost in the year, by unit name."""
     income: dict[str, float] = {}
     for row, unit in enumerate(stack.thermal):
-        income[unit.unit] = float((dispatch.generation[row] * (dispatch.price - unit.srmc_per_mwh)).sum())
+        income[unit.unit] = float((dispatch.generation[row] * (dispatch.price - stack.offer[row])).sum())
     for units, used in ((stack.wind_units, dispatch.wind_used), (stack.solar_units, dispatch.solar_used)):
         total = sum(u.capacity_mw for u in units)
         for unit in units:

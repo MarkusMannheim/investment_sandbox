@@ -42,3 +42,9 @@ technologies = ["ocgt", "ccgt", "battery_4h"]
 reliability_standard = 0.00002
 # How many years a contract fixes a plant's income for
 contract_years = 12
+
+[carbon]
+# The carbon price as a share of the AER's value of emissions reduction. Zero is no price
+share = 0.0
+# The first year coal and gas pay it
+first_year = 2030

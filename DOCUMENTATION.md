@@ -108,6 +108,12 @@ A longer contract costs less each year but is paid for more years. In the defaul
 
 The model puts no price on the risk the government carries under the contracts, and a longer contract moves more of that risk to the government.
 
+## The carbon price
+
+From a chosen year, coal and gas pay a carbon price on each tonne they emit, which adds to their running cost and so to their offer. The price is a share of the Australian Energy Regulator's value of emissions reduction, which in the model's dollars rises from $89 a tonne in 2027 to $344 in 2046. At 100% they pay the full value, and at 0%, the default, there is no price. A full price in 2030 adds $99 a megawatt hour to the offer of coal and $41 to that of a new combined cycle plant, which puts combined cycle gas ahead of coal in the stack. The money goes to the government and is reported as the carbon price paid.
+
+The firms know the price and when it starts, as they know when coal closes. They judge a plant on its income 3 and 6 years ahead, so a price that starts in 2035 first enters the forecast in 2029, and a gas plant's test does not see the price keep rising through the plant's life. Coal still closes on its fixed dates.
+
 ## The outputs
 
 - Unmet demand is the energy that could not be supplied.
@@ -115,7 +121,9 @@ The model puts no price on the risk the government carries under the contracts, 
 - Hours at the price cap count how often plant and demand response ran out.
 - The bill is what consumers pay for energy: supply at the spot price and unmet demand at the price cap.
 - Underwriting is reported on two measures. One is what the contracts cost during the 20 years of the run. The other is what they were expected to cost over their whole terms when they were signed, which counts the years after the run ends.
+- The carbon price paid is what coal and gas pay the government on their emissions.
 - The resource cost is what it costs to build and run the system: fuel and demand response, the maintenance of plant and the capital cost of plant committed during the run.
+- Emissions are the tonnes of carbon dioxide equivalent from coal and gas. The emissions intensity divides them by the energy that coal, gas, wind and solar generated, and the renewable share is the part of that energy from wind and solar.
 - Megawatts committed are reported by technology, for the firms and for the tender.
 
 Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 225.3 GWh over the run, which is 0.0153% of demand and 7.6 times the standard of 0.002%. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $7.1bn with caution at 1.
@@ -132,6 +140,8 @@ The bill and the resource cost can move apart. With caution at 1 the average pri
 | Bidders | The technologies that can bid in the tender | What the tender buys and whether it closes the gap |
 | Contract length | The years a contract fixes a plant's income for | The contracts cost less in each year and run for more years |
 | Reliability standard | The unmet demand the government accepts in the forecast | How much the tender buys |
+| Carbon price | The share of the AER's value of emissions reduction that coal and gas pay on each tonne they emit | Emissions fall and wind and solar take a larger share of generation. The price and the resource cost rise |
+| First year of the carbon price | The year coal and gas start to pay it | The firms build more wind and solar from 6 years before, when the price enters the forecast |
 
 ## What the model leaves out
 

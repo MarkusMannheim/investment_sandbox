@@ -16,7 +16,10 @@ HEADLINE = {"unserved_gwh": "Unmet demand (GWh)", "price_paid": "Average price p
             "cap_hours": "Hours at the price cap", "bill_bn": "The bill ($bn)",
             "underwriting_bn": "Underwriting paid in the run ($bn)",
             "expected_underwriting_bn": "Underwriting expected over the contracts' terms ($bn)",
+            "carbon_bn": "Carbon price paid ($bn)",
             "resource_cost_bn": "Resource cost ($bn)",
+            "emissions_mt": "Emissions (Mt CO2-e)", "emissions_intensity": "Emissions intensity (kg/MWh)",
+            "renewable_share": "Renewable share of generation (%)",
             "built_mw": "Committed by firms (MW)", "bought_mw": "Bought by tender (MW)"}
 
 
@@ -29,7 +32,11 @@ def summary(result: Run) -> dict[str, float]:
         "bill_bn": result.bill / 1e9,
         "underwriting_bn": result.underwriting_cost / 1e9,
         "expected_underwriting_bn": result.expected_underwriting_cost / 1e9,
+        "carbon_bn": result.carbon_cost / 1e9,
         "resource_cost_bn": result.resource_cost / 1e9,
+        "emissions_mt": result.emissions_t / 1e6,
+        "emissions_intensity": result.emissions_intensity * 1e3,
+        "renewable_share": result.renewable_share * 100,
         "built_mw": sum(result.built_mw.values()),
         "bought_mw": sum(result.bought_mw.values()),
     }

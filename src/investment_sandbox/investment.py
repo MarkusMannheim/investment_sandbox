@@ -85,7 +85,8 @@ def new_unit(tech: TechCost, name: str, mw: float, year: int) -> Unit:
     return Unit(unit=name, technology=tech.technology, capacity_mw=mw, availability=tech.availability,
                 srmc_per_mwh=tech.srmc_per_mwh, commissioned_year=start,
                 retirement_year=start + tech.life_years, fom_per_kw_year=tech.fom_per_kw_year,
-                duration_h=tech.duration_h, annual_capital_per_mw=tech.capex_per_kw * 1000.0 * tech.crf)
+                duration_h=tech.duration_h, emissions_t_per_mwh=tech.emissions_t_per_mwh,
+                annual_capital_per_mw=tech.capex_per_kw * 1000.0 * tech.crf)
 
 
 @dataclass(frozen=True)

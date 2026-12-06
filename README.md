@@ -59,11 +59,12 @@ The model needs Python 3.11 or later. There is no solver to install and no data 
 
 ## What to change
 
-The notebook's settings sit in one cell. Start with these three.
+The notebook's settings sit in one cell. Start with these four.
 
 - Lower `CAUTION` from 1.0 towards 0.0, where the firms build whatever breaks even.
 - Change the tender's `CONTRACT_YEARS` (default is 12) and see what it does to the government's cost and the hurdle bidders face.
 - Change the `DEMAND_PATH` from `central` to `low` or `high`.
+- Set a carbon price with `CARBON_PRICE`, the percentage of the Australian Energy Regulator's value of emissions reduction that coal and gas pay on each tonne they emit (default is 0, no price; 100 is the full value), and its first year with `CARBON_FROM` (default is 2030).
 
 ## Licence and data
 

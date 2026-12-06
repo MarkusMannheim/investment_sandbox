@@ -56,6 +56,9 @@ class Year:
     cap_hours: int                  # hours priced at the price cap
     served_mwh: float
     unserved_mwh: float
+    generated_mwh: float            # by coal, gas, wind and solar, before batteries and demand response
+    renewable_mwh: float            # by wind and solar
+    emissions_t: float
     capacity_mw: dict[str, float]
     generation_mwh: dict[str, float]
     income: dict[str, float]        # each plant's income above its running cost
@@ -68,6 +71,7 @@ class Year:
     energy_cost: float              # energy supplied, at the spot price
     unserved_cost: float            # unmet demand at the price cap
     running_cost: float             # fuel, and demand response at its price
+    carbon_cost: float              # what coal and gas paid on their emissions
     fixed_cost: float               # fixed operating cost of plant in service
     capital_cost: float             # annualised capital of plant committed during the run
     underwriting_cost: float        # what the contracts cost whoever stands behind them, net
@@ -86,6 +90,16 @@ class Year:
     def price_paid(self) -> float:
         """The average price of a megawatt hour supplied."""
         return self.energy_cost / self.served_mwh
+
+    @property
+    def emissions_intensity(self) -> float:
+        """Tonnes of emissions a megawatt hour generated."""
+        return self.emissions_t / self.generated_mwh
+
+    @property
+    def renewable_share(self) -> float:
+        """The share of energy generated that came from wind and solar."""
+        return self.renewable_mwh / self.generated_mwh
 
     @property
     def built_mw(self) -> dict[str, float]:
@@ -152,6 +166,11 @@ class Run:
         return sum(c.expected_cost for c in self.contracts)
 
     @property
+    def carbon_cost(self) -> float:
+        """What coal and gas paid the government on their emissions in the years of the run."""
+        return sum(y.carbon_cost for y in self.years)
+
+    @property
     def resource_cost(self) -> float:
         return sum(y.resource_cost for y in self.years)
 
@@ -162,6 +181,18 @@ class Run:
     @property
     def cap_hours(self) -> int:
         return sum(y.cap_hours for y in self.years)
+
+    @property
+    def emissions_t(self) -> float:
+        return sum(y.emissions_t for y in self.years)
+
+    @property
+    def emissions_intensity(self) -> float:
+        return self.emissions_t / sum(y.generated_mwh for y in self.years)
+
+    @property
+    def renewable_share(self) -> float:
+        return sum(y.renewable_mwh for y in self.years) / sum(y.generated_mwh for y in self.years)
 
 
 PACE_YEARS = 5
@@ -225,12 +256,16 @@ def run(settings: Settings, seed: int = 1, caution: float | None = None, tender:
             result.contracts += awards
 
         served = demand - dispatched.unserved
+        renewable = float(dispatched.wind_used.sum() + dispatched.solar_used.sum())
+        emissions = float((dispatched.generation * stack.emissions[:, None]).sum())
         result.years.append(Year(
             year=year, weather_year=weather.years[w], average_mw=average, peak_mw=peak,
             mean_price=float(dispatched.price.mean()),
             cap_hours=int((dispatched.price >= cap).sum()),
             served_mwh=float(served.sum()),
             unserved_mwh=dispatched.unserved_mwh,
+            generated_mwh=float(dispatched.generation[:stack.thermal_rows].sum()) + renewable,
+            renewable_mwh=renewable, emissions_t=emissions,
             capacity_mw=capacity_by_technology(units, year),
             generation_mwh=generation_by_technology(dispatched, stack),
             income=income, view=decision.first_view, last_view=decision.last_view,
@@ -238,7 +273,9 @@ def run(settings: Settings, seed: int = 1, caution: float | None = None, tender:
             builds=decision.builds, awards=awards, stopped=decision.stopped or tender_stopped,
             energy_cost=float((dispatched.price * served).sum()),
             unserved_cost=dispatched.unserved_mwh * cap,
-            running_cost=float((dispatched.generation * stack.offer[:, None]).sum()),
+            # Carbon payments go from plant to the government and use no resources, so the running cost leaves them out
+            running_cost=float((dispatched.generation * stack.offer[:, None]).sum()) - emissions * stack.carbon_price,
+            carbon_cost=emissions * stack.carbon_price,
             fixed_cost=sum(u.fom_per_kw_year * 1000.0 * u.capacity_mw for u in live),
             capital_cost=sum(u.annual_capital_per_mw * u.capacity_mw for u in live),
             underwriting_cost=underwriting,

@@ -16,6 +16,7 @@ SECTIONS = {
     "forward": {"years_ahead"},
     "investment": {"caution", "block_fraction_of_peak", "max_blocks_per_year"},
     "tender": {"technologies", "reliability_standard", "contract_years"},
+    "carbon": {"share", "first_year"},
 }
 
 
@@ -47,6 +48,7 @@ class Unit:
     retirement_year: int
     fom_per_kw_year: float
     duration_h: float | None
+    emissions_t_per_mwh: float = 0.0
     # Zero for plant standing at the start, whose capital is already spent
     annual_capital_per_mw: float = 0.0
 
@@ -79,6 +81,7 @@ class TechCost:
     lead_years: int
     life_years: int
     duration_h: float | None
+    emissions_t_per_mwh: float
 
     @property
     def crf(self) -> float:
@@ -115,10 +118,13 @@ class Settings:
     forward: dict[str, Any]
     investment: dict[str, Any]
     tender: dict[str, Any]
+    carbon: dict[str, Any]
     fleet: tuple[Unit, ...] = field(repr=False, default=())
     dsr: tuple[DsrTier, ...] = field(repr=False, default=())
     tech_costs: tuple[TechCost, ...] = field(repr=False, default=())
     growth: tuple[GrowthPath, ...] = field(repr=False, default=())
+    # The AER's value of emissions reduction by calendar year, $ a tonne
+    emissions_value: dict[int, float] = field(repr=False, default_factory=dict)
 
     def tech(self, technology: str) -> TechCost:
         for t in self.tech_costs:
@@ -130,6 +136,13 @@ class Settings:
     def years(self) -> range:
         start = int(self.time["start_year"])
         return range(start, start + int(self.time["years"]))
+
+    def carbon_price(self, year: int) -> float:
+        """What coal and gas pay a tonne of emissions in a year: a share of the AER's value from the start year."""
+        if year < int(self.carbon["first_year"]):
+            return 0.0
+        # The AER's values end in 2050, and later years are held at its value
+        return float(self.carbon["share"]) * self.emissions_value[min(year, max(self.emissions_value))]
 
 
 def load_settings(overrides: dict[str, dict[str, Any]] | None = None) -> Settings:
@@ -169,6 +182,7 @@ def load_settings(overrides: dict[str, dict[str, Any]] | None = None) -> Setting
             retirement_year=int(_num(r, "retirement_year", 9999)),
             fom_per_kw_year=_num(r, "fom_per_kw_year", 0.0),
             duration_h=_num(r, "duration_h"),
+            emissions_t_per_mwh=float(r["emissions_t_per_mwh"]),
         )
         for r in read_csv("fleet.csv")
     )
@@ -188,6 +202,7 @@ def load_settings(overrides: dict[str, dict[str, Any]] | None = None) -> Setting
             lead_years=int(_num(r, "lead_years", 2)),
             life_years=int(_num(r, "life_years", 25)),
             duration_h=_num(r, "duration_h"),
+            emissions_t_per_mwh=float(r["emissions_t_per_mwh"]),
         )
         for r in read_csv("tech_costs.csv")
     )
@@ -196,6 +211,7 @@ def load_settings(overrides: dict[str, dict[str, Any]] | None = None) -> Setting
                    annual_growth=float(r["annual_growth"]))
         for r in read_csv("growth.csv")
     )
+    emissions_value = {int(r["year"]): float(r["value_per_tonne"]) for r in read_csv("carbon_price.csv")}
     total = sum(g.weight for g in growth)
     if abs(total - 1.0) > 1e-3:
         raise ValueError(f"growth path weights sum to {total}, not 1")
@@ -207,12 +223,16 @@ def load_settings(overrides: dict[str, dict[str, Any]] | None = None) -> Setting
     ahead = list(raw["forward"]["years_ahead"])
     if not ahead or ahead != sorted(set(ahead)) or ahead[0] < 1:
         raise ValueError("the forecast's years ahead must be whole years in rising order")
+    if float(raw["carbon"]["share"]) < 0:
+        raise ValueError("the carbon price cannot be a negative share of the AER's value")
+    if int(raw["carbon"]["first_year"]) < min(emissions_value):
+        raise ValueError(f"the AER's values start in {min(emissions_value)}")
     slow = [t.technology for t in tech_costs if t.lead_years > ahead[-1]]
     if slow:
         raise ValueError(f"the forecast looks {ahead[-1]} years ahead, too near to judge: {', '.join(slow)}")
     return Settings(
         market=raw["market"], time=raw["time"], demand=raw["demand"],
         storage=raw["storage"], forward=raw["forward"], investment=raw["investment"],
-        tender=raw["tender"],
-        fleet=fleet, dsr=dsr, tech_costs=tech_costs, growth=growth,
+        tender=raw["tender"], carbon=raw["carbon"],
+        fleet=fleet, dsr=dsr, tech_costs=tech_costs, growth=growth, emissions_value=emissions_value,
     )

@@ -54,7 +54,7 @@ def anticipated_entry(pace_mw: dict[str, float], year: int, ahead: int, settings
         if mw > 0:
             out.append(Unit(f"anticipated_{tech.technology}", tech.technology, mw, tech.availability,
                             tech.srmc_per_mwh, year + ahead, year + ahead + 1, tech.fom_per_kw_year,
-                            tech.duration_h))
+                            tech.duration_h, tech.emissions_t_per_mwh))
     return tuple(out)
 
 
@@ -88,7 +88,7 @@ def one_year(units: tuple[Unit, ...], year: int, ahead: int, average_mw: float, 
             for tech in settings.tech_costs:
                 rents[tech.technology].append(
                     stored[tech.duration_h] if tech.duration_h
-                    else rent_per_mw(result.price, tech, weather.wind_cf[w], weather.solar_cf[w]))
+                    else rent_per_mw(result.price, tech, weather.wind_cf[w], weather.solar_cf[w], stack.carbon_price))
             unserved.append(result.unserved_mwh)
             energy.append(float(demand.sum()))
             mean_price.append(float(result.price.mean()))
