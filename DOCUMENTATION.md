@@ -100,7 +100,7 @@ The plant the tender buys enters later forecasts and lowers what new plant can e
 
 ## The length of the contract
 
-Changing the length of the contracts changes their cost and changes reliability very little. In the default run 13.7 GWh goes unmet with contracts of 4, 12 or 25 years, because the tender keeps buying plant until the forecast meets the reliability standard.
+Changing the length of the contracts changes their cost and changes reliability far less than the tender itself does. In the default run 13.7 GWh goes unmet with contracts of 4, 12 or 25 years. All of it falls from 2029 to 2031, before any plant the tender buys can be running, and from 2032 nothing goes unmet at any length. On other draws a longer contract can leave less unmet, for example by changing which technology wins a block and so when the plant arrives.
 
 A longer contract fixes more of a plant's income, and the firm adds caution only for the share left to the market. The model weights each year by its value at the 7% cost of capital, and on that basis a 12-year contract fixes 68% of the income of a plant that lasts 25 years.
 
