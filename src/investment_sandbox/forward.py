@@ -75,7 +75,6 @@ def one_year(units: tuple[Unit, ...], year: int, ahead: int, average_mw: float, 
     fleet += tuple(Unit(f"first_{t.technology}", t.technology, 1.0, t.availability, t.srmc_per_mwh, target, target + 1,
                         t.fom_per_kw_year, t.duration_h) for t in settings.tech_costs
                    if t.duration_h and t.duration_h not in lengths)
-    stack = build_stack(fleet, target, settings)
     futures, rents = [], {t.technology: [] for t in settings.tech_costs}
     unserved, energy, mean_price = [], [], []
     for path, growth in zip(settings.growth, outlook_growth(settings, arriving)):
@@ -83,6 +82,8 @@ def one_year(units: tuple[Unit, ...], year: int, ahead: int, average_mw: float, 
         for w, weather_year in enumerate(weather.years):
             futures.append(Future(path.path, growth, weather_year, path.weight / len(weather)))
             demand = demand_mw(weather.demand_shape[w], average)
+            # Demand response follows each outlook's own peak
+            stack = build_stack(fleet, target, settings, float(demand.max()))
             result = dispatch_year(stack, demand, weather.wind_cf[w], weather.solar_cf[w], settings)
             stored = battery_income_per_mw(result, stack)
             for tech in settings.tech_costs:

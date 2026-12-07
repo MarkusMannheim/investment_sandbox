@@ -18,7 +18,7 @@ Each hour, the plant available is stacked cheapest first, and the price is the r
 
 Batteries work within a calendar day. Each day they move energy from the cheapest hours to the dearest, wherever the gap in price covers their losses. They deliver 85% of what they store. They charge only from spare capacity, either wind and solar that would otherwise be curtailed or coal and gas plant not running at full output, and never from demand response. The model does not track how full a battery is. It requires only that each day's charging and discharging balance, so a battery can discharge in the small hours with energy it charges later the same day.
 
-Customers are paid to use less where that is cheaper than running the dearest plant. This demand response comes in four steps, priced from $300 to $10,000 per megawatt hour, and each step takes its place in the stack by its price. Past the last step the price is the cap of $20,300, and demand that still cannot be met is counted at that price.
+Customers are paid to use less where that is cheaper than running the dearest plant. This demand response comes in four steps, priced from $300 to $10,000 per megawatt hour, and each step takes its place in the stack by its price. How much there is follows AEMO's projection for New South Wales under Step Change, as a share of peak demand, which rises from 2.57% in 2027 to 3.96% in 2046. The share is applied to the model's own peak in each year, so demand response grows with demand. Past the last step the price is the cap of $20,300, and demand that still cannot be met is counted at that price.
 
 The table shows the stack in 2027, the first year of the run. It leaves out batteries, which have no offer price.
 
@@ -30,7 +30,7 @@ The table shows the stack in 2027, the first year of the run. It leaves out batt
 | Gas peakers | 2,600 | 181 |
 | Demand response, first step | 1 | 300 |
 | Distillate peaker | 600 | 480 |
-| Demand response, three further steps | 363 | 500 to 10,000 |
+| Demand response, three further steps | 318 | 500 to 10,000 |
 | Price cap | | 20,300 |
 
 ## The forecast and foresight
@@ -67,12 +67,12 @@ The table compares the two against firms with no caution.
 
 | | No caution | No caution, AEMO's rates by technology | Caution at 1 |
 | --- | --- | --- | --- |
-| Years with unmet demand (of 20) | 3 | 4 | 14 |
-| Resource cost ($bn) | 140.9 | 150.4 | 140.6 |
-| Gas committed (MW) | 18,235 | 17,113 | 11,424 |
-| Wind committed (MW) | 3,641 | 6,646 | 13,232 |
+| Years with unmet demand (of 20) | 3 | 3 | 14 |
+| Resource cost ($bn) | 140.6 | 150.2 | 141.0 |
+| Gas committed (MW) | 18,296 | 17,825 | 11,435 |
+| Wind committed (MW) | 4,877 | 6,074 | 13,196 |
 
-With AEMO's rates the system costs $9.5bn more and demand goes unmet in four of the 20 years. With caution it costs $0.3bn less and demand goes unmet in 14.
+With AEMO's rates the system costs $9.6bn more and demand goes unmet in three of the 20 years, as with no caution. With caution it costs $0.4bn more and demand goes unmet in 14.
 
 The model keeps the single 7% and charges caution on top, so caution takes the place of the premium that differs by technology. The 7% still includes a general return for risk, so the two may overlap.
 
@@ -84,7 +84,7 @@ Five technologies can be built: gas peakers, combined cycle gas, wind, solar and
 
 The starting fleet has four coal stations, which close in 2029, 2033, 2036 and 2040. They are 8,800 MW of the model's 22,000 MW of plant in 2027, so the firms have to replace them as well as meet growing demand.
 
-No firm can build its way out of a shortfall that is nearer than the lead times. In the default run the first closure takes out 3,000 MW in 2029, when the only new plant that can be running is solar, and between 6 and 7 GWh goes unmet that year with or without caution or a tender.
+No firm can build its way out of a shortfall that is nearer than the lead times. In the default run the first closure takes out 3,000 MW in 2029, when the only new plant that can be running is solar, and 7.0 GWh goes unmet that year with or without caution or a tender.
 
 ## How the tender works
 
@@ -100,7 +100,7 @@ The plant the tender buys enters later forecasts and lowers what new plant can e
 
 ## The length of the contract
 
-Changing the length of the contracts changes their cost and changes reliability very little. Unmet demand in the default run is 14.3 GWh with contracts of 4 years and 13.8 GWh with contracts of 12 or 25 years, because the tender keeps buying plant until the forecast meets the reliability standard.
+Changing the length of the contracts changes their cost and changes reliability very little. In the default run 13.7 GWh goes unmet with contracts of 4, 12 or 25 years, because the tender keeps buying plant until the forecast meets the reliability standard.
 
 A longer contract fixes more of a plant's income, and the firm adds caution only for the share left to the market. The model weights each year by its value at the 7% cost of capital, and on that basis a 12-year contract fixes 68% of the income of a plant that lasts 25 years.
 
@@ -126,9 +126,9 @@ The firms know the price and when it starts, as they know when coal closes. They
 - Emissions are the tonnes of carbon dioxide equivalent from coal and gas. The emissions intensity divides them by the energy that coal, gas, wind and solar generated, and the renewable share is the part of that energy from wind and solar.
 - Megawatts committed are reported by technology, for the firms and for the tender.
 
-Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 225.3 GWh over the run, which is 0.0153% of demand and 7.6 times the standard of 0.002%. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $7.1bn with caution at 1.
+Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 200.8 GWh over the run, which is 0.0136% of demand and 6.8 times the standard of 0.002%. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $6.3bn with caution at 1.
 
-The bill and the resource cost can move apart. With caution at 1 the average price rises from $113 to $165 per megawatt hour and the bill from $168bn to $247bn, while the resource cost moves only from $140.9bn to $140.6bn. Consumers pay more through high prices in the hours when supply is short.
+The bill and the resource cost can move apart. With caution at 1 the average price rises from $116 to $171 per megawatt hour and the bill from $171bn to $256bn, while the resource cost moves only from $140.6bn to $141.0bn. Consumers pay more through high prices in the hours when supply is short.
 
 ## Settings to change
 

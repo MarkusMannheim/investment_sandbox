@@ -1,5 +1,5 @@
-tier,price_per_mwh,capacity_mw,derivation
-dsr_1,300,1.0,IASR demand side participation table for NSW; transcribed as an increment by differencing the published cumulative bands; available in every hour
-dsr_2,500,20.8,IASR demand side participation table for NSW; increment; available in every hour
-dsr_3,7500,90.4,IASR demand side participation table for NSW; increment; available in every hour
-reliability_response,10000,252.05,IASR reliability response for NSW of 364.26 MW; that published figure is the combined response so this row is its increment above the 112.21 MW band at $7500; available in every hour
+tier,price_per_mwh,share_of_response,derivation
+dsr_1,300,0.002855,"AEMO's 2025 inputs and assumptions workbook, sheet DSP, New South Wales, Step Change, the summer of the year to June 2027: 1.04 MW respond at $300 to $500, of 364.26 MW in all; available in every hour"
+dsr_2,500,0.057102,"AEMO's 2025 inputs and assumptions workbook, sheet DSP, New South Wales, Step Change, the summer of the year to June 2027: 21.84 MW respond at $500 to $7,500, 20.80 MW more than the step below; available in every hour"
+dsr_3,7500,0.248092,"AEMO's 2025 inputs and assumptions workbook, sheet DSP, New South Wales, Step Change, the summer of the year to June 2027: 112.21 MW respond above $7,500, 90.37 MW more than the step below; available in every hour"
+reliability_response,10000,0.691951,"AEMO's 2025 inputs and assumptions workbook, sheet DSP, New South Wales, Step Change, the summer of the year to June 2027: the reliability response of 364.26 MW is the combined response, 252.05 MW more than the step below; available in every hour"

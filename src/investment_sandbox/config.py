@@ -106,7 +106,7 @@ class GrowthPath:
 class DsrTier:
     tier: str
     price_per_mwh: float
-    capacity_mw: float
+    share_of_response: float
 
 
 @dataclass(frozen=True)
@@ -125,6 +125,8 @@ class Settings:
     growth: tuple[GrowthPath, ...] = field(repr=False, default=())
     # The AER's value of emissions reduction by calendar year, $ a tonne
     emissions_value: dict[int, float] = field(repr=False, default_factory=dict)
+    # AEMO's demand response by calendar year, as a share of peak demand
+    response_share: dict[int, float] = field(repr=False, default_factory=dict)
 
     def tech(self, technology: str) -> TechCost:
         for t in self.tech_costs:
@@ -143,6 +145,11 @@ class Settings:
             return 0.0
         # The AER's values end in 2050, and later years are held at its value
         return float(self.carbon["share"]) * self.emissions_value[min(year, max(self.emissions_value))]
+
+    def demand_response_mw(self, year: int, peak_mw: float) -> float:
+        """The demand response on offer in a year with this peak demand: AEMO's projected share of peak."""
+        # AEMO's projection ends in 2055, and later years are held at its value
+        return self.response_share[min(max(year, min(self.response_share)), max(self.response_share))] * peak_mw
 
 
 def load_settings(overrides: dict[str, dict[str, Any]] | None = None) -> Settings:
@@ -188,7 +195,7 @@ def load_settings(overrides: dict[str, dict[str, Any]] | None = None) -> Setting
     )
     dsr = tuple(
         DsrTier(tier=r["tier"], price_per_mwh=float(r["price_per_mwh"]),
-                capacity_mw=float(r["capacity_mw"]))
+                share_of_response=float(r["share_of_response"]))
         for r in read_csv("dsr.csv")
     )
     tech_costs = tuple(
@@ -212,9 +219,13 @@ def load_settings(overrides: dict[str, dict[str, Any]] | None = None) -> Setting
         for r in read_csv("growth.csv")
     )
     emissions_value = {int(r["year"]): float(r["value_per_tonne"]) for r in read_csv("carbon_price.csv")}
+    response_share = {int(r["year"]): float(r["percent_of_peak"]) / 100 for r in read_csv("demand_response.csv")}
     total = sum(g.weight for g in growth)
     if abs(total - 1.0) > 1e-3:
         raise ValueError(f"growth path weights sum to {total}, not 1")
+    total = sum(t.share_of_response for t in dsr)
+    if abs(total - 1.0) > 1e-3:
+        raise ValueError(f"the demand response steps' shares sum to {total}, not 1")
     unknown = set(raw["tender"]["technologies"]) - {t.technology for t in tech_costs}
     if unknown:
         raise ValueError(f"the tender names technologies with no cost row: {', '.join(sorted(unknown))}")
@@ -235,4 +246,5 @@ def load_settings(overrides: dict[str, dict[str, Any]] | None = None) -> Setting
         storage=raw["storage"], forward=raw["forward"], investment=raw["investment"],
         tender=raw["tender"], carbon=raw["carbon"],
         fleet=fleet, dsr=dsr, tech_costs=tech_costs, growth=growth, emissions_value=emissions_value,
+        response_share=response_share,
     )

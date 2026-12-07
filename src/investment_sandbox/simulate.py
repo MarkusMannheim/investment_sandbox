@@ -235,14 +235,14 @@ def run(settings: Settings, seed: int = 1, caution: float | None = None, tender:
 
     for i, year in enumerate(horizon):
         w = the_draw.weather_index[i]
-        stack = build_stack(units, year, settings)
         demand = demand_mw(weather.demand_shape[w], average)
+        peak = float(demand.max())
+        stack = build_stack(units, year, settings, peak)
         dispatched = dispatch_year(stack, demand, weather.wind_cf[w], weather.solar_cf[w], settings)
         live = [u for u in units if u.in_service(year)]
         income = unit_income(dispatched, stack)
         underwriting = sum(c.cost(income[c.unit.unit]) for c in result.contracts if c.live(year))
 
-        peak = float(demand.max())
         recent = pace(decided)
         arriving = the_draw.growth.annual_growth
         decision = decide(units, year, average, peak, settings, weather, caution, recent, arriving)

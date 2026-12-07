@@ -34,7 +34,8 @@ def offer_per_mwh(plant: TechCost | Unit, carbon_price: float) -> float:
     return plant.srmc_per_mwh + plant.emissions_t_per_mwh * carbon_price
 
 
-def build_stack(units: tuple[Unit, ...], year: int, settings: Settings) -> Stack:
+def build_stack(units: tuple[Unit, ...], year: int, settings: Settings, peak_mw: float) -> Stack:
+    """The year's plant cheapest first, with demand response sized to the year's peak demand."""
     carbon = settings.carbon_price(year)
     live = [u for u in units if u.in_service(year)]
     thermal = sorted((u for u in live if not u.is_storage and not u.is_variable),
@@ -47,7 +48,8 @@ def build_stack(units: tuple[Unit, ...], year: int, settings: Settings) -> Stack
     # Lengths dispatched one after another would favour whichever went first
     if len(groups) > 1:
         raise ValueError("the dispatch takes batteries of one length only")
-    available = [u.available_mw for u in thermal] + [t.capacity_mw for t in settings.dsr]
+    response_mw = settings.demand_response_mw(year, peak_mw)
+    available = [u.available_mw for u in thermal] + [t.share_of_response * response_mw for t in settings.dsr]
     offer = [offer_per_mwh(u, carbon) for u in thermal] + [t.price_per_mwh for t in settings.dsr]
     emissions = [u.emissions_t_per_mwh for u in thermal] + [0.0 for _ in settings.dsr]
     # A stable sort keeps plant ahead of demand response at one price
