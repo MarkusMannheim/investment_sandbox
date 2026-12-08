@@ -195,24 +195,23 @@ class Run:
         return sum(y.renewable_mwh for y in self.years) / sum(y.generated_mwh for y in self.years)
 
 
-PACE_YEARS = 5
-
-
-def pace(decided: list[dict[str, float]]) -> dict[str, float]:
-    """The megawatts committed a year, by technology, on average over the last five years."""
-    recent = decided[-PACE_YEARS:]
+def pace(decided: list[dict[str, float]], settings: Settings) -> dict[str, float]:
+    """The megawatts committed a year, by technology, on average over as many recent years as the technology takes to build."""
     out: dict[str, float] = {}
-    for year in recent:
-        for tech, mw in year.items():
-            out[tech] = out.get(tech, 0.0) + mw / len(recent)
+    for tech in settings.tech_costs:
+        recent = decided[-tech.lead_years:]
+        mw = sum(year.get(tech.technology, 0.0) for year in recent) / len(recent)
+        if mw > 0:
+            out[tech.technology] = mw
     return out
 
 
 def opening_pace(settings: Settings) -> list[dict[str, float]]:
-    """The pace the run starts with: the plant under construction, as though committed evenly over the five years before."""
+    """The commitments the run starts with: the plant under construction, as though committed evenly over the years it takes to build."""
     start = settings.years[0]
     pipeline = by_technology(u for u in settings.fleet if u.commissioned_year >= start)
-    return [{tech: mw / PACE_YEARS for tech, mw in pipeline.items()} for _ in range(PACE_YEARS)]
+    longest = max(t.lead_years for t in settings.tech_costs)
+    return [{tech: mw / settings.tech(tech).lead_years for tech, mw in pipeline.items()} for _ in range(longest)]
 
 
 def capacity_by_technology(units: tuple[Unit, ...], year: int) -> dict[str, float]:
@@ -243,7 +242,7 @@ def run(settings: Settings, seed: int = 1, caution: float | None = None, tender:
         income = unit_income(dispatched, stack)
         underwriting = sum(c.cost(income[c.unit.unit]) for c in result.contracts if c.live(year))
 
-        recent = pace(decided)
+        recent = pace(decided, settings)
         arriving = the_draw.growth.annual_growth
         decision = decide(units, year, average, peak, settings, weather, caution, recent, arriving)
         units = units + tuple(b.unit for b in decision.builds)

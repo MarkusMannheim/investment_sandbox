@@ -41,7 +41,7 @@ The three paths are centred on the growth that is arriving. One grows at that ra
 
 Inside an outlook everything is known and the cheapest plant runs first, as in a least-cost model. No firm knows which outlook will arrive.
 
-The plant in a forecast year is the plant standing or already committed, less what will have retired, plus what others are assumed to add if building continues at the pace of the last 5 years. The assumed additions are the same on every demand path, and they do not respond to the prices the forecast shows.
+The plant in a forecast year is the plant standing or already committed, less what will have retired, plus what others are assumed to add before that year. For each technology the model averages the megawatts committed a year over its lead time, the years it takes to build, and assumes commitments continue at that rate. The average comes to the plant under construction divided by the lead time, and at the start of the run it is worked out from the plant under construction then. The assumed additions are the same on every demand path, and they do not respond to the prices the forecast shows.
 
 There is one forecast at a time, and every firm and the government's tender use the same one. What a firm takes from it is the income per megawatt that each technology would earn above its running cost in each outlook. A plant is judged on the forecast years by which it could be running. Wind, solar and batteries can be built within 3 years, so their income is averaged over the two years. Gas takes 5 or 6 years, so it is judged on the sixth year alone.
 
@@ -67,12 +67,12 @@ The table compares the two against firms with no caution.
 
 | | No caution | No caution, AEMO's rates by technology | Caution at 1 |
 | --- | --- | --- | --- |
-| Years with unmet demand (of 20) | 3 | 3 | 14 |
-| Resource cost ($bn) | 140.6 | 150.2 | 141.0 |
-| Gas committed (MW) | 18,296 | 17,825 | 11,435 |
-| Wind committed (MW) | 4,877 | 6,074 | 13,196 |
+| Years with unmet demand (of 20) | 2 | 4 | 13 |
+| Resource cost ($bn) | 140.6 | 150.3 | 140.8 |
+| Gas committed (MW) | 17,668 | 17,286 | 11,462 |
+| Wind committed (MW) | 4,809 | 5,495 | 12,545 |
 
-With AEMO's rates the system costs $9.6bn more and demand goes unmet in three of the 20 years, as with no caution. With caution it costs $0.4bn more and demand goes unmet in 14.
+With AEMO's rates the system costs $9.7bn more and demand goes unmet in four of the 20 years, against two with no caution. With caution it costs $0.2bn more and demand goes unmet in 13.
 
 The model keeps the single 7% and charges caution on top, so caution takes the place of the premium that differs by technology. The 7% still includes a general return for risk, so the two may overlap.
 
@@ -84,7 +84,7 @@ Five technologies can be built: gas peakers, combined cycle gas, wind, solar and
 
 The starting fleet has four coal stations, which close in 2029, 2033, 2036 and 2040. They are 8,800 MW of the model's 22,000 MW of plant in 2027, so the firms have to replace them as well as meet growing demand.
 
-No firm can build its way out of a shortfall that is nearer than the lead times. In the default run the first closure takes out 3,000 MW in 2029, when the only new plant that can be running is solar, and 7.0 GWh goes unmet that year with or without caution or a tender.
+No firm can build its way out of a shortfall that is nearer than the lead times. In the default run the first closure takes out 3,000 MW in 2029, when the only new plant that can be running is solar, and 7.3 GWh goes unmet that year with or without caution or a tender.
 
 ## How the tender works
 
@@ -96,7 +96,7 @@ A contract pays the plant a fixed sum each year and takes the plant's market inc
 
 The government that runs the tender pays the fixed sums and receives the market income. The difference is the underwriting cost, and the model reports it apart from the consumers' bill.
 
-The plant the tender buys enters later forecasts and lowers what new plant can expect to earn, so the firms build less for themselves. In the default run they commit less than half as much as they do without the tender.
+The plant the tender buys enters later forecasts and lowers what new plant can expect to earn, so the firms build less for themselves. In the default run they commit about half as much as they do without the tender.
 
 ## The length of the contract
 
@@ -126,9 +126,9 @@ The firms know the price and when it starts, as they know when coal closes. They
 - Emissions are the tonnes of carbon dioxide equivalent from coal and gas. The emissions intensity divides them by the energy that coal, gas, wind and solar generated, and the renewable share is the part of that energy from wind and solar.
 - Megawatts committed are reported by technology, for the firms and for the tender.
 
-Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 200.8 GWh over the run, which is 0.0136% of demand and 6.8 times the standard of 0.002%. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $6.3bn with caution at 1.
+Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 216.9 GWh over the run, which is 0.0147% of demand and 7.4 times the standard of 0.002%. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $6.8bn with caution at 1.
 
-The bill and the resource cost can move apart. With caution at 1 the average price rises from $116 to $171 per megawatt hour and the bill from $171bn to $256bn, while the resource cost moves only from $140.6bn to $141.0bn. Consumers pay more through high prices in the hours when supply is short.
+The bill and the resource cost can move apart. With caution at 1 the average price rises from $113 to $163 per megawatt hour and the bill from $168bn to $244bn, while the resource cost moves only from $140.6bn to $140.8bn. Consumers pay more through high prices in the hours when supply is short.
 
 ## Settings to change
 
