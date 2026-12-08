@@ -15,14 +15,14 @@ The table compares three runs on the same demand and weather: firms with no caut
 
 | | No caution | Caution | Caution and tender |
 | --- | --- | --- | --- |
-| Unmet demand (GWh) | 12.8 | 216.9 | 14.5 |
-| Years with unmet demand (of 20) | 2 | 13 | 3 |
-| Average price paid ($/MWh) | 113 | 163 | 117 |
-| Consumers' bill ($bn) | 167.6 | 244.4 | 172.2 |
-| Cost of the tender's contracts during the run ($bn) | 0 | 0 | 17.8 |
-| Resource cost ($bn) | 140.6 | 140.8 | 141.2 |
+| Unmet demand (GWh) | 16.8 | 379.6 | 15.3 |
+| Years with unmet demand (of 20) | 6 | 17 | 3 |
+| Average price paid ($/MWh) | 127 | 212 | 123 |
+| Consumers' bill ($bn) | 187.8 | 320.7 | 181.2 |
+| Cost of the tender's contracts during the run ($bn) | 0 | 0 | 18.6 |
+| Resource cost ($bn) | 139.7 | 142.9 | 140.6 |
 
-Caution leaves demand unmet and raises what consumers pay, while the system costs about the same to build and run. The tender closes most of the gap, at a cost to the government that runs it.
+Caution leaves demand unmet and raises what consumers pay, while the system costs about 2% more to build and run. The tender closes most of the gap, at a cost to the government that runs it.
 
 The numbers above will change depending on the model run and the parameters used.
 
@@ -32,7 +32,7 @@ The model repeats five steps each year.
 
 1. Dispatch sets a price for each hour.
 2. A forecast shows what new plant would earn 3 and 6 years ahead, in nine outlooks for demand and weather.
-3. Firms commit plant for as long as any technology clears its hurdle, which is the plant's cost plus the firms' caution.
+3. Firms commit plant for as long as the next plant still clears its hurdle once it is counted in the forecast. The hurdle is the plant's cost plus the firms' caution.
 4. If the forecast still shows too much unmet demand, a government tender buys enough plant to close the gap, under long contracts.
 5. Demand grows and the next year begins.
 

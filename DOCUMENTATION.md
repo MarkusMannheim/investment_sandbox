@@ -6,7 +6,7 @@ The model follows one region, hour by hour, for 20 years, from 2027 to 2046. Fir
 
 1. Dispatch works out which plant runs in each hour of the year and what the price is.
 2. A forecast shows what new plant would earn.
-3. Firms commit plant, one block at a time, for as long as any technology clears its hurdle.
+3. Firms commit plant, one block at a time, for as long as a block still clears its hurdle once it is in the forecast.
 4. If the forecast still shows too much unmet demand, a government tender buys enough plant to close the gap.
 5. Demand grows and the next year begins.
 
@@ -67,18 +67,18 @@ The table compares the two against firms with no caution.
 
 | | No caution | No caution, AEMO's rates by technology | Caution at 1 |
 | --- | --- | --- | --- |
-| Years with unmet demand (of 20) | 2 | 4 | 13 |
-| Resource cost ($bn) | 140.6 | 150.3 | 140.8 |
-| Gas committed (MW) | 17,668 | 17,286 | 11,462 |
-| Wind committed (MW) | 4,809 | 5,495 | 12,545 |
+| Years with unmet demand (of 20) | 6 | 6 | 17 |
+| Resource cost ($bn) | 139.7 | 148.9 | 142.9 |
+| Gas committed (MW) | 17,423 | 16,856 | 10,954 |
+| Wind committed (MW) | 8,447 | 7,789 | 13,137 |
 
-With AEMO's rates the system costs $9.7bn more and demand goes unmet in four of the 20 years, against two with no caution. With caution it costs $0.2bn more and demand goes unmet in 13.
+With AEMO's rates the system costs $9.3bn more and demand goes unmet in six of the 20 years, as it does with no caution. With caution it costs $3.2bn more and demand goes unmet in 17.
 
 The model keeps the single 7% and charges caution on top, so caution takes the place of the premium that differs by technology. The 7% still includes a general return for risk, so the two may overlap.
 
 ## What the firms build
 
-When any technology clears its hurdle, a firm commits one block of the technology furthest past it. A block is 4% of peak demand, about 500 MW in 2027. The forecast is rebuilt with that block in it, which usually lowers what the next plant can expect to earn, and the firms look again. The year's building stops when nothing clears.
+When any technology clears its hurdle, a firm tries one block of the technology furthest past it. A block is 4% of peak demand, about 500 MW in 2027. The forecast is rebuilt with the block in it, which usually lowers what the plant can expect to earn. The firm commits the block only if the plant still clears its hurdle, and otherwise tries the technology next furthest past it. The firms look again after each block committed, and the year's building stops when no technology's block clears its hurdle once it is in the forecast.
 
 Five technologies can be built: gas peakers, combined cycle gas, wind, solar and batteries of 4 hours. Solar takes 2 years to build, wind and batteries 3, gas peakers 5 and combined cycle gas 6. These lead times are AEMO's, from the inputs to its Integrated System Plan.
 
@@ -96,7 +96,7 @@ A contract pays the plant a fixed sum each year and takes the plant's market inc
 
 The government that runs the tender pays the fixed sums and receives the market income. The difference is the underwriting cost, and the model reports it apart from the consumers' bill.
 
-The plant the tender buys enters later forecasts and lowers what new plant can expect to earn, so the firms build less for themselves. In the default run they commit about half as much as they do without the tender.
+The plant the tender buys enters later forecasts and lowers what new plant can expect to earn, so the firms build less for themselves. In the default run they commit less than half as much as they do without the tender.
 
 ## The length of the contract
 
@@ -104,9 +104,7 @@ Changing the length of the contracts changes their cost and changes reliability 
 
 A longer contract fixes more of a plant's income, and the firm adds caution only for the share left to the market. The model weights each year by its value at the 7% cost of capital, and on that basis a 12-year contract fixes 68% of the income of a plant that lasts 25 years.
 
-A longer contract costs less each year but is paid for more years. In the default run the extra years outweigh the lower yearly cost, so the total over the term rises with the length of the contract.
-
-The model puts no price on the risk the government carries under the contracts, and a longer contract moves more of that risk to the government.
+A longer contract costs less each year but is paid for more years. The model puts no price on the risk the government carries under the contracts, and a longer contract moves more of that risk to the government.
 
 ## The carbon price
 
@@ -126,15 +124,15 @@ The firms know the price and when it starts, as they know when coal closes. They
 - Emissions are the tonnes of carbon dioxide equivalent from coal and gas. The emissions intensity divides them by the energy that coal, gas, wind and solar generated, and the renewable share is the part of that energy from wind and solar.
 - Megawatts committed are reported by technology, for the firms and for the tender.
 
-Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 216.9 GWh over the run, which is 0.0147% of demand and 7.4 times the standard of 0.002%. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $6.8bn with caution at 1.
+Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 379.6 GWh over the run, which is 0.0257% of demand and 12.9 times the standard of 0.002%. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $11.9bn with caution at 1.
 
-The bill and the resource cost can move apart. With caution at 1 the average price rises from $113 to $163 per megawatt hour and the bill from $168bn to $244bn, while the resource cost moves only from $140.6bn to $140.8bn. Consumers pay more through high prices in the hours when supply is short.
+The bill and the resource cost can move apart. With caution at 1 the average price rises from $127 to $212 per megawatt hour and the bill from $188bn to $321bn, while the resource cost rises from $139.7bn to $142.9bn. Consumers pay more through high prices in the hours when supply is short.
 
 ## Settings to change
 
 | Setting | What it changes | What to look for |
 | --- | --- | --- |
-| Caution | How strongly the firms dislike risk | Little changes up to about 0.25. Above that, unmet demand and the price rise with the setting and the resource cost barely moves |
+| Caution | How strongly the firms dislike risk | Unmet demand and the price rise with the setting, and the resource cost rises far less |
 | Demand path | Whether the low, central or high path arrives | How much is built and how much the contracts cost |
 | Seed | The weather year drawn for each year of the run | Prices and unmet demand change, and what is built changes little |
 | Bidders | The technologies that can bid in the tender | What the tender buys and whether it closes the gap |

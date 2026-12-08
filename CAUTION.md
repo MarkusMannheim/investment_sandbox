@@ -34,47 +34,47 @@ What the firm gives up depends only on how far the outcomes sit from the average
 
 ## Why gas peakers are held back
 
-The table gives the incomes per megawatt in the forecast made in 2040, after that year's building, in the notebook's default run with caution at 1 and no tender. The notebook's last chart opens on the same forecast. The peaker is judged on its income in 2046 alone, because it takes 5 years to build, and wind on the average of 2043 and 2046. The rows below the nine outlooks work through the test for each technology, with the certainty equivalent from [the formula](#the-formula) at the end of the page.
+The table gives the incomes per megawatt in the forecast made in 2037, after that year's building, in the notebook's default run with caution at 1 and no tender. The notebook's last chart opens on the same forecast. The peaker is judged on its income in 2043 alone, because it takes 5 years to build, and wind on the average of 2040 and 2043. The rows below the nine outlooks work through the test for each technology, with the certainty equivalent from [the formula](#the-formula) at the end of the page.
 
 | Demand growth (% a year) | Weather year | Wind ($'000/MW a year) | Gas peaker ($'000/MW a year) |
 | --- | --- | --- | --- |
-| 0.5 | 2016 | 234 | 212 |
-| 0.5 | 2019 | 225 | 3 |
-| 0.5 | 2021 | 215 | 6 |
-| 1.9 | 2016 | 307 | 677 |
-| 1.9 | 2019 | 284 | 266 |
-| 1.9 | 2021 | 283 | 158 |
-| 3.3 | 2016 | 515 | 2,405 |
-| 3.3 | 2019 | 524 | 1,896 |
-| 3.3 | 2021 | 615 | 3,103 |
-| Average | | 356 | 969 |
-| Certainty equivalent at 1 | | 290 | 136 |
-| Caution (average less certainty equivalent) | | 66 | 834 |
+| 0.5 | 2016 | 239 | 231 |
+| 0.5 | 2019 | 224 | 4 |
+| 0.5 | 2021 | 230 | 8 |
+| 1.9 | 2016 | 323 | 625 |
+| 1.9 | 2019 | 336 | 369 |
+| 1.9 | 2021 | 380 | 700 |
+| 3.3 | 2016 | 694 | 3,118 |
+| 3.3 | 2019 | 570 | 1,775 |
+| 3.3 | 2021 | 794 | 3,591 |
+| Average | | 421 | 1,158 |
+| Certainty equivalent at 1 | | 311 | 150 |
+| Caution (average less certainty equivalent) | | 110 | 1,008 |
 | Cost of owning | | 303 | 184 |
-| Hurdle (cost of owning plus caution) | | 368 | 1,017 |
+| Hurdle (cost of owning plus caution) | | 412 | 1,192 |
 
 Figures are rounded to the nearest $1,000, so caution and the hurdle can differ by 1 from the rounded figures they are worked out from.
 
-The peaker's average income is 5.3 times its cost of owning, but its certainty equivalent is below that cost, so the firms do not build it. Its income swings from almost nothing to $3.1 million between outlooks. In two of the three outlooks with slow demand growth it earns $3,000 and $6,000, and at a setting of 1 those two decide its certainty equivalent. Even if the other seven earned $1 billion each, its certainty equivalent would be $154,000, still below the cost of owning.
+The peaker's average income is 6.3 times its cost of owning, but its certainty equivalent is below that cost, so the firms do not build it. Its income swings from almost nothing to $3.6 million between outlooks. In two of the three outlooks with slow demand growth it earns $4,000 and $8,000, and at a setting of 1 those two decide its certainty equivalent. Even if the other seven earned $1 billion each, its certainty equivalent would be $157,000, still below the cost of owning.
 
-Wind's income is spread far less. Its worst outlook earns $215,000 against a cost of $303,000, and its caution is less than a tenth of the peaker's.
+Wind's income is spread far less. Its worst outlook earns $224,000 against a cost of $303,000, and its caution is about a ninth of the peaker's, so wind clears its hurdle in this forecast.
 
 The chart shows each technology's certainty equivalent in the same forecast as a multiple of its cost of owning, as the caution setting rises from 0 to 2. A firm builds a technology while its line is above the cost of owning.
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/caution_2040_phone_dark.svg">
-  <source media="(max-width: 600px)" srcset="figures/caution_2040_phone.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="figures/caution_2040_dark.svg">
-  <img alt="Five lines falling as the caution setting rises from 0 to 2. Gas peakers and combined cycle gas start at about 5.3 and 4.0 times their cost of owning and fall furthest. Batteries, wind and solar start between 1.0 and 1.6 times and fall gently. All five cross the cost of owning between settings of about 0.2 and 0.7." src="figures/caution_2040.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/caution_2037_phone_dark.svg">
+  <source media="(max-width: 600px)" srcset="figures/caution_2037_phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/caution_2037_dark.svg">
+  <img alt="Five lines falling as the caution setting rises from 0 to 2. Gas peakers and combined cycle gas start at about 6.3 and 4.7 times their cost of owning and fall furthest. Batteries, wind and solar start between 1.2 and 1.5 times and fall gently. Batteries and the two gas technologies cross the cost of owning at settings of about 0.7 to 0.8, wind at about 1.2 and solar at about 1.5." src="figures/caution_2037.svg">
 </picture>
 
-At 0 every line is above the cost of owning, so in this forecast a firm with no caution would have gone on building all five technologies. At 1 every line is below it, because the firms had built until nothing cleared. The gas lines fall furthest, because gas income is spread widest. [Caution and the cost of capital](DOCUMENTATION.md#caution-and-the-cost-of-capital) compares caution in full runs with the higher cost of capital a least-cost model can give a risky technology.
+At 0 every line is above the cost of owning, so in this forecast a firm with no caution would have gone on building all five technologies. At 1 only wind and solar are above it. The firms stopped building them that year because one more block of either would have taken its certainty equivalent below its cost of owning. The gas lines fall furthest, because gas income is spread widest. [Caution and the cost of capital](DOCUMENTATION.md#caution-and-the-cost-of-capital) compares caution in full runs with the higher cost of capital a least-cost model can give a risky technology.
 
 ## Caution under a contract
 
 A tender contract fixes a plant's income for 12 years. It leaves 32% of a gas peaker's income to the market, as [The length of the contract](DOCUMENTATION.md#the-length-of-the-contract) explains, and the model charges caution on that share alone.
 
-In the 2040 forecast the contract cuts the peaker's caution from $834,000 to $218,000 per megawatt a year, which brings its hurdle below its average income. The caution falls by 74%, more than the share of income the contract fixes, because what a firm gives up grows faster than the sum at stake.
+In the 2037 forecast the contract cuts the peaker's caution from $1,008,000 to $259,000 per megawatt a year, which brings its hurdle below its average income. The caution falls by 74%, more than the share of income the contract fixes, because what a firm gives up grows faster than the sum at stake.
 
 ## The formula
 
