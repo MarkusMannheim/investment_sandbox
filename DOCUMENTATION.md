@@ -51,6 +51,8 @@ A plant is built when the income it expects clears a hurdle: the cost of owning 
 
 The firms here dislike risk. A firm values an uncertain income at the certain sum it would accept in its place, which is less than the average, and the gap between the two is its caution. The caution setting fixes how strong the dislike is, and at 0 there is none. At 1, a firm facing an even chance of gaining or losing $100,000 per megawatt a year would give up about $43,000 a year to be rid of the gamble.
 
+The risk a firm weighs is which demand path arrives. A plant meets many weather years in its life and the good and bad ones average out, so the firm first averages each path's income over the three weather years, then charges caution on the spread between the three paths.
+
 The default of 1 is a round number. [How caution decides what gets built](CAUTION.md) walks through the calculation using a forecast from the default run.
 
 ## Caution and the cost of capital
@@ -67,12 +69,12 @@ The table compares the two against firms with no caution.
 
 | | No caution | No caution, AEMO's rates by technology | Caution at 1 |
 | --- | --- | --- | --- |
-| Years with unmet demand (of 20) | 6 | 6 | 17 |
-| Resource cost ($bn) | 139.7 | 148.9 | 142.9 |
-| Gas committed (MW) | 17,423 | 16,856 | 10,954 |
-| Wind committed (MW) | 8,447 | 7,789 | 13,137 |
+| Years with unmet demand (of 20) | 6 | 6 | 14 |
+| Resource cost ($bn) | 139.7 | 148.9 | 141.6 |
+| Gas committed (MW) | 17,423 | 16,856 | 11,445 |
+| Wind committed (MW) | 8,447 | 7,789 | 12,609 |
 
-With AEMO's rates the system costs $9.3bn more and demand goes unmet in six of the 20 years, as it does with no caution. With caution it costs $3.2bn more and demand goes unmet in 17.
+With AEMO's rates the system costs $9.3bn more and demand goes unmet in six of the 20 years, as it does with no caution. With caution it costs $1.9bn more and demand goes unmet in 14.
 
 The model keeps the single 7% and charges caution on top, so caution takes the place of the premium that differs by technology. The 7% still includes a general return for risk, so the two may overlap.
 
@@ -96,7 +98,7 @@ A contract pays the plant a fixed sum each year and takes the plant's market inc
 
 The government that runs the tender pays the fixed sums and receives the market income. The difference is the underwriting cost, and the model reports it apart from the consumers' bill.
 
-The plant the tender buys enters later forecasts and lowers what new plant can expect to earn, so the firms build less for themselves. In the default run they commit less than half as much as they do without the tender.
+The plant the tender buys enters later forecasts and lowers what new plant can expect to earn, so the firms build less for themselves.
 
 ## The length of the contract
 
@@ -124,9 +126,9 @@ The firms know the price and when it starts, as they know when coal closes. They
 - Emissions are the tonnes of carbon dioxide equivalent from coal and gas. The emissions intensity divides them by the energy that coal, gas, wind and solar generated, and the renewable share is the part of that energy from wind and solar.
 - Megawatts committed are reported by technology, for the firms and for the tender.
 
-Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 379.6 GWh over the run, which is 0.0257% of demand and 12.9 times the standard of 0.002%. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $11.9bn with caution at 1.
+Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 266.7 GWh over the run, which is 0.0181% of demand and 9.0 times the standard of 0.002%. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $8.4bn with caution at 1.
 
-The bill and the resource cost can move apart. With caution at 1 the average price rises from $127 to $212 per megawatt hour and the bill from $188bn to $321bn, while the resource cost rises from $139.7bn to $142.9bn. Consumers pay more through high prices in the hours when supply is short.
+The bill and the resource cost can move apart. With caution at 1 the average price rises from $127 to $178 per megawatt hour and the bill from $188bn to $268bn, while the resource cost rises from $139.7bn to $141.6bn. Consumers pay more through high prices in the hours when supply is short.
 
 ## Settings to change
 

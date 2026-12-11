@@ -40,7 +40,8 @@ def fixed_sum(tech: TechCost, view: View, caution: float, contract_years: int) -
     if exposed == 0:
         return tech.fixed_cost_per_mw_year
     # The firm counts the years after the contract at their certain worth, and the fixed sums make up the rest of the plant's cost
-    later = certainty_equivalent(exposed * view.rents[tech.technology], view.weights, coefficient(caution))
+    rents, weights = view.by_path(view.rents[tech.technology])
+    later = certainty_equivalent(exposed * rents, weights, coefficient(caution))
     return (tech.fixed_cost_per_mw_year - later) / (1.0 - exposed)
 
 

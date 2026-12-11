@@ -66,11 +66,12 @@ class Test:
 
 
 def appraise(tech: TechCost, view: View, caution: float, exposed: float = 1.0) -> Test:
-    """Test a technology against its hurdle, with caution charged on the exposed share of its income."""
-    rents = view.rents[tech.technology]
-    expected = float(rents @ view.weights)
+    """Test a technology against its hurdle, with caution charged on the exposed share of its income across the demand paths."""
+    expected = view.expected(tech.technology)
+    # Good and bad weather years average out over a plant's life, so caution is charged on the demand paths alone
+    rents, weights = view.by_path(view.rents[tech.technology])
     income = (1.0 - exposed) * expected + exposed * rents
-    ce = certainty_equivalent(income, view.weights, coefficient(caution))
+    ce = certainty_equivalent(income, weights, coefficient(caution))
     return Test(tech.technology, tech.fixed_cost_per_mw_year, expected, ce, exposed)
 
 

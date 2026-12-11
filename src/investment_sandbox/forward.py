@@ -35,6 +35,13 @@ class View:
     def expected(self, technology: str) -> float:
         return float(self.rents[technology] @ self.weights)
 
+    def by_path(self, values: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """Each demand path's average of an outlook array over its weather years, with the path's weight."""
+        paths = list(dict.fromkeys(f.growth_path for f in self.futures))
+        index = np.array([paths.index(f.growth_path) for f in self.futures])
+        weights = np.bincount(index, weights=self.weights)
+        return np.bincount(index, weights=self.weights * values) / weights, weights
+
     @property
     def expected_unserved_mwh(self) -> float:
         return float(self.unserved_mwh @ self.weights)
