@@ -80,7 +80,7 @@ The model keeps the single 7% and charges caution on top, so caution takes the p
 
 ## What the firms build
 
-When any technology clears its hurdle, a firm tries one block of the technology furthest past it. A block is 4% of peak demand, about 500 MW in 2027. The forecast is rebuilt with the block in it, which usually lowers what the plant can expect to earn. The firm commits the block only if the plant still clears its hurdle, and otherwise tries the technology next furthest past it. The firms look again after each block committed, and the year's building stops when no technology's block clears its hurdle once it is in the forecast.
+When any technology clears its hurdle, a firm tries one block of the technology furthest past it in dollars per megawatt. A block is 4% of peak demand, about 500 MW in 2027. The forecast is rebuilt with the block in it, which usually lowers what the plant can expect to earn. The firm commits the block only if the plant still clears its hurdle, and otherwise tries the technology next furthest past it. The firms look again after each block committed, and the year's building stops when no technology's block clears its hurdle once it is in the forecast.
 
 Five technologies can be built: gas peakers, combined cycle gas, wind, solar and batteries of 4 hours. Solar takes 2 years to build, wind and batteries 3, gas peakers 5 and combined cycle gas 6. These lead times are AEMO's, from the inputs to its Integrated System Plan.
 
