@@ -89,10 +89,14 @@ def _stacked(runs: dict[str, Run], picks: dict, unit: str, scale: float = 1.0) -
             for (tech, hatch), series in bars.items():
                 if not any(series):
                     continue
+                # VS Code and Colab draw with plotly.js 2, which cannot read a + in a hover format, so the
+                # differences carry their text with them
+                signed = [f"{value:+,.0f}" if round(value) else "0" for value in series] if view == DIFFERENCES else None
                 fig.add_trace(go.Bar(x=years, y=series, name=TECHNOLOGY[tech], legendgroup=f"{view} {tech}",
                                      marker=dict(color=COLOUR[tech], pattern_shape=hatch, pattern_fgcolor="white"),
                                      showlegend=tech not in shown, meta=view, visible=view == EACH_RUN,
-                                     hovertemplate="%{y:,.0f}" if view == EACH_RUN else "%{y:+,.0f}"),
+                                     customdata=signed,
+                                     hovertemplate="%{y:,.0f}" if view == EACH_RUN else "%{customdata}"),
                               row=row, col=1)
                 shown.add(tech)
     if "/" in picks and any(result.contracts for result in runs.values()):
