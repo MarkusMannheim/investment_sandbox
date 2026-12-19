@@ -7,7 +7,7 @@ import plotly.io as pio
 from plotly.subplots import make_subplots
 
 from .explore import CASE, TECHNOLOGY
-from .investment import appraise, exposure
+from .investment import appraise
 from .simulate import Run
 
 INK, MUTED, GRID = "#333333", "#708090", "#e5e5e5"
@@ -192,7 +192,7 @@ def hurdle(result: Run, year: int | None = None, contract_years: int | None = No
               for tech in settings.tech_costs for length in (0, term)]
     by_year = {}
     for y in result.years:
-        tests = [appraise(tech, y.last_view, result.caution, exposure(length, tech.life_years, tech.wacc))
+        tests = [appraise(tech, y.last_view, result.caution, length)
                  for tech in settings.tech_costs for length in (0, term)]
         by_year[y.year] = [[getattr(test, field) / 1e3 for test in tests]
                            for field in ("fixed_cost", "caution_cost", "expected")]

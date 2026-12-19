@@ -7,7 +7,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from .config import Settings, TechCost, Unit
-from .forward import View, forward_view
+from .forward import Forecast, View, forecast, life_weights
 from .weather import Weather
 
 # A caution setting of 1 is a coefficient of 1 per $100,000 a megawatt a year
@@ -29,14 +29,6 @@ def certainty_equivalent(payoffs: np.ndarray, weights: np.ndarray, a: float) -> 
     return worst - np.log(float(weights @ np.exp(-a * (payoffs - worst)))) / a
 
 
-def exposure(contract_years: int, life_years: int, rate: float) -> float:
-    """The share of a plant's value over its life, discounted at its cost of capital, that a contract of this length leaves to the market."""
-    if rate <= 0:
-        return max(0.0, 1.0 - contract_years / life_years)
-    worth = lambda years: 1.0 - (1.0 + rate) ** -years
-    return max(0.0, 1.0 - worth(contract_years) / worth(life_years))
-
-
 @dataclass(frozen=True)
 class Test:
     """One technology against its hurdle in one forecast."""
@@ -45,7 +37,7 @@ class Test:
     fixed_cost: float
     expected: float
     certainty_equivalent: float
-    exposure: float
+    contract_years: int
 
     @property
     def caution_cost(self) -> float:
@@ -65,14 +57,15 @@ class Test:
         return self.certainty_equivalent - self.fixed_cost
 
 
-def appraise(tech: TechCost, view: View, caution: float, exposed: float = 1.0) -> Test:
-    """Test a technology against its hurdle, with caution charged on the exposed share of its income across the demand paths."""
-    expected = view.expected(tech.technology)
+def appraise(tech: TechCost, view: View, caution: float, contract_years: int = 0) -> Test:
+    """Test a technology against its hurdle, with caution charged on its income across the demand paths in the years no contract covers."""
+    share, life = life_weights(tech), view.life[tech.technology]
+    # A contract fixes the income of the plant's first years, taken here at what the forecast expects of them
+    covered = float((share[:contract_years] @ life[:contract_years]) @ view.weights)
     # Good and bad weather years average out over a plant's life, so caution is charged on the demand paths alone
-    rents, weights = view.by_path(view.rents[tech.technology])
-    income = (1.0 - exposed) * expected + exposed * rents
-    ce = certainty_equivalent(income, weights, coefficient(caution))
-    return Test(tech.technology, tech.fixed_cost_per_mw_year, expected, ce, exposed)
+    later, weights = view.by_path(share[contract_years:] @ life[contract_years:])
+    ce = covered + certainty_equivalent(later, weights, coefficient(caution))
+    return Test(tech.technology, tech.fixed_cost_per_mw_year, view.expected(tech.technology), ce, contract_years)
 
 
 def block_mw(peak_mw: float, settings: Settings) -> float:
@@ -108,20 +101,22 @@ class Decision:
     last_view: View
     first_tests: list[Test]
     stopped: bool
+    forecast: Forecast
 
 
 def decide(units: tuple[Unit, ...], year: int, average_mw: float, peak_mw: float, settings: Settings,
-           weather: Weather, caution: float | None = None,
-           pace_mw: dict[str, float] | None = None, arriving: float | None = None) -> Decision:
+           weather: Weather, caution: float | None = None, arriving: float | None = None,
+           last: Forecast | None = None) -> Decision:
     """Commit one block at a time of the technology furthest past its hurdle that still clears it with the block in the forecast, until none does."""
     caution = float(settings.investment["caution"]) if caution is None else float(caution)
     limit = int(settings.investment["max_blocks_per_year"])
-    first_view = view = forward_view(units, year, average_mw, settings, weather, pace_mw, arriving)
+    block = block_mw(peak_mw, settings)
+    first = current = forecast(units, year, average_mw, block, settings, weather, arriving, last)
     first_tests: list[Test] = []
     builds: list[Build] = []
     stopped = False
     while True:
-        tests = [appraise(tech, view, caution) for tech in settings.tech_costs]
+        tests = [appraise(tech, current.view, caution) for tech in settings.tech_costs]
         first_tests = first_tests or tests
         passing = [t for t in tests if t.passes]
         if not passing:
@@ -132,13 +127,13 @@ def decide(units: tuple[Unit, ...], year: int, average_mw: float, peak_mw: float
         committed = False
         for candidate in sorted(passing, key=lambda t: t.surplus, reverse=True):
             tech = settings.tech(candidate.technology)
-            unit = new_unit(tech, f"{tech.technology}_{year}_{len(builds) + 1}", block_mw(peak_mw, settings), year)
-            after = forward_view(units + (unit,), year, average_mw, settings, weather, pace_mw, arriving)
-            test = appraise(tech, after, caution)
+            unit = new_unit(tech, f"{tech.technology}_{year}_{len(builds) + 1}", block, year)
+            after = current.adding(unit)
+            test = appraise(tech, after.view, caution)
             if test.passes:
                 builds.append(Build(unit, test, year))
-                units, view, committed = units + (unit,), after, True
+                current, committed = after, True
                 break
         if not committed:
             break
-    return Decision(builds, first_view, view, first_tests, stopped)
+    return Decision(builds, first.view, current.view, first_tests, stopped, current)

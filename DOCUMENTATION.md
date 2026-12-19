@@ -7,7 +7,7 @@ The model follows one region, hour by hour, for 20 years, from 2027 to 2046. Fir
 1. Dispatch works out which plant runs in each hour of the year and what the price is.
 2. A forecast shows what new plant would earn.
 3. Firms commit plant, one block at a time, for as long as a block still clears its hurdle once it is in the forecast.
-4. If the forecast still shows too much unmet demand, a government tender buys enough plant to close the gap.
+4. If the government's forecast shows too much unmet demand, a tender buys enough plant to close the gap.
 5. Demand grows and the next year begins.
 
 At the start of each year, plant that has been finished starts up and plant at the end of its life closes.
@@ -35,15 +35,17 @@ The table shows the stack in 2027, the first year of the run. It leaves out batt
 
 ## The forecast and foresight
 
-The forecast looks at two years, 3 and 6 years ahead. It dispatches each of them in nine outlooks: three paths for demand growth, each in three historical weather years. The nine are treated as equally likely.
+The forecast looks 10 years ahead. It dispatches three of those years, the third, the sixth and the tenth, each in nine outlooks: three paths for demand growth, each in three historical weather years. The nine are treated as equally likely.
 
 The three paths are centred on the growth that is arriving. One grows at that rate, one 1.4 percentage points a year slower and one 1.4 percentage points faster. On the central path, which grows 1.9% a year, they are 0.5%, 1.9% and 3.3%.
 
 Inside an outlook everything is known and the cheapest plant runs first, as in a least-cost model. No firm knows which outlook will arrive.
 
-The plant in a forecast year is the plant standing or already committed, less what will have retired, plus what others are assumed to add before that year. For each technology the model averages the megawatts committed a year over its lead time, the years it takes to build, and assumes commitments continue at that rate. The average comes to the plant under construction divided by the lead time, and at the start of the run it is worked out from the plant under construction then. The assumed additions are the same on every demand path, and they do not respond to the prices the forecast shows.
+The plant in a forecast year is the plant standing or already committed, less what will have retired, plus what other firms would add by then. The model works out what they add on each demand path, from the tenth year back. In the tenth year they add each technology until one megawatt more would not earn its cost of owning. In an earlier year they add as much as pays in that year, but no more of a technology than they hold in the year after, and nothing that could not be running by then if it were committed next year. They add more on a path where demand grows faster. They weigh no risk and count on no tender.
 
-There is one forecast at a time, and every firm and the government's tender use the same one. What a firm takes from it is the income per megawatt that each technology would earn above its running cost in each outlook. A plant is judged on the forecast years by which it could be running. Wind, solar and batteries can be built within 3 years, so their income is averaged over the two years. Gas takes 5 or 6 years, so it is judged on the sixth year alone.
+Every firm uses the same forecast. What a firm takes from it is the income per megawatt that each technology would earn above its running cost in each year of its life, in each outlook. A year between two forecast years is read on a straight line between them, and a solar plant's first year, the second ahead, takes the third year's income. In a forecast year where others add a technology and are free to add more, the technology earns its cost of owning. It can earn more only in a year others cannot reach in time, or one where more plant would not pay later. After the tenth year a plant's income moves to its cost of owning over 3 years and stays there, because new plant keeps arriving while it pays.
+
+The firm judges a plant on the level yearly income worth as much as the income of its life, discounted at the cost of capital.
 
 ## The investment hurdle
 
@@ -69,32 +71,33 @@ The table compares the two against firms with no caution.
 
 | | No caution | No caution, AEMO's rates by technology | Caution at 1 |
 | --- | --- | --- | --- |
-| Years with unmet demand (of 20) | 6 | 6 | 14 |
-| Resource cost ($bn) | 139.7 | 148.9 | 141.6 |
-| Gas committed (MW) | 17,423 | 16,856 | 11,445 |
-| Wind committed (MW) | 8,447 | 7,789 | 12,609 |
+| Unmet demand (GWh) | 13.3 | 89.5 | 38.8 |
+| Years over the reliability standard (of 20) | 2 | 9 | 6 |
+| Resource cost ($bn) | 141.2 | 150.5 | 139.8 |
+| Gas committed (MW) | 14,190 | 12,547 | 13,563 |
+| Wind committed (MW) | 10,665 | 11,880 | 10,850 |
 
-With AEMO's rates the system costs $9.3bn more and demand goes unmet in six of the 20 years, as it does with no caution. With caution it costs $1.9bn more and demand goes unmet in 14.
+With AEMO's rates the system costs $9.2bn more and leaves 89.5 GWh of demand unmet, against 13.3 GWh at the single rate. With caution it costs $1.4bn less and leaves 38.8 GWh unmet.
 
 The model keeps the single 7% and charges caution on top, so caution takes the place of the premium that differs by technology. The 7% still includes a general return for risk, so the two may overlap.
 
 ## What the firms build
 
-When any technology clears its hurdle, a firm tries one block of the technology furthest past it in dollars per megawatt. A block is 4% of peak demand, about 500 MW in 2027. The forecast is rebuilt with the block in it, which usually lowers what the plant can expect to earn. The firm commits the block only if the plant still clears its hurdle, and otherwise tries the technology next furthest past it. The firms look again after each block committed, and the year's building stops when no technology's block clears its hurdle once it is in the forecast.
+When any technology clears its hurdle, a firm tries one block of the technology furthest past it in dollars per megawatt. A block is 4% of peak demand, about 500 MW in 2027. The forecast is then made again with the block in it. The block takes the place of as much of the same technology as others would have added, so it lowers what the plant can expect to earn only in the years where others would have added less than a block. The firm commits the block only if the plant still clears its hurdle, and otherwise tries the technology next furthest past it. The firms look again after each block committed, and the year's building stops when no technology's block clears its hurdle once it is in the forecast.
 
 Five technologies can be built: gas peakers, combined cycle gas, wind, solar and batteries of 4 hours. Solar takes 2 years to build, wind and batteries 3, gas peakers 5 and combined cycle gas 6. These lead times are AEMO's, from the inputs to its Integrated System Plan.
 
 The starting fleet has four coal stations, which close in 2029, 2033, 2036 and 2040. They are 8,800 MW of the model's 22,000 MW of plant in 2027, so the firms have to replace them as well as meet growing demand.
 
-No firm can build its way out of a shortfall that is nearer than the lead times. In the default run the first closure takes out 3,000 MW in 2029, when the only new plant that can be running is solar, and 7.3 GWh goes unmet that year with or without caution or a tender.
+No firm can build its way out of a shortfall that is nearer than the lead times. In the default run the first closure takes out 3,000 MW in 2029, when the only new plant that can be running is solar, and 7.3 GWh goes unmet that year in all three runs.
 
 ## How the tender works
 
-The tender is held each year after the firms decide, so it buys only what they leave short. It reads the forecast 6 years ahead, which is far enough for any bidder to be built in time. It is held when that forecast shows unmet demand, averaged over the nine outlooks, above the reliability standard, which is 0.002% of demand, as in the National Electricity Market. It buys plant a block at a time until the forecast is back at the standard.
+The tender is held each year after the firms decide, so it buys only what they leave short. The government makes its own forecast 6 years ahead, which is far enough for any bidder to be built in time. It counts only plant standing or already committed, without the plant that others add in the firms' forecast, and it reads unmet demand on the central demand path, averaged over the three weather years. AEMO's reliability forecast also tests the standard on a central scenario, counting only plant existing, committed or anticipated. The model has nothing that stands for AEMO's anticipated projects. The tender is held when unmet demand in the government's forecast is above the reliability standard, which is 0.002% of demand, as in the National Electricity Market, and it buys plant a block at a time until unmet demand is back at the standard.
 
-Each block goes to the technology whose contract is expected to cost least for each megawatt hour of unmet demand it removes. The model measures that by adding each bid to the forecast in turn. Gas peakers, combined cycle gas and batteries can bid.
+Each block goes to the technology whose contract is expected to cost least for each megawatt hour of unmet demand it removes. The model adds each bid in turn to the government's forecast, for the unmet demand it removes, and to the firms' forecast, for what the plant is expected to earn. Gas peakers, combined cycle gas and batteries can bid.
 
-A contract pays the plant a fixed sum each year and takes the plant's market income in return, for 12 years. After that the plant earns what the market pays. The fixed sum is the lowest at which a firm would build. The firm counts what it expects to earn in the years after the contract, less its caution, and the fixed sums make up the rest of what the plant costs over its life.
+A contract pays the plant a fixed sum each year and takes the plant's market income in return, for 12 years. After that the plant earns what the market pays. The fixed sum is the lowest at which a firm would build, judged on the firms' forecast. The firm counts what it expects to earn in the years after the contract, less its caution on those years, and the fixed sums make up the rest of what the plant costs over its life.
 
 The government that runs the tender pays the fixed sums and receives the market income. The difference is the underwriting cost, and the model reports it apart from the consumers' bill.
 
@@ -102,17 +105,19 @@ The plant the tender buys enters later forecasts and lowers what new plant can e
 
 ## The length of the contract
 
-Changing the length of the contracts changes their cost and changes reliability very little, because the tender keeps buying plant until the forecast meets the reliability standard.
+The tender keeps buying plant until the government's forecast meets the reliability standard, so the length of the contracts does not change when it stops.
 
-A longer contract fixes more of a plant's income, and the firm adds caution only for the share left to the market. The model weights each year by its value at the 7% cost of capital, and on that basis a 12-year contract fixes 68% of the income of a plant that lasts 25 years.
+A contract fixes a plant's income in the years it covers, and the firm charges caution only on the years after it. A short contract leaves uncertain years to the market, and the firm counts them at the certain sum it would accept in their place. Its fixed sum is above the plant's cost of owning if those years are worth less than the plant costs in them, and below it if they are worth more.
 
-A longer contract costs less each year but is paid for more years. The model puts no price on the risk the government carries under the contracts, and a longer contract moves more of that risk to the government.
+From 13 years ahead the forecast has every plant earning its cost of owning on every demand path. A contract of 10 years or more reaches that point for every bidder, so it leaves the firm no uncertain income and the fixed sum is the plant's cost of owning.
+
+The model puts no price on the risk the government carries under the contracts, and a longer contract moves more of that risk to the government.
 
 ## The carbon price
 
 From a chosen year, coal and gas pay a carbon price on each tonne they emit, which adds to their running cost and so to their offer. The price is a share of the Australian Energy Regulator's value of emissions reduction, which in the model's dollars rises from $89 a tonne in 2027 to $344 in 2046. At 100% they pay the full value, and at 0%, the default, there is no price. A full price in 2030 adds $99 a megawatt hour to the offer of coal and $41 to that of a new combined cycle plant, which puts combined cycle gas ahead of coal in the stack. The money goes to the government and is reported as the carbon price paid.
 
-The firms know the price and when it starts, as they know when coal closes. They judge a plant on its income 3 and 6 years ahead, so a price that starts in 2035 first enters the forecast in 2029, and a gas plant's test does not see the price keep rising through the plant's life. Coal still closes on its fixed dates.
+The firms know the price and when it starts, as they know when coal closes. The forecast looks 10 years ahead, so a price that starts in 2040 first enters it in 2030. The AER's values end in 2050, and the forecast holds the last of them in later years. Coal still closes on its fixed dates.
 
 ## The outputs
 
@@ -126,22 +131,22 @@ The firms know the price and when it starts, as they know when coal closes. They
 - Emissions are the tonnes of carbon dioxide equivalent from coal and gas. The emissions intensity divides them by the energy that coal, gas, wind and solar generated, and the renewable share is the part of that energy from wind and solar.
 - Megawatts committed are reported by technology, for the firms and for the tender.
 
-Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 266.7 GWh over the run, which is 0.0181% of demand and 9.0 times the standard of 0.002%. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $8.4bn with caution at 1.
+Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 38.8 GWh over the run, which is 0.0026% of demand, against a standard of 0.002%. It falls in seven of the 20 years, and six of them are over the standard. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $1.2bn with caution at 1.
 
-The bill and the resource cost can move apart. With caution at 1 the average price rises from $127 to $178 per megawatt hour and the bill from $188bn to $268bn, while the resource cost rises from $139.7bn to $141.6bn. Consumers pay more through high prices in the hours when supply is short.
+The bill and the resource cost can move apart. With caution at 1 the average price rises from $127 to $138 per megawatt hour and the bill from $187.8bn to $204.8bn, while the resource cost falls from $141.2bn to $139.8bn. Consumers pay more through high prices in the hours when supply is short.
 
 ## Settings to change
 
 | Setting | What it changes | What to look for |
 | --- | --- | --- |
-| Caution | How strongly the firms dislike risk | Unmet demand and the price rise with the setting, and the resource cost rises far less |
+| Caution | How strongly the firms dislike risk | Unmet demand and the price are higher than at 0, and the resource cost is 1% to 2% lower |
 | Demand path | Whether the low, central or high path arrives | How much is built and how much the contracts cost |
 | Seed | The weather year drawn for each year of the run | Prices and unmet demand change, and what is built changes little |
 | Bidders | The technologies that can bid in the tender | What the tender buys and whether it closes the gap |
-| Contract length | The years a contract fixes a plant's income for | The contracts cost less in each year and run for more years |
-| Reliability standard | The unmet demand the government accepts in the forecast | How much the tender buys |
+| Contract length | The years a contract fixes a plant's income for | Below 10 years the fixed sum moves away from the plant's cost of owning |
+| Reliability standard | The unmet demand the government accepts in its forecast | How much the tender buys |
 | Carbon price | The share of the AER's value of emissions reduction that coal and gas pay on each tonne they emit | Emissions fall and wind and solar take a larger share of generation. The price and the resource cost rise |
-| First year of the carbon price | The year coal and gas start to pay it | The firms build more wind and solar from 6 years before, when the price enters the forecast |
+| First year of the carbon price | The year coal and gas start to pay it | The price enters the forecast 10 years before it starts |
 
 ## What the model leaves out
 
@@ -155,6 +160,8 @@ It simplifies the market in these ways.
 - The plant is 21 stylised stations, with five technologies to build.
 - Storage is batteries of 4 hours, which move energy within a day. There is no pumped hydro and there are no dams.
 - The forecast's three demand paths keep the same spread and the same odds every year, whatever demand has done.
+- The forecast dispatches three of the 10 years it looks ahead and reads the years between them on a straight line.
+- The other firms in the forecast weigh no risk and count on no tender, and a new plant takes the place only of plant of the same technology that they would have added.
 - The firms are identical. They share one forecast and one caution setting.
 - A firm judges each plant on its own income and ignores the rest of its portfolio. Whether a new plant would complement or undermine the income from what the firm already owns does not change that plant's hurdle.
 - Firms sell at the spot price alone. There is no market in contracts between generators and retailers.

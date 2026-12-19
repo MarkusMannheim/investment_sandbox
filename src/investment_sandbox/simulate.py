@@ -195,25 +195,6 @@ class Run:
         return sum(y.renewable_mwh for y in self.years) / sum(y.generated_mwh for y in self.years)
 
 
-def pace(decided: list[dict[str, float]], settings: Settings) -> dict[str, float]:
-    """The megawatts committed a year, by technology, on average over as many recent years as the technology takes to build."""
-    out: dict[str, float] = {}
-    for tech in settings.tech_costs:
-        recent = decided[-tech.lead_years:]
-        mw = sum(year.get(tech.technology, 0.0) for year in recent) / len(recent)
-        if mw > 0:
-            out[tech.technology] = mw
-    return out
-
-
-def opening_pace(settings: Settings) -> list[dict[str, float]]:
-    """The commitments the run starts with: the plant under construction, as though committed evenly over the years it takes to build."""
-    start = settings.years[0]
-    pipeline = by_technology(u for u in settings.fleet if u.commissioned_year >= start)
-    longest = max(t.lead_years for t in settings.tech_costs)
-    return [{tech: mw / settings.tech(tech).lead_years for tech, mw in pipeline.items()} for _ in range(longest)]
-
-
 def capacity_by_technology(units: tuple[Unit, ...], year: int) -> dict[str, float]:
     return by_technology(u for u in units if u.in_service(year))
 
@@ -230,7 +211,7 @@ def run(settings: Settings, seed: int = 1, caution: float | None = None, tender:
     units = tuple(settings.fleet)
     average = float(settings.demand["average_mw"])
     result = Run(settings, seed, caution, tender, the_draw)
-    decided = opening_pace(settings)
+    market = None
 
     for i, year in enumerate(horizon):
         w = the_draw.weather_index[i]
@@ -242,15 +223,14 @@ def run(settings: Settings, seed: int = 1, caution: float | None = None, tender:
         income = unit_income(dispatched, stack)
         underwriting = sum(c.cost(income[c.unit.unit]) for c in result.contracts if c.live(year))
 
-        recent = pace(decided, settings)
-        arriving = the_draw.growth.annual_growth
-        decision = decide(units, year, average, peak, settings, weather, caution, recent, arriving)
+        # Each year's forecast starts its search from the last year's
+        decision = decide(units, year, average, peak, settings, weather, caution, the_draw.growth.annual_growth, market)
+        market = decision.forecast
         units = units + tuple(b.unit for b in decision.builds)
         awards, tender_stopped = [], False
         if tender:
             # The tender is held after the firms decide, so it buys only what they leave short
-            awards, tender_stopped = hold(units, year, average, peak, decision.last_view, settings,
-                                          weather, caution, recent, arriving)
+            awards, tender_stopped, market = hold(market, peak, caution)
             units = units + tuple(c.unit for c in awards)
             result.contracts += awards
 
@@ -279,7 +259,6 @@ def run(settings: Settings, seed: int = 1, caution: float | None = None, tender:
             capital_cost=sum(u.annual_capital_per_mw * u.capacity_mw for u in live),
             underwriting_cost=underwriting,
         ))
-        decided.append(result.years[-1].committed_mw)
         average *= 1.0 + the_draw.growth.annual_growth
     result.units = units
     return result

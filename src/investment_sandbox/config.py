@@ -13,7 +13,7 @@ SECTIONS = {
     "time": {"start_year", "years"},
     "demand": {"average_mw"},
     "storage": {"round_trip_efficiency", "day_start_hour"},
-    "forward": {"years_ahead"},
+    "forward": {"years_ahead", "tail_years"},
     "investment": {"caution", "block_fraction_of_peak", "max_blocks_per_year"},
     "tender": {"technologies", "reliability_standard", "contract_years"},
     "carbon": {"share", "first_year"},
@@ -234,6 +234,8 @@ def load_settings(overrides: dict[str, dict[str, Any]] | None = None) -> Setting
     ahead = list(raw["forward"]["years_ahead"])
     if not ahead or ahead != sorted(set(ahead)) or ahead[0] < 1:
         raise ValueError("the forecast's years ahead must be whole years in rising order")
+    if int(raw["forward"]["tail_years"]) < 1:
+        raise ValueError("a plant's income must take at least one year to reach the cost of a new plant")
     if float(raw["carbon"]["share"]) < 0:
         raise ValueError("the carbon price cannot be a negative share of the AER's value")
     if int(raw["carbon"]["first_year"]) < min(emissions_value):

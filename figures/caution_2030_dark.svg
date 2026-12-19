@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="331.2pt" height="316.8pt" viewBox="0 0 331.2 316.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="324pt" viewBox="0 0 576 324" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -20,21 +20,21 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 316.8 
-L 331.2 316.8 
-L 331.2 0 
+   <path d="M 0 324 
+L 576 324 
+L 576 0 
 L 0 0 
-L 0 316.8 
+L 0 324 
 z
 " style="fill: none; opacity: 0"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 93.289302 279.737651 
-L 297.973198 279.737651 
-L 297.973198 3.00024 
-L 93.289302 3.00024 
-L 93.289302 279.737651 
+    <path d="M 122.224849 286.937651 
+L 542.773198 286.937651 
+L 542.773198 7.85024 
+L 122.224849 7.85024 
+L 122.224849 286.937651 
 z
 " style="fill: none; opacity: 0"/>
    </g>
@@ -43,7 +43,7 @@ z
      <g id="line2d_1"/>
      <g id="text_1">
       <!-- 0 -->
-      <g style="fill: #8b99a8" transform="translate(89.763912 295.437651) scale(0.125 -0.125)">
+      <g style="fill: #8b99a8" transform="translate(118.699459 302.637651) scale(0.125 -0.125)">
        <defs>
         <path id="Ubuntu-Regular-13" d="M 320 2221 
 Q 320 3334 713 3936 
@@ -83,7 +83,7 @@ z
      <g id="line2d_2"/>
      <g id="text_2">
       <!-- 0.5 -->
-      <g style="fill: #8b99a8" transform="translate(135.872386 295.437651) scale(0.125 -0.125)">
+      <g style="fill: #8b99a8" transform="translate(218.774046 302.637651) scale(0.125 -0.125)">
        <defs>
         <path id="Ubuntu-Regular-11" d="M 1216 346 
 Q 1216 173 1101 45 
@@ -142,7 +142,7 @@ z
      <g id="line2d_3"/>
      <g id="text_3">
       <!-- 1 -->
-      <g style="fill: #8b99a8" transform="translate(192.105859 295.437651) scale(0.125 -0.125)">
+      <g style="fill: #8b99a8" transform="translate(328.973633 302.637651) scale(0.125 -0.125)">
        <defs>
         <path id="Ubuntu-Regular-14" d="M 595 3520 
 Q 960 3661 1305 3881 
@@ -167,7 +167,7 @@ z
      <g id="line2d_4"/>
      <g id="text_4">
       <!-- 1.5 -->
-      <g style="fill: #8b99a8" transform="translate(238.214333 295.437651) scale(0.125 -0.125)">
+      <g style="fill: #8b99a8" transform="translate(429.04822 302.637651) scale(0.125 -0.125)">
        <use xlink:href="#Ubuntu-Regular-14"/>
        <use xlink:href="#Ubuntu-Regular-11" transform="translate(56.40625 0)"/>
        <use xlink:href="#Ubuntu-Regular-18" transform="translate(81 0)"/>
@@ -178,7 +178,7 @@ z
      <g id="line2d_5"/>
      <g id="text_5">
       <!-- 2 -->
-      <g style="fill: #8b99a8" transform="translate(294.447807 295.437651) scale(0.125 -0.125)">
+      <g style="fill: #8b99a8" transform="translate(539.247807 302.637651) scale(0.125 -0.125)">
        <defs>
         <path id="Ubuntu-Regular-15" d="M 2989 3302 
 Q 2989 3072 2896 2857 
@@ -226,7 +226,7 @@ z
     </g>
     <g id="text_6">
      <!-- Caution setting -->
-     <g style="fill: #8b99a8" transform="translate(152.005273 311.450151) scale(0.125 -0.125)">
+     <g style="fill: #8b99a8" transform="translate(288.873047 318.650151) scale(0.125 -0.125)">
       <defs>
        <path id="Ubuntu-Regular-26" d="M 2458 -96 
 Q 1990 -96 1606 57 
@@ -554,15 +554,76 @@ z
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
      <g id="line2d_6">
-      <path d="M 93.289302 241.088792 
-L 297.973198 241.088792 
-" clip-path="url(#p5db823f600)" style="fill: none; stroke: #2a2a2a; stroke-linecap: square"/>
+      <path d="M 122.224849 286.937651 
+L 542.773198 286.937651 
+" clip-path="url(#p9a59181722)" style="fill: none; stroke: #2a2a2a; stroke-linecap: square"/>
      </g>
      <g id="line2d_7"/>
      <g id="text_7">
-      <!-- 0.5× -->
-      <g style="fill: #8b99a8" transform="translate(303.973198 245.938792) scale(0.125 -0.125)">
+      <!-- 0.8× -->
+      <g style="fill: #8b99a8" transform="translate(548.773198 291.787651) scale(0.125 -0.125)">
        <defs>
+        <path id="Ubuntu-Regular-1b" d="M 3258 1152 
+Q 3258 883 3165 656 
+Q 3072 429 2889 259 
+Q 2707 90 2432 -3 
+Q 2157 -96 1798 -96 
+Q 1382 -96 1104 22 
+Q 826 141 659 320 
+Q 493 499 422 713 
+Q 352 928 352 1120 
+Q 352 1306 413 1475 
+Q 474 1645 573 1792 
+Q 672 1939 803 2057 
+Q 934 2176 1082 2266 
+Q 454 2624 454 3322 
+Q 454 3565 550 3785 
+Q 646 4006 822 4172 
+Q 998 4339 1248 4438 
+Q 1498 4538 1805 4538 
+Q 2163 4538 2419 4429 
+Q 2675 4320 2838 4150 
+Q 3002 3981 3075 3776 
+Q 3149 3571 3149 3379 
+Q 3149 3194 3094 3030 
+Q 3040 2867 2947 2726 
+Q 2854 2586 2736 2477 
+Q 2618 2368 2490 2285 
+Q 3245 1926 3258 1152 
+z
+M 954 1114 
+Q 954 998 995 873 
+Q 1037 749 1139 643 
+Q 1242 538 1402 467 
+Q 1562 397 1805 397 
+Q 2022 397 2185 461 
+Q 2349 525 2451 624 
+Q 2554 723 2605 851 
+Q 2656 979 2656 1114 
+Q 2656 1318 2579 1472 
+Q 2502 1626 2358 1741 
+Q 2214 1856 2012 1936 
+Q 1811 2016 1555 2074 
+Q 1267 1914 1110 1677 
+Q 954 1440 954 1114 
+z
+M 2554 3386 
+Q 2554 3482 2512 3597 
+Q 2470 3712 2380 3811 
+Q 2291 3910 2150 3977 
+Q 2010 4045 1805 4045 
+Q 1600 4045 1456 3981 
+Q 1312 3917 1222 3817 
+Q 1133 3718 1091 3600 
+Q 1050 3482 1050 3366 
+Q 1050 3226 1101 3085 
+Q 1152 2944 1261 2822 
+Q 1370 2701 1546 2605 
+Q 1722 2509 1965 2451 
+Q 2234 2611 2394 2825 
+Q 2554 3040 2554 3386 
+z
+" transform="scale(0.015625)"/>
         <path id="Ubuntu-Regular-b2" d="M 2739 621 
 L 1805 1555 
 L 870 621 
@@ -581,221 +642,208 @@ z
        </defs>
        <use xlink:href="#Ubuntu-Regular-13"/>
        <use xlink:href="#Ubuntu-Regular-11" transform="translate(56.40625 0)"/>
-       <use xlink:href="#Ubuntu-Regular-18" transform="translate(81 0)"/>
+       <use xlink:href="#Ubuntu-Regular-1b" transform="translate(81 0)"/>
        <use xlink:href="#Ubuntu-Regular-b2" transform="translate(137.40625 0)"/>
       </g>
      </g>
     </g>
     <g id="ytick_2">
      <g id="line2d_8">
-      <path d="M 93.289302 165.980217 
-L 297.973198 165.980217 
-" clip-path="url(#p5db823f600)" style="fill: none; stroke: #2a2a2a; stroke-linecap: square"/>
+      <path d="M 122.224849 217.165798 
+L 542.773198 217.165798 
+" clip-path="url(#p9a59181722)" style="fill: none; stroke: #2a2a2a; stroke-linecap: square"/>
      </g>
      <g id="line2d_9"/>
      <g id="text_8">
-      <!-- 1× -->
-      <g style="fill: #8b99a8" transform="translate(303.973198 170.830217) scale(0.125 -0.125)">
-       <use xlink:href="#Ubuntu-Regular-14"/>
-       <use xlink:href="#Ubuntu-Regular-b2" transform="translate(56.40625 0)"/>
+      <!-- 0.9× -->
+      <g style="fill: #8b99a8" transform="translate(548.773198 222.015798) scale(0.125 -0.125)">
+       <defs>
+        <path id="Ubuntu-Regular-1c" d="M 3206 2662 
+Q 3206 1344 2550 669 
+Q 1894 -6 602 -13 
+L 582 486 
+Q 986 486 1309 563 
+Q 1632 640 1875 809 
+Q 2118 979 2281 1248 
+Q 2445 1517 2522 1907 
+Q 2355 1830 2144 1782 
+Q 1933 1734 1709 1734 
+Q 1331 1734 1068 1846 
+Q 806 1958 640 2147 
+Q 474 2336 400 2582 
+Q 326 2829 326 3098 
+Q 326 3334 409 3590 
+Q 493 3846 662 4057 
+Q 832 4269 1094 4403 
+Q 1357 4538 1715 4538 
+Q 2080 4538 2358 4410 
+Q 2637 4282 2825 4038 
+Q 3014 3795 3110 3446 
+Q 3206 3098 3206 2662 
+z
+M 1773 2221 
+Q 1997 2221 2195 2262 
+Q 2394 2304 2579 2387 
+Q 2586 2458 2586 2525 
+Q 2586 2592 2586 2662 
+Q 2586 2938 2547 3190 
+Q 2509 3443 2409 3632 
+Q 2310 3821 2144 3933 
+Q 1978 4045 1722 4045 
+Q 1510 4045 1363 3955 
+Q 1216 3866 1120 3728 
+Q 1024 3590 982 3427 
+Q 941 3264 941 3110 
+Q 941 2675 1149 2448 
+Q 1357 2221 1773 2221 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Ubuntu-Regular-13"/>
+       <use xlink:href="#Ubuntu-Regular-11" transform="translate(56.40625 0)"/>
+       <use xlink:href="#Ubuntu-Regular-1c" transform="translate(81 0)"/>
+       <use xlink:href="#Ubuntu-Regular-b2" transform="translate(137.40625 0)"/>
       </g>
      </g>
     </g>
     <g id="ytick_3">
      <g id="line2d_10">
-      <path d="M 93.289302 90.871641 
-L 297.973198 90.871641 
-" clip-path="url(#p5db823f600)" style="fill: none; stroke: #2a2a2a; stroke-linecap: square"/>
+      <path d="M 122.224849 147.393945 
+L 542.773198 147.393945 
+" clip-path="url(#p9a59181722)" style="fill: none; stroke: #2a2a2a; stroke-linecap: square"/>
      </g>
      <g id="line2d_11"/>
      <g id="text_9">
-      <!-- 2× -->
-      <g style="fill: #8b99a8" transform="translate(303.973198 95.721641) scale(0.125 -0.125)">
-       <use xlink:href="#Ubuntu-Regular-15"/>
-       <use xlink:href="#Ubuntu-Regular-b2" transform="translate(56.40625 0)"/>
+      <!-- 1.0× -->
+      <g style="fill: #8b99a8" transform="translate(548.773198 152.243945) scale(0.125 -0.125)">
+       <use xlink:href="#Ubuntu-Regular-14"/>
+       <use xlink:href="#Ubuntu-Regular-11" transform="translate(56.40625 0)"/>
+       <use xlink:href="#Ubuntu-Regular-13" transform="translate(81 0)"/>
+       <use xlink:href="#Ubuntu-Regular-b2" transform="translate(137.40625 0)"/>
       </g>
      </g>
     </g>
     <g id="ytick_4">
      <g id="line2d_12">
-      <path d="M 93.289302 15.763065 
-L 297.973198 15.763065 
-" clip-path="url(#p5db823f600)" style="fill: none; stroke: #2a2a2a; stroke-linecap: square"/>
+      <path d="M 122.224849 77.622093 
+L 542.773198 77.622093 
+" clip-path="url(#p9a59181722)" style="fill: none; stroke: #2a2a2a; stroke-linecap: square"/>
      </g>
      <g id="line2d_13"/>
      <g id="text_10">
-      <!-- 4× -->
-      <g style="fill: #8b99a8" transform="translate(303.973198 20.613065) scale(0.125 -0.125)">
-       <defs>
-        <path id="Ubuntu-Regular-17" d="M 256 1536 
-Q 378 1818 589 2192 
-Q 800 2566 1065 2963 
-Q 1331 3360 1635 3744 
-Q 1939 4128 2246 4435 
-L 2816 4435 
-L 2816 1619 
-L 3341 1619 
-L 3341 1133 
-L 2816 1133 
-L 2816 0 
-L 2240 0 
-L 2240 1133 
-L 256 1133 
-L 256 1536 
-z
-M 2240 3731 
-Q 2048 3526 1853 3273 
-Q 1658 3021 1472 2745 
-Q 1286 2470 1123 2182 
-Q 960 1894 832 1619 
-L 2240 1619 
-L 2240 3731 
-z
-" transform="scale(0.015625)"/>
-       </defs>
-       <use xlink:href="#Ubuntu-Regular-17"/>
-       <use xlink:href="#Ubuntu-Regular-b2" transform="translate(56.40625 0)"/>
+      <!-- 1.1× -->
+      <g style="fill: #8b99a8" transform="translate(548.773198 82.472093) scale(0.125 -0.125)">
+       <use xlink:href="#Ubuntu-Regular-14"/>
+       <use xlink:href="#Ubuntu-Regular-11" transform="translate(56.40625 0)"/>
+       <use xlink:href="#Ubuntu-Regular-14" transform="translate(81 0)"/>
+       <use xlink:href="#Ubuntu-Regular-b2" transform="translate(137.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_14">
+      <path d="M 122.224849 7.85024 
+L 542.773198 7.85024 
+" clip-path="url(#p9a59181722)" style="fill: none; stroke: #2a2a2a; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15"/>
+     <g id="text_11">
+      <!-- 1.2× -->
+      <g style="fill: #8b99a8" transform="translate(548.773198 12.70024) scale(0.125 -0.125)">
+       <use xlink:href="#Ubuntu-Regular-14"/>
+       <use xlink:href="#Ubuntu-Regular-11" transform="translate(56.40625 0)"/>
+       <use xlink:href="#Ubuntu-Regular-15" transform="translate(81 0)"/>
+       <use xlink:href="#Ubuntu-Regular-b2" transform="translate(137.40625 0)"/>
       </g>
      </g>
     </g>
    </g>
-   <g id="line2d_14">
-    <path d="M 93.289302 42.194453 
-L 101.476658 73.885167 
-L 104.546917 84.964852 
-L 107.617175 95.289833 
-L 110.687434 104.784003 
-L 113.757692 113.437802 
-L 116.82795 121.286137 
-L 119.898209 128.389638 
-L 122.968467 134.820811 
-L 126.038726 140.654806 
-L 129.108984 145.963859 
-L 132.179243 150.814326 
-L 135.249501 155.265419 
-L 138.319759 159.368997 
-L 141.390018 163.169917 
-L 145.483696 167.832754 
-L 149.577374 172.101518 
-L 153.671052 176.037815 
-L 157.764729 179.691504 
-L 162.881827 183.922111 
-L 167.998924 187.83688 
-L 173.116022 191.485085 
-L 179.256538 195.565238 
-L 185.397055 199.369659 
-L 192.560992 203.513274 
-L 199.724928 207.386063 
-L 207.912284 211.528743 
-L 216.09964 215.410379 
-L 225.310415 219.50631 
-L 234.52119 223.350336 
-L 244.755385 227.3604 
-L 254.98958 231.125155 
-L 266.247194 235.012188 
-L 277.504808 238.658533 
-L 289.785842 242.387559 
-L 297.973198 244.740933 
-L 297.973198 244.740933 
-" clip-path="url(#p5db823f600)" style="fill: none; stroke: #fda58f; stroke-width: 2.5; stroke-linecap: round"/>
-   </g>
-   <g id="line2d_15">
-    <path d="M 93.289302 57.996427 
-L 99.429819 77.765551 
-L 102.500078 86.967659 
-L 105.570336 95.459087 
-L 108.640595 103.165188 
-L 111.710853 110.082583 
-L 114.781111 116.254283 
-L 117.85137 121.748352 
-L 120.921628 126.642534 
-L 123.991887 131.014532 
-L 127.062145 134.936626 
-L 130.132404 138.47321 
-L 133.202662 141.680117 
-L 136.27292 144.604932 
-L 140.366598 148.134274 
-L 144.460276 151.310302 
-L 148.553954 154.194086 
-L 152.647632 156.83371 
-L 157.764729 159.847007 
-L 162.881827 162.595192 
-L 169.022344 165.603879 
-L 175.162861 168.350115 
-L 182.326797 171.278223 
-L 189.490733 173.956437 
-L 197.678089 176.75873 
-L 205.865445 179.325102 
-L 215.07622 181.969723 
-L 224.286995 184.391134 
-L 234.52119 186.853237 
-L 245.778804 189.318678 
-L 257.036419 191.561262 
-L 269.317452 193.785033 
-L 282.621905 195.964522 
-L 296.949778 198.079025 
-L 297.973198 198.221686 
-L 297.973198 198.221686 
-" clip-path="url(#p5db823f600)" style="fill: none; stroke: #fb6542; stroke-width: 2.5; stroke-linecap: round"/>
-   </g>
    <g id="line2d_16">
-    <path d="M 93.289302 148.401918 
-L 116.82795 151.522396 
-L 137.29634 154.011154 
-L 156.74131 156.143921 
-L 176.18628 158.042244 
-L 195.63125 159.714962 
-L 216.09964 161.253139 
-L 238.614868 162.714223 
-L 263.176935 164.075469 
-L 289.785842 165.32671 
-L 297.973198 165.672387 
-L 297.973198 165.672387 
-" clip-path="url(#p5db823f600)" style="fill: none; stroke: #3bb16a; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 122.224849 144.867138 
+L 143.252267 154.313413 
+L 162.176942 162.580347 
+L 181.101618 170.603838 
+L 200.026294 178.367638 
+L 216.848228 185.040739 
+L 233.670162 191.492734 
+L 250.492096 197.71971 
+L 267.314029 203.719806 
+L 284.135963 209.49301 
+L 300.957897 215.040951 
+L 317.779831 220.366678 
+L 334.601765 225.474447 
+L 351.423699 230.369513 
+L 370.348375 235.629782 
+L 389.27305 240.638084 
+L 408.197726 245.404687 
+L 427.122402 249.940314 
+L 446.047077 254.255937 
+L 467.074495 258.806467 
+L 488.101912 263.114024 
+L 509.12933 267.193304 
+L 530.156747 271.058539 
+L 542.773198 273.280648 
+L 542.773198 273.280648 
+" clip-path="url(#p9a59181722)" style="fill: none; stroke: #fda58f; stroke-width: 2.5; stroke-linecap: round"/>
    </g>
    <g id="line2d_17">
-    <path d="M 93.289302 155.784247 
-L 170.045763 159.356753 
-L 229.404093 161.898151 
-L 284.668744 164.042156 
-L 297.973198 164.524538 
-L 297.973198 164.524538 
-" clip-path="url(#p5db823f600)" style="fill: none; stroke: #ffbb00; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 122.224849 49.113502 
+L 162.176942 55.403955 
+L 200.026294 61.143083 
+L 235.772903 66.342489 
+L 271.519513 71.311109 
+L 305.163381 75.767536 
+L 338.807249 80.006409 
+L 372.451117 84.027209 
+L 406.094984 87.832492 
+L 441.841594 91.645153 
+L 477.588204 95.228694 
+L 513.334813 98.593349 
+L 542.773198 101.207936 
+L 542.773198 101.207936 
+" clip-path="url(#p9a59181722)" style="fill: none; stroke: #fb6542; stroke-width: 2.5; stroke-linecap: round"/>
    </g>
    <g id="line2d_18">
-    <path d="M 93.289302 164.972866 
-L 109.664014 171.035627 
-L 122.968467 175.721448 
-L 134.226081 179.460713 
-L 145.483696 182.963945 
-L 156.74131 186.217117 
-L 167.998924 189.217042 
-L 179.256538 191.968931 
-L 190.514153 194.483958 
-L 201.771767 196.777118 
-L 214.052801 199.045806 
-L 226.333834 201.093969 
-L 239.638287 203.090472 
-L 253.96616 205.012637 
-L 269.317452 206.844448 
-L 285.692164 208.576134 
-L 297.973198 209.745348 
-L 297.973198 209.745348 
-" clip-path="url(#p5db823f600)" style="fill: none; stroke: #6992cf; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 122.224849 138.14142 
+L 542.773198 141.797006 
+L 542.773198 141.797006 
+" clip-path="url(#p9a59181722)" style="fill: none; stroke: #3bb16a; stroke-width: 2.5; stroke-linecap: round"/>
    </g>
    <g id="line2d_19">
-    <path d="M 93.289302 165.980217 
-L 297.973198 165.980217 
-" clip-path="url(#p5db823f600)" style="fill: none; stroke: #f5f5f5; stroke-width: 1.25; stroke-linecap: square"/>
+    <path d="M 122.224849 142.619345 
+L 542.773198 143.025733 
+L 542.773198 143.025733 
+" clip-path="url(#p9a59181722)" style="fill: none; stroke: #ffbb00; stroke-width: 2.5; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_20">
+    <path d="M 122.224849 142.247447 
+L 168.485168 149.595299 
+L 210.540002 156.054602 
+L 250.492096 161.971258 
+L 290.444189 167.656293 
+L 328.29354 172.817549 
+L 366.142891 177.754016 
+L 403.992243 182.463143 
+L 441.841594 186.945492 
+L 479.690945 191.204259 
+L 517.540297 195.24478 
+L 542.773198 197.820619 
+L 542.773198 197.820619 
+" clip-path="url(#p9a59181722)" style="fill: none; stroke: #6992cf; stroke-width: 2.5; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_21">
+    <path d="M 122.224849 147.393945 
+L 542.773198 147.393945 
+" clip-path="url(#p9a59181722)" style="fill: none; stroke: #f5f5f5; stroke-width: 1.25; stroke-linecap: square"/>
    </g>
    <g id="patch_3">
-    <path d="M 93.289302 279.737651 
-L 297.973198 279.737651 
+    <path d="M 122.224849 286.937651 
+L 542.773198 286.937651 
 " style="fill: none; stroke: #8b99a8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_11">
+   <g id="text_12">
     <!-- Cost of owning -->
-    <g style="fill: #f5f5f5" transform="translate(212.799369 158.630607) scale(0.125 -0.125)">
+    <g style="fill: #f5f5f5" transform="translate(451.599369 162.093945) scale(0.125 -0.125)">
      <defs>
       <path id="Ubuntu-Regular-49" d="M 1811 4966 
 Q 2074 4966 2262 4928 
@@ -865,371 +913,9 @@ z
      <use xlink:href="#Ubuntu-Regular-4a" transform="translate(623.59375 0)"/>
     </g>
    </g>
-   <g id="text_12">
-    <!-- 4-hour battery -->
-    <g style="fill: #f5f5f5" transform="translate(3.00024 182.594112) scale(0.125 -0.125)">
-     <defs>
-      <path id="Ubuntu-Regular-10" d="M 166 2195 
-L 1747 2195 
-L 1747 1638 
-L 166 1638 
-L 166 2195 
-z
-" transform="scale(0.015625)"/>
-      <path id="Ubuntu-Regular-4b" d="M 512 0 
-L 512 4864 
-L 1107 4966 
-L 1107 3264 
-Q 1274 3328 1462 3363 
-Q 1651 3398 1837 3398 
-Q 2234 3398 2496 3286 
-Q 2758 3174 2915 2972 
-Q 3072 2771 3136 2489 
-Q 3200 2208 3200 1869 
-L 3200 0 
-L 2605 0 
-L 2605 1741 
-Q 2605 2048 2563 2265 
-Q 2522 2483 2426 2617 
-Q 2330 2752 2170 2813 
-Q 2010 2874 1773 2874 
-Q 1677 2874 1574 2861 
-Q 1472 2848 1379 2832 
-Q 1286 2816 1212 2797 
-Q 1139 2778 1107 2765 
-L 1107 0 
-L 512 0 
-z
-" transform="scale(0.015625)"/>
-      <path id="Ubuntu-Regular-55" d="M 1741 3398 
-Q 1818 3398 1917 3388 
-Q 2016 3379 2112 3363 
-Q 2208 3347 2288 3331 
-Q 2368 3315 2406 3302 
-L 2304 2784 
-Q 2234 2810 2070 2845 
-Q 1907 2880 1651 2880 
-Q 1485 2880 1321 2845 
-Q 1158 2810 1107 2797 
-L 1107 0 
-L 512 0 
-L 512 3187 
-Q 723 3264 1036 3331 
-Q 1350 3398 1741 3398 
-z
-" transform="scale(0.015625)"/>
-      <path id="Ubuntu-Regular-45" d="M 1107 3181 
-Q 1216 3251 1437 3328 
-Q 1658 3405 1946 3405 
-Q 2304 3405 2582 3277 
-Q 2861 3149 3053 2918 
-Q 3245 2688 3344 2368 
-Q 3443 2048 3443 1664 
-Q 3443 1261 3324 937 
-Q 3206 614 2988 390 
-Q 2771 166 2464 44 
-Q 2157 -77 1773 -77 
-Q 1357 -77 1037 -19 
-Q 717 38 512 96 
-L 512 4864 
-L 1107 4966 
-L 1107 3181 
-z
-M 1107 518 
-Q 1197 493 1360 470 
-Q 1523 448 1766 448 
-Q 2246 448 2534 765 
-Q 2822 1082 2822 1664 
-Q 2822 1920 2771 2144 
-Q 2720 2368 2605 2531 
-Q 2490 2694 2307 2787 
-Q 2125 2880 1869 2880 
-Q 1626 2880 1421 2797 
-Q 1216 2714 1107 2624 
-L 1107 518 
-z
-" transform="scale(0.015625)"/>
-      <path id="Ubuntu-Regular-5c" d="M 122 -621 
-Q 192 -653 304 -681 
-Q 416 -710 525 -710 
-Q 877 -710 1075 -553 
-Q 1274 -397 1434 -45 
-Q 1030 723 681 1584 
-Q 333 2445 102 3328 
-L 742 3328 
-Q 813 3040 912 2707 
-Q 1011 2374 1132 2022 
-Q 1254 1670 1395 1318 
-Q 1536 966 1690 640 
-Q 1933 1312 2112 1971 
-Q 2291 2630 2451 3328 
-L 3066 3328 
-Q 2835 2387 2553 1520 
-Q 2272 653 1946 -102 
-Q 1818 -390 1680 -598 
-Q 1542 -806 1376 -940 
-Q 1210 -1075 1002 -1139 
-Q 794 -1203 531 -1203 
-Q 461 -1203 384 -1193 
-Q 307 -1184 233 -1168 
-Q 160 -1152 99 -1133 
-Q 38 -1114 13 -1101 
-L 122 -621 
-z
-" transform="scale(0.015625)"/>
-     </defs>
-     <use xlink:href="#Ubuntu-Regular-17"/>
-     <use xlink:href="#Ubuntu-Regular-10" transform="translate(56.40625 0)"/>
-     <use xlink:href="#Ubuntu-Regular-4b" transform="translate(86.3125 0)"/>
-     <use xlink:href="#Ubuntu-Regular-52" transform="translate(143.40625 0)"/>
-     <use xlink:href="#Ubuntu-Regular-58" transform="translate(202.40625 0)"/>
-     <use xlink:href="#Ubuntu-Regular-55" transform="translate(259.8125 0)"/>
-     <use xlink:href="#Ubuntu-Regular-3" transform="translate(298.40625 0)"/>
-     <use xlink:href="#Ubuntu-Regular-45" transform="translate(321.5 0)"/>
-     <use xlink:href="#Ubuntu-Regular-44" transform="translate(380.40625 0)"/>
-     <use xlink:href="#Ubuntu-Regular-57" transform="translate(432.609375 0)"/>
-     <use xlink:href="#Ubuntu-Regular-57" transform="translate(472.8125 0)"/>
-     <use xlink:href="#Ubuntu-Regular-48" transform="translate(512.015625 0)"/>
-     <use xlink:href="#Ubuntu-Regular-55" transform="translate(567.921875 0)"/>
-     <use xlink:href="#Ubuntu-Regular-5c" transform="translate(608.609375 0)"/>
-    </g>
-   </g>
    <g id="text_13">
-    <!-- Solar -->
-    <g style="fill: #f5f5f5" transform="translate(56.502193 160.080094) scale(0.125 -0.125)">
-     <defs>
-      <path id="Ubuntu-Regular-36" d="M 1581 442 
-Q 2554 442 2554 1107 
-Q 2554 1312 2467 1456 
-Q 2381 1600 2233 1705 
-Q 2086 1811 1897 1888 
-Q 1709 1965 1498 2042 
-Q 1254 2125 1036 2230 
-Q 819 2336 659 2480 
-Q 499 2624 406 2822 
-Q 314 3021 314 3302 
-Q 314 3885 710 4211 
-Q 1107 4538 1805 4538 
-Q 2208 4538 2537 4451 
-Q 2867 4365 3021 4262 
-L 2822 3757 
-Q 2688 3840 2422 3920 
-Q 2157 4000 1805 4000 
-Q 1626 4000 1472 3961 
-Q 1318 3923 1203 3846 
-Q 1088 3770 1021 3651 
-Q 954 3533 954 3373 
-Q 954 3194 1024 3072 
-Q 1094 2950 1222 2857 
-Q 1350 2765 1520 2688 
-Q 1690 2611 1894 2534 
-Q 2182 2419 2422 2304 
-Q 2662 2189 2838 2029 
-Q 3014 1869 3110 1648 
-Q 3206 1427 3206 1114 
-Q 3206 531 2780 217 
-Q 2355 -96 1581 -96 
-Q 1318 -96 1097 -61 
-Q 877 -26 704 22 
-Q 531 70 406 124 
-Q 282 179 211 218 
-L 397 730 
-Q 544 646 845 544 
-Q 1146 442 1581 442 
-z
-" transform="scale(0.015625)"/>
-      <path id="Ubuntu-Regular-4f" d="M 1510 -64 
-Q 960 -51 729 173 
-Q 499 397 499 870 
-L 499 4864 
-L 1094 4966 
-L 1094 966 
-Q 1094 819 1120 723 
-Q 1146 627 1203 569 
-Q 1261 512 1357 483 
-Q 1453 454 1594 435 
-L 1510 -64 
-z
-" transform="scale(0.015625)"/>
-     </defs>
-     <use xlink:href="#Ubuntu-Regular-36"/>
-     <use xlink:href="#Ubuntu-Regular-52" transform="translate(53.203125 0)"/>
-     <use xlink:href="#Ubuntu-Regular-4f" transform="translate(112.203125 0)"/>
-     <use xlink:href="#Ubuntu-Regular-44" transform="translate(139.5 0)"/>
-     <use xlink:href="#Ubuntu-Regular-55" transform="translate(191.703125 0)"/>
-    </g>
-   </g>
-   <g id="text_14">
-    <!-- Wind -->
-    <g style="fill: #f5f5f5" transform="translate(55.974849 137.547521) scale(0.125 -0.125)">
-     <defs>
-      <path id="Ubuntu-Regular-3a" d="M 2976 3008 
-Q 2707 2150 2432 1420 
-Q 2157 691 1882 0 
-L 1261 0 
-Q 922 979 662 2067 
-Q 403 3155 179 4435 
-L 832 4435 
-Q 922 3936 1018 3437 
-Q 1114 2938 1216 2467 
-Q 1318 1997 1420 1568 
-Q 1523 1139 1632 774 
-Q 1888 1446 2176 2249 
-Q 2464 3053 2714 3910 
-L 3251 3910 
-Q 3501 3053 3795 2249 
-Q 4090 1446 4346 774 
-Q 4448 1133 4550 1561 
-Q 4653 1990 4752 2460 
-Q 4851 2931 4947 3433 
-Q 5043 3936 5133 4435 
-L 5766 4435 
-Q 5536 3155 5277 2067 
-Q 5018 979 4685 0 
-L 4064 0 
-Q 3782 691 3513 1420 
-Q 3245 2150 2976 3008 
-z
-" transform="scale(0.015625)"/>
-      <path id="Ubuntu-Regular-47" d="M 2662 2624 
-Q 2554 2714 2349 2797 
-Q 2144 2880 1901 2880 
-Q 1645 2880 1462 2787 
-Q 1280 2694 1165 2531 
-Q 1050 2368 998 2144 
-Q 947 1920 947 1664 
-Q 947 1082 1235 765 
-Q 1523 448 2003 448 
-Q 2246 448 2409 470 
-Q 2573 493 2662 518 
-L 2662 2624 
-z
-M 2662 4864 
-L 3258 4966 
-L 3258 96 
-Q 3053 38 2733 -19 
-Q 2413 -77 1997 -77 
-Q 1613 -77 1305 44 
-Q 998 166 780 390 
-Q 563 614 444 937 
-Q 326 1261 326 1664 
-Q 326 2048 425 2368 
-Q 525 2688 717 2918 
-Q 909 3149 1187 3277 
-Q 1466 3405 1824 3405 
-Q 2112 3405 2333 3328 
-Q 2554 3251 2662 3181 
-L 2662 4864 
-z
-" transform="scale(0.015625)"/>
-     </defs>
-     <use xlink:href="#Ubuntu-Regular-3a"/>
-     <use xlink:href="#Ubuntu-Regular-4c" transform="translate(92.90625 0)"/>
-     <use xlink:href="#Ubuntu-Regular-51" transform="translate(118.203125 0)"/>
-     <use xlink:href="#Ubuntu-Regular-47" transform="translate(175.609375 0)"/>
-    </g>
-   </g>
-   <g id="text_15">
-    <!-- Combined -->
-    <g style="fill: #f5f5f5" transform="translate(27.537349 58.680672) scale(0.125 -0.125)">
-     <defs>
-      <path id="Ubuntu-Regular-50" d="M 512 3232 
-Q 717 3283 1053 3340 
-Q 1389 3398 1830 3398 
-Q 2150 3398 2368 3312 
-Q 2586 3226 2733 3059 
-Q 2778 3091 2874 3148 
-Q 2970 3206 3110 3260 
-Q 3251 3315 3424 3356 
-Q 3597 3398 3795 3398 
-Q 4179 3398 4422 3286 
-Q 4666 3174 4803 2969 
-Q 4941 2765 4989 2483 
-Q 5037 2202 5037 1869 
-L 5037 0 
-L 4442 0 
-L 4442 1741 
-Q 4442 2035 4413 2246 
-Q 4384 2458 4304 2598 
-Q 4224 2739 4086 2806 
-Q 3949 2874 3731 2874 
-Q 3430 2874 3235 2794 
-Q 3040 2714 2970 2650 
-Q 3021 2483 3046 2284 
-Q 3072 2086 3072 1869 
-L 3072 0 
-L 2477 0 
-L 2477 1741 
-Q 2477 2035 2445 2246 
-Q 2413 2458 2333 2598 
-Q 2253 2739 2115 2806 
-Q 1978 2874 1766 2874 
-Q 1677 2874 1574 2867 
-Q 1472 2861 1379 2851 
-Q 1286 2842 1209 2829 
-Q 1133 2816 1107 2810 
-L 1107 0 
-L 512 0 
-L 512 3232 
-z
-" transform="scale(0.015625)"/>
-     </defs>
-     <use xlink:href="#Ubuntu-Regular-26"/>
-     <use xlink:href="#Ubuntu-Regular-52" transform="translate(60.5 0)"/>
-     <use xlink:href="#Ubuntu-Regular-50" transform="translate(119.5 0)"/>
-     <use xlink:href="#Ubuntu-Regular-45" transform="translate(205.59375 0)"/>
-     <use xlink:href="#Ubuntu-Regular-4c" transform="translate(264.5 0)"/>
-     <use xlink:href="#Ubuntu-Regular-51" transform="translate(289.796875 0)"/>
-     <use xlink:href="#Ubuntu-Regular-48" transform="translate(347.203125 0)"/>
-     <use xlink:href="#Ubuntu-Regular-47" transform="translate(403.109375 0)"/>
-    </g>
-    <!-- cycle gas -->
-    <g style="fill: #f5f5f5" transform="translate(34.703365 71.393172) scale(0.125 -0.125)">
-     <defs>
-      <path id="Ubuntu-Regular-46" d="M 1958 -77 
-Q 1555 -77 1251 51 
-Q 947 179 739 409 
-Q 531 640 428 957 
-Q 326 1274 326 1658 
-Q 326 2042 438 2362 
-Q 550 2682 755 2915 
-Q 960 3149 1257 3280 
-Q 1555 3411 1920 3411 
-Q 2144 3411 2368 3372 
-Q 2592 3334 2797 3251 
-L 2662 2746 
-Q 2528 2810 2352 2848 
-Q 2176 2886 1978 2886 
-Q 1478 2886 1212 2572 
-Q 947 2259 947 1658 
-Q 947 1389 1008 1165 
-Q 1069 941 1200 781 
-Q 1331 621 1536 534 
-Q 1741 448 2035 448 
-Q 2272 448 2464 493 
-Q 2656 538 2765 589 
-L 2848 90 
-Q 2797 58 2701 29 
-Q 2605 0 2483 -22 
-Q 2362 -45 2224 -61 
-Q 2086 -77 1958 -77 
-z
-" transform="scale(0.015625)"/>
-     </defs>
-     <use xlink:href="#Ubuntu-Regular-46"/>
-     <use xlink:href="#Ubuntu-Regular-5c" transform="translate(47.59375 0)"/>
-     <use xlink:href="#Ubuntu-Regular-46" transform="translate(97.296875 0)"/>
-     <use xlink:href="#Ubuntu-Regular-4f" transform="translate(143.796875 0)"/>
-     <use xlink:href="#Ubuntu-Regular-48" transform="translate(171.09375 0)"/>
-     <use xlink:href="#Ubuntu-Regular-3" transform="translate(227 0)"/>
-     <use xlink:href="#Ubuntu-Regular-4a" transform="translate(250.09375 0)"/>
-     <use xlink:href="#Ubuntu-Regular-44" transform="translate(307.890625 0)"/>
-     <use xlink:href="#Ubuntu-Regular-56" transform="translate(360.09375 0)"/>
-    </g>
-   </g>
-   <g id="text_16">
     <!-- Gas peaker -->
-    <g style="fill: #f5f5f5" transform="translate(23.011959 42.522904) scale(0.125 -0.125)">
+    <g style="fill: #f5f5f5" transform="translate(51.947506 177.059921) scale(0.125 -0.125)">
      <defs>
       <path id="Ubuntu-Regular-2a" d="M 3258 2182 
 L 3878 2182 
@@ -1323,6 +1009,23 @@ Q 2259 2394 2070 2198
 Q 1882 2003 1715 1830 
 z
 " transform="scale(0.015625)"/>
+      <path id="Ubuntu-Regular-55" d="M 1741 3398 
+Q 1818 3398 1917 3388 
+Q 2016 3379 2112 3363 
+Q 2208 3347 2288 3331 
+Q 2368 3315 2406 3302 
+L 2304 2784 
+Q 2234 2810 2070 2845 
+Q 1907 2880 1651 2880 
+Q 1485 2880 1321 2845 
+Q 1158 2810 1107 2797 
+L 1107 0 
+L 512 0 
+L 512 3187 
+Q 723 3264 1036 3331 
+Q 1350 3398 1741 3398 
+z
+" transform="scale(0.015625)"/>
      </defs>
      <use xlink:href="#Ubuntu-Regular-2a"/>
      <use xlink:href="#Ubuntu-Regular-44" transform="translate(67.203125 0)"/>
@@ -1336,11 +1039,377 @@ z
      <use xlink:href="#Ubuntu-Regular-55" transform="translate(459.625 0)"/>
     </g>
    </g>
+   <g id="text_14">
+    <!-- Solar -->
+    <g style="fill: #f5f5f5" transform="translate(85.43774 156.128365) scale(0.125 -0.125)">
+     <defs>
+      <path id="Ubuntu-Regular-36" d="M 1581 442 
+Q 2554 442 2554 1107 
+Q 2554 1312 2467 1456 
+Q 2381 1600 2233 1705 
+Q 2086 1811 1897 1888 
+Q 1709 1965 1498 2042 
+Q 1254 2125 1036 2230 
+Q 819 2336 659 2480 
+Q 499 2624 406 2822 
+Q 314 3021 314 3302 
+Q 314 3885 710 4211 
+Q 1107 4538 1805 4538 
+Q 2208 4538 2537 4451 
+Q 2867 4365 3021 4262 
+L 2822 3757 
+Q 2688 3840 2422 3920 
+Q 2157 4000 1805 4000 
+Q 1626 4000 1472 3961 
+Q 1318 3923 1203 3846 
+Q 1088 3770 1021 3651 
+Q 954 3533 954 3373 
+Q 954 3194 1024 3072 
+Q 1094 2950 1222 2857 
+Q 1350 2765 1520 2688 
+Q 1690 2611 1894 2534 
+Q 2182 2419 2422 2304 
+Q 2662 2189 2838 2029 
+Q 3014 1869 3110 1648 
+Q 3206 1427 3206 1114 
+Q 3206 531 2780 217 
+Q 2355 -96 1581 -96 
+Q 1318 -96 1097 -61 
+Q 877 -26 704 22 
+Q 531 70 406 124 
+Q 282 179 211 218 
+L 397 730 
+Q 544 646 845 544 
+Q 1146 442 1581 442 
+z
+" transform="scale(0.015625)"/>
+      <path id="Ubuntu-Regular-4f" d="M 1510 -64 
+Q 960 -51 729 173 
+Q 499 397 499 870 
+L 499 4864 
+L 1094 4966 
+L 1094 966 
+Q 1094 819 1120 723 
+Q 1146 627 1203 569 
+Q 1261 512 1357 483 
+Q 1453 454 1594 435 
+L 1510 -64 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Ubuntu-Regular-36"/>
+     <use xlink:href="#Ubuntu-Regular-52" transform="translate(53.203125 0)"/>
+     <use xlink:href="#Ubuntu-Regular-4f" transform="translate(112.203125 0)"/>
+     <use xlink:href="#Ubuntu-Regular-44" transform="translate(139.5 0)"/>
+     <use xlink:href="#Ubuntu-Regular-55" transform="translate(191.703125 0)"/>
+    </g>
+   </g>
+   <g id="text_15">
+    <!-- 4-hour battery -->
+    <g style="fill: #f5f5f5" transform="translate(31.935787 135.178255) scale(0.125 -0.125)">
+     <defs>
+      <path id="Ubuntu-Regular-17" d="M 256 1536 
+Q 378 1818 589 2192 
+Q 800 2566 1065 2963 
+Q 1331 3360 1635 3744 
+Q 1939 4128 2246 4435 
+L 2816 4435 
+L 2816 1619 
+L 3341 1619 
+L 3341 1133 
+L 2816 1133 
+L 2816 0 
+L 2240 0 
+L 2240 1133 
+L 256 1133 
+L 256 1536 
+z
+M 2240 3731 
+Q 2048 3526 1853 3273 
+Q 1658 3021 1472 2745 
+Q 1286 2470 1123 2182 
+Q 960 1894 832 1619 
+L 2240 1619 
+L 2240 3731 
+z
+" transform="scale(0.015625)"/>
+      <path id="Ubuntu-Regular-10" d="M 166 2195 
+L 1747 2195 
+L 1747 1638 
+L 166 1638 
+L 166 2195 
+z
+" transform="scale(0.015625)"/>
+      <path id="Ubuntu-Regular-4b" d="M 512 0 
+L 512 4864 
+L 1107 4966 
+L 1107 3264 
+Q 1274 3328 1462 3363 
+Q 1651 3398 1837 3398 
+Q 2234 3398 2496 3286 
+Q 2758 3174 2915 2972 
+Q 3072 2771 3136 2489 
+Q 3200 2208 3200 1869 
+L 3200 0 
+L 2605 0 
+L 2605 1741 
+Q 2605 2048 2563 2265 
+Q 2522 2483 2426 2617 
+Q 2330 2752 2170 2813 
+Q 2010 2874 1773 2874 
+Q 1677 2874 1574 2861 
+Q 1472 2848 1379 2832 
+Q 1286 2816 1212 2797 
+Q 1139 2778 1107 2765 
+L 1107 0 
+L 512 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Ubuntu-Regular-45" d="M 1107 3181 
+Q 1216 3251 1437 3328 
+Q 1658 3405 1946 3405 
+Q 2304 3405 2582 3277 
+Q 2861 3149 3053 2918 
+Q 3245 2688 3344 2368 
+Q 3443 2048 3443 1664 
+Q 3443 1261 3324 937 
+Q 3206 614 2988 390 
+Q 2771 166 2464 44 
+Q 2157 -77 1773 -77 
+Q 1357 -77 1037 -19 
+Q 717 38 512 96 
+L 512 4864 
+L 1107 4966 
+L 1107 3181 
+z
+M 1107 518 
+Q 1197 493 1360 470 
+Q 1523 448 1766 448 
+Q 2246 448 2534 765 
+Q 2822 1082 2822 1664 
+Q 2822 1920 2771 2144 
+Q 2720 2368 2605 2531 
+Q 2490 2694 2307 2787 
+Q 2125 2880 1869 2880 
+Q 1626 2880 1421 2797 
+Q 1216 2714 1107 2624 
+L 1107 518 
+z
+" transform="scale(0.015625)"/>
+      <path id="Ubuntu-Regular-5c" d="M 122 -621 
+Q 192 -653 304 -681 
+Q 416 -710 525 -710 
+Q 877 -710 1075 -553 
+Q 1274 -397 1434 -45 
+Q 1030 723 681 1584 
+Q 333 2445 102 3328 
+L 742 3328 
+Q 813 3040 912 2707 
+Q 1011 2374 1132 2022 
+Q 1254 1670 1395 1318 
+Q 1536 966 1690 640 
+Q 1933 1312 2112 1971 
+Q 2291 2630 2451 3328 
+L 3066 3328 
+Q 2835 2387 2553 1520 
+Q 2272 653 1946 -102 
+Q 1818 -390 1680 -598 
+Q 1542 -806 1376 -940 
+Q 1210 -1075 1002 -1139 
+Q 794 -1203 531 -1203 
+Q 461 -1203 384 -1193 
+Q 307 -1184 233 -1168 
+Q 160 -1152 99 -1133 
+Q 38 -1114 13 -1101 
+L 122 -621 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Ubuntu-Regular-17"/>
+     <use xlink:href="#Ubuntu-Regular-10" transform="translate(56.40625 0)"/>
+     <use xlink:href="#Ubuntu-Regular-4b" transform="translate(86.3125 0)"/>
+     <use xlink:href="#Ubuntu-Regular-52" transform="translate(143.40625 0)"/>
+     <use xlink:href="#Ubuntu-Regular-58" transform="translate(202.40625 0)"/>
+     <use xlink:href="#Ubuntu-Regular-55" transform="translate(259.8125 0)"/>
+     <use xlink:href="#Ubuntu-Regular-3" transform="translate(298.40625 0)"/>
+     <use xlink:href="#Ubuntu-Regular-45" transform="translate(321.5 0)"/>
+     <use xlink:href="#Ubuntu-Regular-44" transform="translate(380.40625 0)"/>
+     <use xlink:href="#Ubuntu-Regular-57" transform="translate(432.609375 0)"/>
+     <use xlink:href="#Ubuntu-Regular-57" transform="translate(472.8125 0)"/>
+     <use xlink:href="#Ubuntu-Regular-48" transform="translate(512.015625 0)"/>
+     <use xlink:href="#Ubuntu-Regular-55" transform="translate(567.921875 0)"/>
+     <use xlink:href="#Ubuntu-Regular-5c" transform="translate(608.609375 0)"/>
+    </g>
+   </g>
+   <g id="text_16">
+    <!-- Wind -->
+    <g style="fill: #f5f5f5" transform="translate(84.910396 114.265254) scale(0.125 -0.125)">
+     <defs>
+      <path id="Ubuntu-Regular-3a" d="M 2976 3008 
+Q 2707 2150 2432 1420 
+Q 2157 691 1882 0 
+L 1261 0 
+Q 922 979 662 2067 
+Q 403 3155 179 4435 
+L 832 4435 
+Q 922 3936 1018 3437 
+Q 1114 2938 1216 2467 
+Q 1318 1997 1420 1568 
+Q 1523 1139 1632 774 
+Q 1888 1446 2176 2249 
+Q 2464 3053 2714 3910 
+L 3251 3910 
+Q 3501 3053 3795 2249 
+Q 4090 1446 4346 774 
+Q 4448 1133 4550 1561 
+Q 4653 1990 4752 2460 
+Q 4851 2931 4947 3433 
+Q 5043 3936 5133 4435 
+L 5766 4435 
+Q 5536 3155 5277 2067 
+Q 5018 979 4685 0 
+L 4064 0 
+Q 3782 691 3513 1420 
+Q 3245 2150 2976 3008 
+z
+" transform="scale(0.015625)"/>
+      <path id="Ubuntu-Regular-47" d="M 2662 2624 
+Q 2554 2714 2349 2797 
+Q 2144 2880 1901 2880 
+Q 1645 2880 1462 2787 
+Q 1280 2694 1165 2531 
+Q 1050 2368 998 2144 
+Q 947 1920 947 1664 
+Q 947 1082 1235 765 
+Q 1523 448 2003 448 
+Q 2246 448 2409 470 
+Q 2573 493 2662 518 
+L 2662 2624 
+z
+M 2662 4864 
+L 3258 4966 
+L 3258 96 
+Q 3053 38 2733 -19 
+Q 2413 -77 1997 -77 
+Q 1613 -77 1305 44 
+Q 998 166 780 390 
+Q 563 614 444 937 
+Q 326 1261 326 1664 
+Q 326 2048 425 2368 
+Q 525 2688 717 2918 
+Q 909 3149 1187 3277 
+Q 1466 3405 1824 3405 
+Q 2112 3405 2333 3328 
+Q 2554 3251 2662 3181 
+L 2662 4864 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Ubuntu-Regular-3a"/>
+     <use xlink:href="#Ubuntu-Regular-4c" transform="translate(92.90625 0)"/>
+     <use xlink:href="#Ubuntu-Regular-51" transform="translate(118.203125 0)"/>
+     <use xlink:href="#Ubuntu-Regular-47" transform="translate(175.609375 0)"/>
+    </g>
+   </g>
+   <g id="text_17">
+    <!-- Combined cycle gas -->
+    <g style="fill: #f5f5f5" transform="translate(3.00024 52.788697) scale(0.125 -0.125)">
+     <defs>
+      <path id="Ubuntu-Regular-50" d="M 512 3232 
+Q 717 3283 1053 3340 
+Q 1389 3398 1830 3398 
+Q 2150 3398 2368 3312 
+Q 2586 3226 2733 3059 
+Q 2778 3091 2874 3148 
+Q 2970 3206 3110 3260 
+Q 3251 3315 3424 3356 
+Q 3597 3398 3795 3398 
+Q 4179 3398 4422 3286 
+Q 4666 3174 4803 2969 
+Q 4941 2765 4989 2483 
+Q 5037 2202 5037 1869 
+L 5037 0 
+L 4442 0 
+L 4442 1741 
+Q 4442 2035 4413 2246 
+Q 4384 2458 4304 2598 
+Q 4224 2739 4086 2806 
+Q 3949 2874 3731 2874 
+Q 3430 2874 3235 2794 
+Q 3040 2714 2970 2650 
+Q 3021 2483 3046 2284 
+Q 3072 2086 3072 1869 
+L 3072 0 
+L 2477 0 
+L 2477 1741 
+Q 2477 2035 2445 2246 
+Q 2413 2458 2333 2598 
+Q 2253 2739 2115 2806 
+Q 1978 2874 1766 2874 
+Q 1677 2874 1574 2867 
+Q 1472 2861 1379 2851 
+Q 1286 2842 1209 2829 
+Q 1133 2816 1107 2810 
+L 1107 0 
+L 512 0 
+L 512 3232 
+z
+" transform="scale(0.015625)"/>
+      <path id="Ubuntu-Regular-46" d="M 1958 -77 
+Q 1555 -77 1251 51 
+Q 947 179 739 409 
+Q 531 640 428 957 
+Q 326 1274 326 1658 
+Q 326 2042 438 2362 
+Q 550 2682 755 2915 
+Q 960 3149 1257 3280 
+Q 1555 3411 1920 3411 
+Q 2144 3411 2368 3372 
+Q 2592 3334 2797 3251 
+L 2662 2746 
+Q 2528 2810 2352 2848 
+Q 2176 2886 1978 2886 
+Q 1478 2886 1212 2572 
+Q 947 2259 947 1658 
+Q 947 1389 1008 1165 
+Q 1069 941 1200 781 
+Q 1331 621 1536 534 
+Q 1741 448 2035 448 
+Q 2272 448 2464 493 
+Q 2656 538 2765 589 
+L 2848 90 
+Q 2797 58 2701 29 
+Q 2605 0 2483 -22 
+Q 2362 -45 2224 -61 
+Q 2086 -77 1958 -77 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Ubuntu-Regular-26"/>
+     <use xlink:href="#Ubuntu-Regular-52" transform="translate(60.5 0)"/>
+     <use xlink:href="#Ubuntu-Regular-50" transform="translate(119.5 0)"/>
+     <use xlink:href="#Ubuntu-Regular-45" transform="translate(205.59375 0)"/>
+     <use xlink:href="#Ubuntu-Regular-4c" transform="translate(264.5 0)"/>
+     <use xlink:href="#Ubuntu-Regular-51" transform="translate(289.796875 0)"/>
+     <use xlink:href="#Ubuntu-Regular-48" transform="translate(347.203125 0)"/>
+     <use xlink:href="#Ubuntu-Regular-47" transform="translate(403.109375 0)"/>
+     <use xlink:href="#Ubuntu-Regular-3" transform="translate(462.015625 0)"/>
+     <use xlink:href="#Ubuntu-Regular-46" transform="translate(485.109375 0)"/>
+     <use xlink:href="#Ubuntu-Regular-5c" transform="translate(532.703125 0)"/>
+     <use xlink:href="#Ubuntu-Regular-46" transform="translate(582.40625 0)"/>
+     <use xlink:href="#Ubuntu-Regular-4f" transform="translate(628.90625 0)"/>
+     <use xlink:href="#Ubuntu-Regular-48" transform="translate(656.203125 0)"/>
+     <use xlink:href="#Ubuntu-Regular-3" transform="translate(712.109375 0)"/>
+     <use xlink:href="#Ubuntu-Regular-4a" transform="translate(735.203125 0)"/>
+     <use xlink:href="#Ubuntu-Regular-44" transform="translate(793 0)"/>
+     <use xlink:href="#Ubuntu-Regular-56" transform="translate(845.203125 0)"/>
+    </g>
+   </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p5db823f600">
-   <rect x="93.289302" y="3.00024" width="204.683895" height="276.737411"/>
+  <clipPath id="p9a59181722">
+   <rect x="122.224849" y="7.85024" width="420.548348" height="279.087411"/>
   </clipPath>
  </defs>
 </svg>
