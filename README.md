@@ -15,14 +15,14 @@ The table compares three runs on the same demand and weather: firms with no caut
 
 | | No caution | Caution | Caution and tender |
 | --- | --- | --- | --- |
-| Unmet demand (GWh) | 16.8 | 266.7 | 15.2 |
-| Years with unmet demand (of 20) | 6 | 14 | 4 |
-| Average price paid ($/MWh) | 127 | 178 | 120 |
-| Consumers' bill ($bn) | 187.8 | 268.3 | 176.6 |
-| Cost of the tender's contracts during the run ($bn) | 0 | 0 | 16.9 |
-| Resource cost ($bn) | 139.7 | 141.6 | 140.5 |
+| Unmet demand (GWh) | 13.3 | 38.8 | 14.1 |
+| Years with unmet demand (of 20) | 3 | 7 | 3 |
+| Average price paid ($/MWh) | 127 | 138 | 123 |
+| Consumers' bill ($bn) | 187.8 | 204.8 | 181.1 |
+| Cost of the tender's contracts during the run ($bn) | 0 | 0 | 11.7 |
+| Resource cost ($bn) | 141.2 | 139.8 | 141.7 |
 
-Caution leaves demand unmet and raises what consumers pay, while the system costs about 1% more to build and run. The tender closes most of the gap, at a cost to the government that runs it.
+Caution leaves demand unmet and raises what consumers pay, while the system costs about 1% less to build and run. The tender closes most of the gap, at a cost to the government that runs it.
 
 The numbers above will change depending on the model run and the parameters used.
 
@@ -31,7 +31,7 @@ The numbers above will change depending on the model run and the parameters used
 The model repeats five steps each year.
 
 1. Dispatch sets a price for each hour.
-2. A forecast shows what new plant would earn 3 and 6 years ahead, in nine outlooks for demand and weather.
+2. A forecast shows what new plant would earn 3, 6 and 10 years ahead, in nine outlooks for demand and weather.
 3. Firms commit plant for as long as the next plant still clears its hurdle once it is counted in the forecast. The hurdle is the plant's cost plus the firms' caution.
 4. If the forecast still shows too much unmet demand, a government tender buys enough plant to close the gap, under long contracts.
 5. Demand grows and the next year begins.
@@ -40,7 +40,7 @@ The model repeats five steps each year.
 
 ## Run it
 
-The model is run from a Python notebook. The button below opens it in Colab, which requires a Google account. The notebook runs the three cases, which takes about half a minute, then shows the table and a set of charts.
+The model is run from a Python notebook. The button below opens it in Colab, which requires a Google account. The notebook runs the three cases, which takes about a minute, then shows the table and a set of charts.
 
 [![Open the notebook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MarkusMannheim/investment_sandbox/blob/main/notebooks/investment_sandbox.ipynb)
 
