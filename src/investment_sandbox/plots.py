@@ -6,14 +6,15 @@ import plotly.graph_objects as go
 import plotly.io as pio
 from plotly.subplots import make_subplots
 
-from .explore import CASE, TECHNOLOGY
+from .explore import TECHNOLOGY
 from .investment import appraise
 from .simulate import Run
 
 INK, MUTED, GRID = "#333333", "#708090", "#e5e5e5"
 COLOUR = {"coal": "#333333", "ccgt": "#fb6542", "ocgt": "#fda58f", "battery_4h": "#375e97",
           "wind": "#3bb16a", "solar": "#ffbb00", "demand_response": "#708090"}
-CASE_COLOUR = {"risk_neutral": "#708090", "cautious": "#fb6542", "tender": "#375e97"}
+# Runs take these in the order they are set, which keeps each pair of neighbours apart for colour-blind readers
+RUN_COLOUR = ("#708090", "#fb6542", "#375e97", "#3bb16a", "#333333")
 # The order technologies stack in, bottom to top
 ORDER = ("coal", "ccgt", "ocgt", "battery_4h", "wind", "solar", "demand_response")
 PANEL_HEIGHT = 240
@@ -58,31 +59,58 @@ def _finish(fig: go.Figure, height: int, unit: str, rows: int = 1) -> go.Figure:
     return fig
 
 
-def _panels(runs: dict[str, Run]) -> go.Figure:
-    """One panel a run on a shared value axis, stacked down the page so that it reads on a phone."""
-    fig = make_subplots(rows=len(runs), cols=1, shared_xaxes=True, shared_yaxes="all",
-                        vertical_spacing=0.1 / len(runs) + 0.04,
-                        subplot_titles=[CASE.get(name, name) for name in runs])
+def _colours(runs: dict[str, Run]) -> dict[str, str]:
+    return dict(zip(runs, RUN_COLOUR))
+
+
+def _axis(row: int) -> str:
+    return "" if row == 1 else str(row)
+
+
+def _panels(titles: list[str]) -> go.Figure:
+    """One panel a title on a shared value axis, stacked down the page so that it reads on a phone."""
+    fig = make_subplots(rows=len(titles), cols=1, shared_xaxes=True, shared_yaxes="all",
+                        vertical_spacing=0.1 / len(titles) + 0.04, subplot_titles=titles)
     fig.update_annotations(font_size=13, x=0, xanchor="left")
     return fig
 
 
-def _stacked(runs: dict[str, Run], picks: dict, unit: str, scale: float = 1.0) -> go.Figure:
-    """Stacked bars by technology and year, one panel a run, with buttons for the differences between runs."""
-    fig = _panels(runs)
+def _arrangement(titles: list[str], rows: int) -> dict:
+    """Layout changes that show the given titles in the top panels of a figure with this many rows and hide the rest."""
+    shown = _panels(titles).layout
+    out = {}
+    for row in range(1, rows + 1):
+        visible = row <= len(titles)
+        # A hidden panel shrinks to a sliver at the foot, since one of no height would spoil the shared value axis
+        domain = list(shown[f"yaxis{_axis(row)}"].domain) if visible else [0, 0.002]
+        out[f"yaxis{_axis(row)}.domain"] = domain
+        out[f"annotations[{row - 1}].y"] = domain[1]
+        out[f"annotations[{row - 1}].text"] = titles[row - 1] if visible else ""
+        out[f"yaxis{_axis(row)}.visible"] = visible
+        out[f"xaxis{_axis(row)}.visible"] = visible
+        out[f"xaxis{_axis(row)}.showticklabels"] = row == len(titles)
+    return out
+
+
+def _in_sentence(name: str) -> str:
+    """A run's name as it reads after the first word of a sentence, keeping a word in capitals such as AEMO."""
+    return name[:1].lower() + name[1:] if name[1:2].islower() else name
+
+
+def _stacked(runs: dict[str, Run], reference: str, picks: dict, unit: str, scale: float = 1.0) -> go.Figure:
+    """Stacked bars by technology and year, one panel a run, with buttons for each run less the reference run."""
+    if reference not in runs:
+        raise ValueError(f"no run called {reference!r}. The runs are {', '.join(runs)}")
     names = list(runs)
+    others = [name for name in names if name != reference]
+    fig = _panels(names)
     years = [y.year for y in runs[names[0]].years]
     values = {name: {(tech, hatch): [pick(y).get(tech, 0.0) / scale for y in result.years]
                      for tech in ORDER for hatch, pick in picks.items()} for name, result in runs.items()}
-    panels = {EACH_RUN: [values[name] for name in names]}
-    titles = {EACH_RUN: [CASE.get(name, name) for name in names]}
-    if len(names) > 2:
-        # Each run less the one before it, then the last less the first
-        pairs = [*zip(names[1:], names), (names[-1], names[0])]
-        panels[DIFFERENCES] = [{key: [a - b for a, b in zip(values[later][key], values[earlier][key])]
-                                for key in values[later]} for later, earlier in pairs]
-        titles[DIFFERENCES] = [f"{CASE.get(later, later)} minus {CASE.get(earlier, earlier).lower()}"
-                               for later, earlier in pairs]
+    panels = {EACH_RUN: [values[name] for name in names],
+              DIFFERENCES: [{key: [a - b for a, b in zip(values[name][key], values[reference][key])]
+                             for key in values[name]} for name in others]}
+    titles = {EACH_RUN: names, DIFFERENCES: [f"{name} minus {_in_sentence(reference)}" for name in others]}
     for view, rows in panels.items():
         shown: set[str] = set()
         for row, bars in enumerate(rows, start=1):
@@ -104,39 +132,42 @@ def _stacked(runs: dict[str, Run], picks: dict, unit: str, scale: float = 1.0) -
                              marker=dict(color=MUTED, pattern_shape="/", pattern_fgcolor="white")), row=1, col=1)
     fig.update_layout(barmode="relative")
     _finish(fig, PANEL_HEIGHT * len(runs) + 110, unit, len(runs))
-    if DIFFERENCES in panels:
-        buttons = [dict(label=view, method="update",
-                        args=[{"visible": [trace.meta in (view, None) for trace in fig.data]},
-                              {f"annotations[{i}].text": text for i, text in enumerate(titles[view])}])
-                   for view in panels]
-        fig.update_layout(updatemenus=[dict(type="buttons", direction="right", buttons=buttons, showactive=True,
-                                            x=1, xanchor="right", y=1, yanchor="bottom", pad=dict(b=26),
-                                            bgcolor="white", bordercolor=GRID, font=dict(color=INK))])
+    # The panels' backgrounds are clear, so the hidden panel's sliver covers nothing
+    fig.update_layout(plot_bgcolor="rgba(0,0,0,0)")
+    # The differences take one panel fewer than the runs, so each view lays out its own panels
+    buttons = [dict(label=view, method="update",
+                    args=[{"visible": [trace.meta in (view, None) for trace in fig.data]},
+                          _arrangement(titles[view], len(names))])
+               for view in panels]
+    fig.update_layout(updatemenus=[dict(type="buttons", direction="right", buttons=buttons, showactive=True,
+                                        x=1, xanchor="right", y=1, yanchor="bottom", pad=dict(b=26),
+                                        bgcolor="white", bordercolor=GRID, font=dict(color=INK))])
     return fig
 
 
-def capacity(runs: dict[str, Run]) -> go.Figure:
+def capacity(runs: dict[str, Run], reference: str) -> go.Figure:
     """Plant in service each year, by technology."""
-    return _stacked(runs, {"": lambda y: y.capacity_mw}, "MW in service")
+    return _stacked(runs, reference, {"": lambda y: y.capacity_mw}, "MW in service")
 
 
-def generation(runs: dict[str, Run]) -> go.Figure:
+def generation(runs: dict[str, Run], reference: str) -> go.Figure:
     """Energy supplied each year, by technology."""
-    return _stacked(runs, {"": lambda y: y.generation_mwh}, "GWh supplied", scale=1e3)
+    return _stacked(runs, reference, {"": lambda y: y.generation_mwh}, "GWh supplied", scale=1e3)
 
 
-def committed(runs: dict[str, Run]) -> go.Figure:
+def committed(runs: dict[str, Run], reference: str) -> go.Figure:
     """Megawatts committed each year by technology, with plant bought by tender hatched."""
-    return _stacked(runs, {"": lambda y: y.built_mw, "/": lambda y: y.bought_mw}, "MW committed")
+    return _stacked(runs, reference, {"": lambda y: y.built_mw, "/": lambda y: y.bought_mw}, "MW committed")
 
 
 def _lines(runs: dict[str, Run], pick, unit: str, hover: str) -> go.Figure:
     """One line a run through a yearly figure, on a value axis from zero."""
     fig = go.Figure()
+    colour = _colours(runs)
     for name, result in runs.items():
         fig.add_trace(go.Scatter(x=[y.year for y in result.years], y=[pick(y) for y in result.years],
-                                 name=CASE.get(name, name), mode="lines+markers",
-                                 line=dict(color=CASE_COLOUR.get(name, INK), width=2.5), hovertemplate=hover))
+                                 name=name, mode="lines+markers",
+                                 line=dict(color=colour[name], width=2.5), hovertemplate=hover))
     fig.update_yaxes(rangemode="tozero")
     return _finish(fig, HEIGHT, unit)
 
@@ -160,10 +191,11 @@ def renewables(runs: dict[str, Run]) -> go.Figure:
 def reliability(runs: dict[str, Run]) -> go.Figure:
     """Unmet demand in each year as a share of demand, against the reliability standard."""
     fig = go.Figure()
+    colour = _colours(runs)
     for name, result in runs.items():
         share = [100.0 * y.unserved_mwh / (y.served_mwh + y.unserved_mwh) for y in result.years]
-        fig.add_trace(go.Bar(x=[y.year for y in result.years], y=share, name=CASE.get(name, name),
-                             marker_color=CASE_COLOUR.get(name, INK), hovertemplate="%{y:.4f}%"))
+        fig.add_trace(go.Bar(x=[y.year for y in result.years], y=share, name=name,
+                             marker_color=colour[name], hovertemplate="%{y:.4f}%"))
     standard = 100.0 * float(next(iter(runs.values())).settings.tender["reliability_standard"])
     fig.add_hline(y=standard, line=dict(color=INK, width=1.5, dash="dot"),
                   annotation_text="Reliability standard", annotation_position="top left")
@@ -175,11 +207,12 @@ def costs(runs: dict[str, Run]) -> go.Figure:
     """The bill, underwriting, the carbon price paid and the resource cost of each run, summed over its years."""
     fig = go.Figure()
     labels = ["The bill", "Underwriting", "Carbon price paid", "Resource cost"]
+    colour = _colours(runs)
     for name, result in runs.items():
         values = [result.bill / 1e9, result.underwriting_cost / 1e9, result.carbon_cost / 1e9,
                   result.resource_cost / 1e9]
-        fig.add_trace(go.Bar(x=labels, y=values, name=CASE.get(name, name),
-                             marker_color=CASE_COLOUR.get(name, INK), hovertemplate="$%{y:,.1f}bn"))
+        fig.add_trace(go.Bar(x=labels, y=values, name=name, marker_color=colour[name],
+                             hovertemplate="$%{y:,.1f}bn"))
     fig.update_layout(barmode="group")
     return _finish(fig, HEIGHT, "$bn over the run")
 
