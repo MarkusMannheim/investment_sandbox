@@ -25,7 +25,7 @@ day_start_hour = 0
 # from these, on a straight line between them, discounted at the plant's cost of capital
 years_ahead = [3, 6, 10]
 # The years after the last of them over which a plant's income moves to the cost of a new plant
-tail_years = 3
+tail_years = 10
 
 [investment]
 # How strongly the firms dislike risk. Zero is a firm that builds whatever breaks even.

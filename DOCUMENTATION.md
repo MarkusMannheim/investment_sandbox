@@ -43,7 +43,7 @@ Inside an outlook everything is known and the cheapest plant runs first, as in a
 
 The plant in a forecast year is the plant standing or already committed, less what will have retired, plus what other firms would add by then. The model works out what they add on each demand path, from the tenth year back. In the tenth year they add each technology until one megawatt more would not earn its cost of owning. In an earlier year they add as much as pays in that year, but no more of a technology than they hold in the year after, and nothing that could not be running by then if it were committed next year. They add more on a path where demand grows faster. They weigh no risk and count on no tender.
 
-Every firm uses the same forecast. What a firm takes from it is the income per megawatt that each technology would earn above its running cost in each year of its life, in each outlook. A year between two forecast years is read on a straight line between them, and a solar plant's first year, the second ahead, takes the third year's income. In a forecast year where others add a technology and are free to add more, the technology earns its cost of owning. It can earn more only in a year others cannot reach in time, or one where more plant would not pay later. After the tenth year a plant's income moves to its cost of owning over 3 years and stays there, because new plant keeps arriving while it pays.
+Every firm uses the same forecast. What a firm takes from it is the income per megawatt that each technology would earn above its running cost in each year of its life, in each outlook. A year between two forecast years is read on a straight line between them, and a solar plant's first year, the second ahead, takes the third year's income. In a forecast year where others add a technology and are free to add more, the technology earns its cost of owning. It can earn more only in a year others cannot reach in time, or one where more plant would not pay later. After the tenth year a plant's income moves to its cost of owning over 10 years and stays there. New plant keeps arriving while it pays, and a surplus of plant clears only as plant closes and demand grows.
 
 The firm judges a plant on the level yearly income worth as much as the income of its life, discounted at the cost of capital.
 
@@ -71,13 +71,13 @@ The table compares the two against firms with no caution.
 
 | | No caution | No caution, AEMO's rates by technology | Caution at 1 |
 | --- | --- | --- | --- |
-| Unmet demand (GWh) | 13.3 | 89.5 | 38.8 |
-| Years over the reliability standard (of 20) | 2 | 9 | 6 |
-| Resource cost ($bn) | 141.2 | 150.5 | 139.8 |
-| Gas committed (MW) | 14,190 | 12,547 | 13,563 |
-| Wind committed (MW) | 10,665 | 11,880 | 10,850 |
+| Unmet demand (GWh) | 20.9 | 108.3 | 36.7 |
+| Years over the reliability standard (of 20) | 4 | 9 | 5 |
+| Resource cost ($bn) | 141.1 | 150.4 | 139.7 |
+| Gas committed (MW) | 13,493 | 13,318 | 13,632 |
+| Wind committed (MW) | 10,662 | 11,132 | 10,216 |
 
-With AEMO's rates the system costs $9.2bn more and leaves 89.5 GWh of demand unmet, against 13.3 GWh at the single rate. With caution it costs $1.4bn less and leaves 38.8 GWh unmet.
+With AEMO's rates the system costs $9.3bn more and leaves 108.3 GWh of demand unmet, against 20.9 GWh at the single rate. With caution it costs $1.4bn less and leaves 36.7 GWh unmet.
 
 The model keeps the single 7% and charges caution on top, so caution takes the place of the premium that differs by technology. The 7% still includes a general return for risk, so the two may overlap.
 
@@ -109,7 +109,7 @@ The tender keeps buying plant until the government's forecast meets the reliabil
 
 A contract fixes a plant's income in the years it covers, and the firm charges caution only on the years after it. A short contract leaves uncertain years to the market, and the firm counts them at the certain sum it would accept in their place. Its fixed sum is above the plant's cost of owning if those years are worth less than the plant costs in them, and below it if they are worth more.
 
-From 13 years ahead the forecast has every plant earning its cost of owning on every demand path. A contract of 10 years or more reaches that point for every bidder, so it leaves the firm no uncertain income and the fixed sum is the plant's cost of owning.
+From 20 years ahead the forecast has every plant earning its cost of owning on every demand path. A contract that runs to that point, or to the end of the plant's life, leaves the firm no uncertain income, and its fixed sum is the plant's cost of owning. That takes 14 years for combined cycle gas and 15 years for a gas peaker or a battery. The default of 12 years leaves each bidder a few years in which the demand paths have not yet met. The gap between them has narrowed by then, so little caution is left.
 
 The model puts no price on the risk the government carries under the contracts, and a longer contract moves more of that risk to the government.
 
@@ -131,19 +131,19 @@ The firms know the price and when it starts, as they know when coal closes. The 
 - Emissions are the tonnes of carbon dioxide equivalent from coal and gas. The emissions intensity divides them by the energy that coal, gas, wind and solar generated, and the renewable share is the part of that energy from wind and solar.
 - Megawatts committed are reported by technology, for the firms and for the tender.
 
-Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 38.8 GWh over the run, which is 0.0026% of demand, against a standard of 0.002%. It falls in seven of the 20 years, and six of them are over the standard. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $1.2bn with caution at 1.
+Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 36.7 GWh over the run, which is 0.0025% of demand, against a standard of 0.002%. It falls in seven of the 20 years, and five of them are over the standard. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $1.1bn with caution at 1.
 
-The bill and the resource cost can move apart. With caution at 1 the average price rises from $127 to $138 per megawatt hour and the bill from $187.8bn to $204.8bn, while the resource cost falls from $141.2bn to $139.8bn. Consumers pay more through high prices in the hours when supply is short.
+The bill and the resource cost can move apart. With caution at 1 the average price rises from $130 to $140 per megawatt hour and the bill from $192.9bn to $207.0bn, while the resource cost falls from $141.1bn to $139.7bn. Consumers pay more through high prices in the hours when supply is short.
 
 ## Settings to change
 
 | Setting | What it changes | What to look for |
 | --- | --- | --- |
-| Caution | How strongly the firms dislike risk | Unmet demand and the price are higher than at 0, and the resource cost is 1% to 2% lower |
+| Caution | How strongly the firms dislike risk | From a setting of 0.5, unmet demand and the price are higher than at 0, and the resource cost is 1% to 2% lower |
 | Demand path | Whether the low, central or high path arrives | How much is built and how much the contracts cost |
 | Seed | The weather year drawn for each year of the run | Prices and unmet demand change, and what is built changes little |
 | Bidders | The technologies that can bid in the tender | What the tender buys and whether it closes the gap |
-| Contract length | The years a contract fixes a plant's income for | Below 10 years the fixed sum moves away from the plant's cost of owning |
+| Contract length | The years a contract fixes a plant's income for | Below 15 years the fixed sum moves away from the plant's cost of owning |
 | Reliability standard | The unmet demand the government accepts in its forecast | How much the tender buys |
 | Carbon price | The share of the AER's value of emissions reduction that coal and gas pay on each tonne they emit | Emissions fall and wind and solar take a larger share of generation. The price and the resource cost rise |
 | First year of the carbon price | The year coal and gas start to pay it | The price enters the forecast 10 years before it starts |
