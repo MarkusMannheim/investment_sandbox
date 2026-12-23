@@ -18,6 +18,7 @@ class Stack:
     offer: np.ndarray               # the price each row offers at
     emissions: np.ndarray           # tonnes a megawatt hour from each row
     carbon_price: float             # $ a tonne in the stack's year
+    gas_price_change: float         # $ per gigajoule above the price the running costs are stated at, in the stack's year
     thermal_rows: int
     wind_mw: float
     solar_mw: float
@@ -29,17 +30,17 @@ class Stack:
     order: np.ndarray               # the rows in the order they are dispatched
 
 
-def offer_per_mwh(plant: TechCost | Unit, carbon_price: float) -> float:
-    """A plant's running cost a megawatt hour, with the carbon price on its emissions."""
-    return plant.srmc_per_mwh + plant.emissions_t_per_mwh * carbon_price
+def offer_per_mwh(plant: TechCost | Unit, carbon_price: float, gas_price_change: float) -> float:
+    """A plant's running cost a megawatt hour at the year's gas price, with the carbon price on its emissions."""
+    return plant.srmc_per_mwh + plant.gas_gj_per_mwh * gas_price_change + plant.emissions_t_per_mwh * carbon_price
 
 
 def build_stack(units: tuple[Unit, ...], year: int, settings: Settings, peak_mw: float) -> Stack:
     """The year's plant cheapest first, with demand response sized to the year's peak demand."""
-    carbon = settings.carbon_price(year)
+    carbon, gas = settings.carbon_price(year), settings.gas_price_change(year)
     live = [u for u in units if u.in_service(year)]
     thermal = sorted((u for u in live if not u.is_storage and not u.is_variable),
-                     key=lambda u: offer_per_mwh(u, carbon))
+                     key=lambda u: offer_per_mwh(u, carbon, gas))
     wind = tuple(u for u in live if u.technology == "wind")
     solar = tuple(u for u in live if u.technology == "solar")
     stores = tuple(u for u in live if u.is_storage)
@@ -50,13 +51,14 @@ def build_stack(units: tuple[Unit, ...], year: int, settings: Settings, peak_mw:
         raise ValueError("the dispatch takes batteries of one length only")
     response_mw = settings.demand_response_mw(year, peak_mw)
     available = [u.available_mw for u in thermal] + [t.share_of_response * response_mw for t in settings.dsr]
-    offer = [offer_per_mwh(u, carbon) for u in thermal] + [t.price_per_mwh for t in settings.dsr]
+    offer = [offer_per_mwh(u, carbon, gas) for u in thermal] + [t.price_per_mwh for t in settings.dsr]
     emissions = [u.emissions_t_per_mwh for u in thermal] + [0.0 for _ in settings.dsr]
     # A stable sort keeps plant ahead of demand response at one price
     order = np.argsort(np.array(offer, dtype=float), kind="stable")
     return Stack(
         thermal=tuple(thermal), available_mw=np.array(available, dtype=float),
         offer=np.array(offer, dtype=float), emissions=np.array(emissions, dtype=float), carbon_price=carbon,
+        gas_price_change=gas,
         thermal_rows=len(thermal),
         wind_mw=sum(u.capacity_mw for u in wind), solar_mw=sum(u.capacity_mw for u in solar),
         battery_mw=sum(mw for _, mw in groups), battery_groups=groups,
@@ -180,13 +182,13 @@ def dispatch_year(stack: Stack, demand: np.ndarray, wind_cf: np.ndarray,
 
 
 def rent_per_mw(price: np.ndarray, tech: TechCost | Unit, wind_cf: np.ndarray, solar_cf: np.ndarray,
-                carbon_price: float) -> float:
+                carbon_price: float, gas_price_change: float) -> float:
     """What one MW of plant, wind or solar would earn above its running cost at these prices, as a price-taker, per year."""
     if tech.technology == "wind":
         return float((wind_cf * price).sum())
     if tech.technology == "solar":
         return float((solar_cf * price).sum())
-    return float(tech.availability * np.maximum(price - offer_per_mwh(tech, carbon_price), 0.0).sum())
+    return float(tech.availability * np.maximum(price - offer_per_mwh(tech, carbon_price, gas_price_change), 0.0).sum())
 
 
 def battery_income_per_mw(dispatch: Dispatch, stack: Stack) -> dict[float, float]:

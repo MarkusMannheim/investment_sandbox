@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .config import TechCost, Unit
-from .forward import Forecast, View, central_path, life_weights, outlook_growth, year_ahead
-from .investment import block_mw, certainty_equivalent, coefficient, new_unit
+from .forward import Forecast, View, life_weights, outlooks, year_ahead
+from .investment import block_mw, certain, new_unit
 
 
 @dataclass(frozen=True)
@@ -36,7 +36,7 @@ class Contract:
 def income_under(tech: TechCost, view: View, contract_years: int) -> float:
     """What the forecast expects a megawatt to earn a year over the years a contract covers."""
     share = life_weights(tech)[:contract_years]
-    return float((share @ view.life[tech.technology][:contract_years]) @ view.weights) / float(share.sum())
+    return float(share @ view.combined[tech.technology][:contract_years] @ view.odds) / float(share.sum())
 
 
 def fixed_sum(tech: TechCost, view: View, caution: float, contract_years: int) -> float:
@@ -45,13 +45,12 @@ def fixed_sum(tech: TechCost, view: View, caution: float, contract_years: int) -
     if contract_years >= tech.life_years:
         return tech.fixed_cost_per_mw_year
     # The firm counts the years after the contract at their certain worth, and the fixed sums make up the rest of the plant's cost
-    rents, weights = view.by_path(share[contract_years:] @ view.life[tech.technology][contract_years:])
-    later = certainty_equivalent(rents, weights, coefficient(caution))
+    later = certain(tech, view, caution, contract_years)
     return (tech.fixed_cost_per_mw_year - later) / float(share[:contract_years].sum())
 
 
 def hold(market: Forecast, peak_mw: float, caution: float) -> tuple[list[Contract], bool, Forecast]:
-    """Buy blocks of plant, cheapest for consumers first, until unmet demand on the central demand path, with only committed plant counted, is back at the reliability standard."""
+    """Buy blocks of plant, cheapest for consumers first, until unmet demand on the central outlook, with only committed plant counted, is back at the reliability standard."""
     settings, year = market.settings, market.year
     standard = float(settings.tender["reliability_standard"])
     limit = int(settings.investment["max_blocks_per_year"])
@@ -61,9 +60,9 @@ def hold(market: Forecast, peak_mw: float, caution: float) -> tuple[list[Contrac
     term = {tech.technology: min(int(settings.tender["contract_years"]), tech.life_years) for tech in bidders}
     # The government reads the first year by which every bidder could be running
     ahead = max(tech.lead_years for tech in bidders)
-    growth = outlook_growth(settings, market.arriving)[[p.path for p in settings.growth].index(central_path(settings))]
+    central = outlooks(settings, market.arriving)[0][0]
     # Like AEMO's reliability forecast, it counts only plant standing or committed, not the plant the firms assume will come
-    read = lambda units: year_ahead(units, {}, year, ahead, market.average_mw, growth, settings, market.weather)
+    read = lambda units: year_ahead(units, {}, year, ahead, market.average_mw, central, settings, market.weather)
     reading = read(market.units)
     bought: list[Unit] = []
     stopped = False

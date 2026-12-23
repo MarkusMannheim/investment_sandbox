@@ -45,6 +45,17 @@ reliability_standard = 0.00002
 # How many years a contract fixes a plant's income for
 contract_years = 12
 
+[gas]
+# The gas price in the run, in dollars per gigajoule
+price_per_gj = 13.0
+# The gas price at which the running costs of gas plant in fleet.csv and tech_costs.csv are stated.
+# It is AEMO's Step Change path for New South Wales, averaged over 20 years and rounded
+running_costs_at_per_gj = 13.0
+# How far below and above the run's price the forecast's low and high gas price outlooks sit,
+# in dollars per gigajoule. Both are stylised
+outlook_below_per_gj = 3.0
+outlook_above_per_gj = 6.0
+
 [carbon]
 # The carbon price as a share of the AER's value of emissions reduction. Zero is no price
 share = 0.0

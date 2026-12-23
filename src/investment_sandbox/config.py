@@ -16,6 +16,7 @@ SECTIONS = {
     "forward": {"years_ahead", "tail_years"},
     "investment": {"caution", "block_fraction_of_peak", "max_blocks_per_year"},
     "tender": {"technologies", "reliability_standard", "contract_years"},
+    "gas": {"price_per_gj", "running_costs_at_per_gj", "outlook_below_per_gj", "outlook_above_per_gj"},
     "carbon": {"share", "first_year"},
 }
 
@@ -51,6 +52,8 @@ class Unit:
     emissions_t_per_mwh: float = 0.0
     # Zero for plant standing at the start, whose capital is already spent
     annual_capital_per_mw: float = 0.0
+    # The gas burnt for each megawatt hour, and zero for plant that burns none
+    gas_gj_per_mwh: float = 0.0
 
     @property
     def available_mw(self) -> float:
@@ -82,6 +85,8 @@ class TechCost:
     life_years: int
     duration_h: float | None
     emissions_t_per_mwh: float
+    # The gas burnt for each megawatt hour, and zero for plant that burns none
+    gas_gj_per_mwh: float = 0.0
 
     @property
     def crf(self) -> float:
@@ -118,6 +123,7 @@ class Settings:
     forward: dict[str, Any]
     investment: dict[str, Any]
     tender: dict[str, Any]
+    gas: dict[str, Any]
     carbon: dict[str, Any]
     fleet: tuple[Unit, ...] = field(repr=False, default=())
     dsr: tuple[DsrTier, ...] = field(repr=False, default=())
@@ -138,6 +144,11 @@ class Settings:
     def years(self) -> range:
         start = int(self.time["start_year"])
         return range(start, start + int(self.time["years"]))
+
+    def gas_price_change(self, year: int) -> float:
+        """How far the gas price in a year is from the price at which the running costs of gas plant are stated, $ per gigajoule."""
+        # One price for every year, where AEMO's workbook gives a path by year
+        return float(self.gas["price_per_gj"]) - float(self.gas["running_costs_at_per_gj"])
 
     def carbon_price(self, year: int) -> float:
         """What coal and gas pay a tonne of emissions in a year: a share of the AER's value from the start year."""
@@ -190,6 +201,7 @@ def load_settings(overrides: dict[str, dict[str, Any]] | None = None) -> Setting
             fom_per_kw_year=_num(r, "fom_per_kw_year", 0.0),
             duration_h=_num(r, "duration_h"),
             emissions_t_per_mwh=float(r["emissions_t_per_mwh"]),
+            gas_gj_per_mwh=_num(r, "gas_gj_per_mwh", 0.0),
         )
         for r in read_csv("fleet.csv")
     )
@@ -210,6 +222,7 @@ def load_settings(overrides: dict[str, dict[str, Any]] | None = None) -> Setting
             life_years=int(_num(r, "life_years", 25)),
             duration_h=_num(r, "duration_h"),
             emissions_t_per_mwh=float(r["emissions_t_per_mwh"]),
+            gas_gj_per_mwh=_num(r, "gas_gj_per_mwh", 0.0),
         )
         for r in read_csv("tech_costs.csv")
     )
@@ -220,6 +233,8 @@ def load_settings(overrides: dict[str, dict[str, Any]] | None = None) -> Setting
     )
     emissions_value = {int(r["year"]): float(r["value_per_tonne"]) for r in read_csv("carbon_price.csv")}
     response_share = {int(r["year"]): float(r["percent_of_peak"]) / 100 for r in read_csv("demand_response.csv")}
+    if len(growth) != 3:
+        raise ValueError("the forecast needs three demand paths: a low, a central and a high")
     total = sum(g.weight for g in growth)
     if abs(total - 1.0) > 1e-3:
         raise ValueError(f"growth path weights sum to {total}, not 1")
@@ -236,6 +251,8 @@ def load_settings(overrides: dict[str, dict[str, Any]] | None = None) -> Setting
         raise ValueError("the forecast's years ahead must be whole years in rising order")
     if int(raw["forward"]["tail_years"]) < 1:
         raise ValueError("a plant's income must take at least one year to reach the cost of a new plant")
+    if min(float(raw["gas"][key]) for key in SECTIONS["gas"]) < 0:
+        raise ValueError("the gas price and the outlooks' distance from it cannot be negative")
     if float(raw["carbon"]["share"]) < 0:
         raise ValueError("the carbon price cannot be a negative share of the AER's value")
     if int(raw["carbon"]["first_year"]) < min(emissions_value):
@@ -246,7 +263,7 @@ def load_settings(overrides: dict[str, dict[str, Any]] | None = None) -> Setting
     return Settings(
         market=raw["market"], time=raw["time"], demand=raw["demand"],
         storage=raw["storage"], forward=raw["forward"], investment=raw["investment"],
-        tender=raw["tender"], carbon=raw["carbon"],
+        tender=raw["tender"], gas=raw["gas"], carbon=raw["carbon"],
         fleet=fleet, dsr=dsr, tech_costs=tech_costs, growth=growth, emissions_value=emissions_value,
         response_share=response_share,
     )

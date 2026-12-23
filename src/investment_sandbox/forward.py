@@ -1,9 +1,9 @@
-"""The forecast: on each demand path, the plant others add in the years ahead until no more pays, and what a megawatt committed now would earn over its life."""
+"""The forecast: on each outlook, the plant others add in the years ahead until no more pays, and what a megawatt committed now would earn over its life."""
 
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cached_property
 from typing import Callable
 
@@ -24,17 +24,56 @@ CLOSE_ENOUGH = 0.01
 WORKERS = ThreadPoolExecutor()
 
 
+# The outlook in which every variable takes its central case
+CENTRAL = "central"
+# The odds of the low, central and high cases of a variable whose cases are equally likely
+EVEN = (1 / 3, 1 / 3, 1 / 3)
+
+
+@dataclass(frozen=True)
+class Outlook:
+    """One future the forecast dispatches in every weather year: the central one, or one variable's low or high case with every other variable central."""
+
+    name: str
+    annual_growth: float
+    gas_price_per_gj: float
+
+    def settings(self, run: Settings) -> Settings:
+        """The run's settings with this outlook's gas price."""
+        if self.gas_price_per_gj == float(run.gas["price_per_gj"]):
+            return run
+        return replace(run, gas={**run.gas, "price_per_gj": self.gas_price_per_gj})
+
+
+@dataclass(frozen=True)
+class Variable:
+    """One thing the outlooks differ by, with its low and high outlooks and the odds of its low, central and high cases."""
+
+    name: str
+    low: Outlook
+    high: Outlook
+    odds: tuple[float, float, float]
+
+
 @dataclass(frozen=True)
 class Future:
-    growth_path: str
+    outlook: str
     annual_growth: float
     weather_year: int
-    weight: float
+
+
+@dataclass(frozen=True)
+class Spread:
+    """Where one variable's cases sit among a view's futures, and what each of those futures weighs."""
+
+    variable: str
+    futures: np.ndarray     # the positions of its low, central and high outlooks' futures, in that order
+    weights: np.ndarray     # each of those futures' share of the variable's odds
 
 
 @dataclass(frozen=True)
 class Ahead:
-    """One year ahead on one demand path, with one entry a weather year in every array."""
+    """One year ahead on one outlook, with one entry a weather year in every array."""
 
     rents: dict[str, np.ndarray]        # technology -> $ per MW above running cost in the year
     unserved_mwh: np.ndarray
@@ -52,37 +91,79 @@ class Ahead:
 
 @dataclass(frozen=True)
 class View:
-    """What a megawatt of each technology committed in a year is forecast to earn, with one entry an outlook in every array."""
+    """What a megawatt of each technology committed in a year is forecast to earn, with one entry a future in every array."""
 
     year: int
     futures: tuple[Future, ...]
-    weights: np.ndarray
-    life: dict[str, np.ndarray]         # technology -> (year of the plant's life, outlook), $ per MW above running cost
+    spreads: tuple[Spread, ...]
+    life: dict[str, np.ndarray]         # technology -> (year of the plant's life, future), $ per MW above running cost
     rents: dict[str, np.ndarray]        # technology -> the level yearly income worth as much as the life's
-    others: dict[str, dict[int, dict[str, float]]]      # demand path -> years ahead -> technology -> MW others have added by then
+    others: dict[str, dict[int, dict[str, float]]]      # outlook -> years ahead -> technology -> MW others have added by then
 
-    def expected(self, technology: str) -> float:
-        return float(self.rents[technology] @ self.weights)
+    def cases(self, spread: Spread, values: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """A variable's low, central and high cases of a future array, each averaged over its weather years, with the odds of each."""
+        held = values[..., spread.futures] * spread.weights
+        odds = spread.weights.reshape(3, -1).sum(axis=1)
+        return held.reshape(*held.shape[:-1], 3, -1).sum(axis=-1) / odds, odds
 
-    def by_path(self, values: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        """Each demand path's average of an outlook array over its weather years, with the path's weight."""
-        paths = list(dict.fromkeys(f.growth_path for f in self.futures))
-        index = np.array([paths.index(f.growth_path) for f in self.futures])
-        weights = np.bincount(index, weights=self.weights)
-        return np.bincount(index, weights=self.weights * values) / weights, weights
+    def combinations(self, values: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """Every combination of the variables' cases of a year's incomes, filled in from the outlooks dispatched, with the odds of each."""
+        by_variable = [self.cases(spread, values) for spread in self.spreads]
+        central = by_variable[0][0][..., 1:2]
+        # A case that lowers the year's income leaves the same share of it at every case of the other variables,
+        # and a case that raises it adds the same sum
+        rises, left, odds = np.zeros_like(central), np.ones_like(central), np.ones(1)
+        for cases, case_odds in by_variable:
+            share = np.divide(cases, central, out=np.ones_like(cases), where=central > 0)
+            rises = (rises[..., :, None] + np.maximum(cases - central, 0.0)[..., None, :]).reshape(*central.shape[:-1], -1)
+            left = (left[..., :, None] * np.minimum(share, 1.0)[..., None, :]).reshape(*central.shape[:-1], -1)
+            odds = (odds[:, None] * case_odds[None, :]).ravel()
+        return (central + rises) * left, odds
+
+    @cached_property
+    def odds(self) -> np.ndarray:
+        """The odds of each combination of the variables' cases."""
+        return self.combinations(np.zeros(len(self.futures)))[1]
+
+    @cached_property
+    def combined(self) -> dict[str, np.ndarray]:
+        """Each technology's income in each year of its life on every combination of the variables' cases."""
+        return {name: self.combinations(life)[0] for name, life in self.life.items()}
+
+    def expected_of(self, values: np.ndarray) -> float:
+        """What the forecast expects of a year's incomes, over every combination of the variables' cases."""
+        income, odds = self.combinations(values)
+        return float(income @ odds)
+
+    def level(self, tech: TechCost) -> np.ndarray:
+        """The level yearly income worth as much as the plant's life, on every combination of the variables' cases."""
+        return life_weights(tech) @ self.combined[tech.technology]
+
+    def expected(self, tech: TechCost) -> float:
+        return float(self.level(tech) @ self.odds)
 
 
 def outlook_growth(settings: Settings, arriving: float | None = None) -> list[float]:
-    """Each demand outlook's growth rate, with the paths' spread centred on the growth that is arriving."""
+    """Each demand path's growth rate, with the paths' spread centred on the growth that is arriving."""
     rates = [path.annual_growth for path in settings.growth]
     shift = 0.0 if arriving is None else arriving - float(np.median(rates))
     return [rate + shift for rate in rates]
 
 
-def central_path(settings: Settings) -> str:
-    """The demand path whose growth is nearest the middle of the paths', which the forecast centres on the growth that is arriving."""
-    middle = float(np.median([path.annual_growth for path in settings.growth]))
-    return min(settings.growth, key=lambda path: abs(path.annual_growth - middle)).path
+def outlooks(settings: Settings, arriving: float | None = None) -> tuple[tuple[Outlook, ...], tuple[Variable, ...]]:
+    """The outlooks the forecast dispatches, the central one first, and the variables they differ by."""
+    rate = dict(zip((path.path for path in settings.growth), outlook_growth(settings, arriving)))
+    low, middle, high = sorted(settings.growth, key=lambda path: path.annual_growth)
+    price = float(settings.gas["price_per_gj"])
+    central = Outlook(CENTRAL, rate[middle.path], price)
+    demand = Variable("demand", replace(central, name="demand_low", annual_growth=rate[low.path]),
+                      replace(central, name="demand_high", annual_growth=rate[high.path]),
+                      (low.weight, middle.weight, high.weight))
+    below, above = float(settings.gas["outlook_below_per_gj"]), float(settings.gas["outlook_above_per_gj"])
+    gas = Variable("gas", replace(central, name="gas_low", gas_price_per_gj=max(price - below, 0.0)),
+                   replace(central, name="gas_high", gas_price_per_gj=price + above), EVEN)
+    variables = (demand, gas)
+    return (central,) + tuple(outlook for variable in variables for outlook in (variable.low, variable.high)), variables
 
 
 def life_weights(tech: TechCost) -> np.ndarray:
@@ -92,7 +173,7 @@ def life_weights(tech: TechCost) -> np.ndarray:
 
 
 def life_income(tech: TechCost, years: list[int], incomes: np.ndarray, tail_years: int) -> np.ndarray:
-    """A plant's income in each year of its life, from its income in the forecast years, with one column an outlook."""
+    """A plant's income in each year of its life, from its income in the forecast years, with one column a future."""
     life = np.arange(tech.lead_years, tech.lead_years + tech.life_years)
     # A year between two forecast years is read on a straight line between them
     income = np.array([np.interp(life, years, column) for column in incomes.T]).T
@@ -102,13 +183,14 @@ def life_income(tech: TechCost, years: list[int], incomes: np.ndarray, tail_year
 
 
 def year_ahead(units: tuple[Unit, ...], others: dict[str, float], year: int, ahead: int, average_mw: float,
-               growth: float, settings: Settings, weather: Weather) -> Ahead:
-    """Dispatch one year ahead on one demand path in every weather year and work out what a megawatt of each technology would earn."""
+               outlook: Outlook, settings: Settings, weather: Weather) -> Ahead:
+    """Dispatch one year ahead on one outlook in every weather year and work out what a megawatt of each technology would earn."""
+    settings = outlook.settings(settings)
     target = year + ahead
-    average = average_mw * (1.0 + growth) ** ahead
+    average = average_mw * (1.0 + outlook.annual_growth) ** ahead
     fleet = units + tuple(
         Unit(f"others_{t.technology}", t.technology, others[t.technology], t.availability, t.srmc_per_mwh, target,
-             target + 1, t.fom_per_kw_year, t.duration_h, t.emissions_t_per_mwh)
+             target + 1, t.fom_per_kw_year, t.duration_h, t.emissions_t_per_mwh, gas_gj_per_mwh=t.gas_gj_per_mwh)
         for t in settings.tech_costs if others.get(t.technology, 0.0) > 0)
     # A battery is priced on what batteries of its length earn, so a length not yet in the fleet gets one megawatt
     lengths = {u.duration_h for u in fleet if u.is_storage and u.in_service(target)}
@@ -123,7 +205,8 @@ def year_ahead(units: tuple[Unit, ...], others: dict[str, float], year: int, ahe
         result = dispatch_year(stack, demand, weather.wind_cf[w], weather.solar_cf[w], settings)
         stored = battery_income_per_mw(result, stack)
         rents = [stored[tech.duration_h] if tech.duration_h
-                 else rent_per_mw(result.price, tech, weather.wind_cf[w], weather.solar_cf[w], stack.carbon_price)
+                 else rent_per_mw(result.price, tech, weather.wind_cf[w], weather.solar_cf[w], stack.carbon_price,
+                                  stack.gas_price_change)
                  for tech in settings.tech_costs]
         return rents, result.unserved_mwh, float(demand.sum())
 
@@ -168,7 +251,7 @@ def settle(look: Callable[[dict[str, float]], Ahead], open_to: list[TechCost], s
 
 @dataclass(frozen=True)
 class Forecast:
-    """A year's forecast: the plant committed, the plant others add on each demand path, and each year ahead dispatched."""
+    """A year's forecast: the plant committed, the plant others add on each outlook, and each year ahead dispatched."""
 
     units: tuple[Unit, ...]
     year: int
@@ -176,13 +259,13 @@ class Forecast:
     settings: Settings
     weather: Weather
     arriving: float | None
-    others: tuple[dict[int, dict[str, float]], ...]     # demand path -> years ahead -> technology -> MW others have added by then
-    aheads: tuple[dict[int, Ahead], ...]                # demand path -> years ahead -> that year dispatched
+    others: tuple[dict[int, dict[str, float]], ...]     # outlook -> years ahead -> technology -> MW others have added by then
+    aheads: tuple[dict[int, Ahead], ...]                # outlook -> years ahead -> that year dispatched
 
     def adding(self, unit: Unit) -> Forecast:
         """The forecast with one more plant committed, which takes the place of as much of its technology as others would have added."""
         others, aheads = [], []
-        for growth, added, dispatched in zip(outlook_growth(self.settings, self.arriving), self.others, self.aheads):
+        for outlook, added, dispatched in zip(outlooks(self.settings, self.arriving)[0], self.others, self.aheads):
             fewer, again = {}, {}
             for ahead, mw in added.items():
                 running = unit.in_service(self.year + ahead)
@@ -190,7 +273,7 @@ class Forecast:
                 fewer[ahead] = {**mw, unit.technology: mw.get(unit.technology, 0.0) - displaced}
                 # Where others would have added as much, the fleet is the same and the year stands as dispatched
                 again[ahead] = (
-                    year_ahead(self.units + (unit,), fewer[ahead], self.year, ahead, self.average_mw, growth,
+                    year_ahead(self.units + (unit,), fewer[ahead], self.year, ahead, self.average_mw, outlook,
                                self.settings, self.weather)
                     if running and displaced < unit.capacity_mw else dispatched[ahead])
             others.append(fewer)
@@ -200,45 +283,51 @@ class Forecast:
 
     @cached_property
     def view(self) -> View:
-        """What a megawatt of each technology committed now would earn over its life in each outlook."""
-        settings = self.settings
+        """What a megawatt of each technology committed now would earn over its life in each future."""
+        settings, count = self.settings, len(self.weather)
         years = [int(k) for k in settings.forward["years_ahead"]]
-        futures = tuple(Future(path.path, growth, weather_year, path.weight / len(self.weather))
-                        for path, growth in zip(settings.growth, outlook_growth(settings, self.arriving))
-                        for weather_year in self.weather.years)
-        weights = np.array([f.weight for f in futures])
+        lineup, variables = outlooks(settings, self.arriving)
+        futures = tuple(Future(outlook.name, outlook.annual_growth, weather_year)
+                        for outlook in lineup for weather_year in self.weather.years)
+        place = {outlook.name: at for at, outlook in enumerate(lineup)}
+        spreads = []
+        for variable in variables:
+            at = np.concatenate([place[name] * count + np.arange(count)
+                                 for name in (variable.low.name, CENTRAL, variable.high.name)])
+            weights = np.repeat(np.array(variable.odds) / count, count)
+            spreads.append(Spread(variable.name, at, weights / weights.sum()))
         life, rents = {}, {}
         for tech in settings.tech_costs:
             name = tech.technology
             incomes = np.array([np.concatenate([dispatched[k].rents[name] for dispatched in self.aheads]) for k in years])
             # Others add a technology until it earns its cost, so it earns its cost wherever they add some and are free to add more
-            for path, added in enumerate(self.others):
+            for at, added in enumerate(self.others):
                 for row, k in enumerate(years):
                     most = added[years[row + 1]].get(name, 0.0) if row + 1 < len(years) else float("inf")
                     if 0.0 < added[k].get(name, 0.0) < most:
-                        incomes[row, path * len(self.weather):(path + 1) * len(self.weather)] = tech.fixed_cost_per_mw_year
+                        incomes[row, at * count:(at + 1) * count] = tech.fixed_cost_per_mw_year
             life[name] = life_income(tech, years, incomes, int(settings.forward["tail_years"]))
             rents[name] = life_weights(tech) @ life[name]
-        others = {path.path: added for path, added in zip(settings.growth, self.others)}
-        return View(self.year, futures, weights / weights.sum(), life, rents, others)
+        others = {outlook.name: added for outlook, added in zip(lineup, self.others)}
+        return View(self.year, futures, tuple(spreads), life, rents, others)
 
 
 def forecast(units: tuple[Unit, ...], year: int, average_mw: float, block_mw: float, settings: Settings,
              weather: Weather, arriving: float | None = None, last: Forecast | None = None) -> Forecast:
-    """Forecast each year ahead on each demand path, with the plant others would add by the last year arriving as early as it pays."""
+    """Forecast each year ahead on each outlook, with the plant others would add by the last year arriving as early as it pays."""
     years = [int(k) for k in settings.forward["years_ahead"]]
     others, aheads = [], []
-    for path, growth in enumerate(outlook_growth(settings, arriving)):
+    for at, outlook in enumerate(outlooks(settings, arriving)[0]):
         added: dict[int, dict[str, float]] = {}
         dispatched: dict[int, Ahead] = {}
         most = None
         # The last year is settled first, and each year before it holds no more of a technology than the year after
         for ahead in reversed(years):
-            look = lambda extra: year_ahead(units, extra, year, ahead, average_mw, growth, settings, weather)
+            look = lambda extra: year_ahead(units, extra, year, ahead, average_mw, outlook, settings, weather)
             # Plant others commit next year at the earliest can run a year after its lead time
             open_to = [t for t in settings.tech_costs if t.lead_years < ahead]
             # The search starts from last year's forecast of the same year where there is one, and from the year after otherwise
-            before = None if last is None else last.others[path].get(ahead + 1, last.others[path][ahead])
+            before = None if last is None else last.others[at].get(ahead + 1, last.others[at][ahead])
             start = before if before is not None else most or {}
             first = WARM_STEP if before is not None or most is not None else COLD_STEP
             added[ahead], dispatched[ahead] = settle(look, open_to, start, most, first * block_mw, LAST_STEP * block_mw,

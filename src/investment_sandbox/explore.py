@@ -10,7 +10,8 @@ from .weather import load_weather
 
 FEWEST_RUNS, MOST_RUNS = 2, 5
 # The settings a run in the notebook can change, by the notebook's names for them
-SETTINGS = ("caution", "tender", "bidders", "contract_years", "reliability_standard", "carbon_price", "carbon_from")
+SETTINGS = ("caution", "tender", "bidders", "contract_years", "reliability_standard", "gas_price", "carbon_price",
+            "carbon_from")
 TECHNOLOGY = {"coal": "Coal", "ccgt": "Combined cycle gas", "ocgt": "Gas peakers", "wind": "Wind",
               "solar": "Solar", "battery_4h": "Four-hour batteries",
               "demand_response": "Demand response"}
@@ -66,6 +67,7 @@ def settings_of(chosen: dict[str, Any]) -> Settings:
         "investment": {"caution": chosen["caution"]},
         "tender": {"technologies": chosen["bidders"], "contract_years": chosen["contract_years"],
                    "reliability_standard": chosen["reliability_standard"] / 100},
+        "gas": {"price_per_gj": chosen["gas_price"]},
         "carbon": {"share": chosen["carbon_price"] / 100, "first_year": chosen["carbon_from"]},
     })
 

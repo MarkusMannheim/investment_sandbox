@@ -1,4 +1,4 @@
-"""The investment decision: a firm builds when the certain sum it would accept for a plant's uncertain income covers the plant's cost."""
+"""The investment decision: a firm builds when the certainty equivalent of a plant's uncertain income covers the plant's cost."""
 
 from __future__ import annotations
 
@@ -57,15 +57,20 @@ class Test:
         return self.certainty_equivalent - self.fixed_cost
 
 
+def certain(tech: TechCost, view: View, caution: float, contract_years: int = 0) -> float:
+    """The certainty equivalent of a plant's income in the years no contract covers, with caution charged once over every combination of the variables' cases."""
+    share, incomes = life_weights(tech)[contract_years:], view.combined[tech.technology][contract_years:]
+    # Good and bad weather years average out over a plant's life, so caution is charged on the cases alone
+    return certainty_equivalent(share @ incomes, view.odds, coefficient(caution))
+
+
 def appraise(tech: TechCost, view: View, caution: float, contract_years: int = 0) -> Test:
-    """Test a technology against its hurdle, with caution charged on its income across the demand paths in the years no contract covers."""
-    share, life = life_weights(tech), view.life[tech.technology]
+    """Test a technology against its hurdle, with caution charged on its income in the years no contract covers."""
+    share, incomes = life_weights(tech)[:contract_years], view.combined[tech.technology][:contract_years]
     # A contract fixes the income of the plant's first years, taken here at what the forecast expects of them
-    covered = float((share[:contract_years] @ life[:contract_years]) @ view.weights)
-    # Good and bad weather years average out over a plant's life, so caution is charged on the demand paths alone
-    later, weights = view.by_path(share[contract_years:] @ life[contract_years:])
-    ce = covered + certainty_equivalent(later, weights, coefficient(caution))
-    return Test(tech.technology, tech.fixed_cost_per_mw_year, view.expected(tech.technology), ce, contract_years)
+    covered = float(share @ incomes @ view.odds)
+    ce = covered + certain(tech, view, caution, contract_years)
+    return Test(tech.technology, tech.fixed_cost_per_mw_year, view.expected(tech), ce, contract_years)
 
 
 def block_mw(peak_mw: float, settings: Settings) -> float:
@@ -80,6 +85,7 @@ def new_unit(tech: TechCost, name: str, mw: float, year: int) -> Unit:
                 srmc_per_mwh=tech.srmc_per_mwh, commissioned_year=start,
                 retirement_year=start + tech.life_years, fom_per_kw_year=tech.fom_per_kw_year,
                 duration_h=tech.duration_h, emissions_t_per_mwh=tech.emissions_t_per_mwh,
+                gas_gj_per_mwh=tech.gas_gj_per_mwh,
                 annual_capital_per_mw=tech.capex_per_kw * 1000.0 * tech.crf)
 
 
