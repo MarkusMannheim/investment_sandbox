@@ -2,7 +2,7 @@
 
 A firm in the model does not know what a new plant will earn, because it does not know how fast demand will grow or what gas will cost. The forecast gives it nine outlooks, one for each combination of three rates of demand growth and three gas prices, and treats the nine as equally likely. For each outlook the firm has the level yearly income, after running costs, that is worth as much as the plant's income over its life. A firm with no caution values the plant at the average of the nine. A cautious firm values it at less, because it gives more weight to the outlooks in which the plant earns little.
 
-The sum the firm would accept for certain in place of the nine incomes is called the certainty equivalent, and caution is how far it falls below the average. The firm builds the plant if the certainty equivalent covers the cost of owning it. Put the other way round, the average must cover the cost of owning plus caution. [How the model works](DOCUMENTATION.md#the-investment-hurdle) calls that sum the hurdle.
+The sum the firm would accept for certain in place of the nine incomes is called the certainty equivalent, and caution is how far it falls below the average. The firm builds the plant if the certainty equivalent covers the cost of owning it. Put the other way round, the average must cover the cost of owning plus caution. [How the model works](DOCUMENTATION.md#the-investment-hurdle) calls that sum the investment hurdle.
 
 ## The caution setting
 
@@ -72,7 +72,7 @@ Figures are rounded to the nearest $1,000, so an average, caution and the hurdle
 
 The peaker's average income is 1.23 times its cost of owning, but its certainty equivalent is 2% below that cost, so the firms build no peakers that year. Its nine incomes run from $136,000 to $636,000. The eight below the highest average $175,000, which is less than the cost of owning, and at a setting of 1 the firm gives the lowest incomes the most weight.
 
-Wind's income is spread less. Its nine incomes run from $261,000 to $365,000 against a cost of $303,000, and its caution is less than a tenth of the peaker's, so wind clears its hurdle in this forecast.
+Wind's income is spread less. Its nine incomes run from $261,000 to $365,000 against a cost of owning of $303,000, and its caution is less than a tenth of the peaker's, so wind clears its hurdle in this forecast.
 
 The chart shows each technology's certainty equivalent in the same forecast as a multiple of its cost of owning, as the caution setting rises from 0 to 2. A technology clears its hurdle while its line is above the cost of owning.
 

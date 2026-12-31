@@ -1,6 +1,6 @@
 # Investment sandbox
 
-A small agent-based model of an electricity market, in which firms decide what to build. It is designed to show how uncertainty shapes those decisions and how government contracts can change them. The model follows one region, hour by hour, for 20 years. A run takes about 2 minutes, depending on how many scenarios it tests.
+A small agent-based model of an electricity market, in which firms decide what to build. It is designed to show how uncertainty shapes those decisions and how government contracts can change them. The model follows one region, hour by hour, for 20 years. A run takes about 1 minute.
 
 A least-cost model asks what an electricity system *should* contain, and whatever is cheapest is built because something is assumed to build it. This model asks who *would* build it. It has no planner, and no one in it knows what the future will be. It plays out a year at a time, and each year the firms decide what to build using a forecast of what new plant might earn.
 
@@ -40,7 +40,7 @@ The model repeats five steps each year.
 
 ## Run it
 
-The model is run from a Python notebook. The button below opens it in Colab, which requires a Google account. The notebook runs the three cases under the default settings, which takes about 2 minutes, then shows the table and a set of charts.
+The model is run from a Python notebook. The button below opens it in Colab, which requires a Google account. The notebook runs the three cases under the default settings, which takes 3 to 4 minutes, then shows the table and a set of charts.
 
 [![Open the notebook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MarkusMannheim/investment_sandbox/blob/main/notebooks/investment_sandbox.ipynb)
 

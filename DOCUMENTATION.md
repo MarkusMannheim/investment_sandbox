@@ -127,7 +127,7 @@ The run's price is the central case of the forecast's three gas prices in every 
 
 ## The carbon price
 
-From a chosen year, coal and gas pay a carbon price on each tonne they emit, which adds to their running cost and so to their offer. The price is a share of the Australian Energy Regulator's value of emissions reduction, which in the model's dollars rises from $89 a tonne in 2027 to $344 in 2046. At 100% they pay the full value, and at 0%, the default, there is no price. A full price in 2030 adds $99 a megawatt hour to the offer of coal and $41 to that of a new combined cycle plant, which puts combined cycle gas ahead of coal in the stack. The money goes to the government and is reported as the carbon price paid.
+From a chosen year, coal and gas pay a carbon price on each tonne they emit, which adds to their running cost and so to their offer. The price is a share of the Australian Energy Regulator's value of emissions reduction, which in the model's dollars rises from $89 per tonne in 2027 to $344 in 2046. At 100% they pay the full value, and at 0%, the default, there is no price. A full price in 2030 adds $99 per megawatt hour to the offer of coal and $41 to that of a new combined cycle plant, which puts combined cycle gas ahead of coal in the stack. The money goes to the government and is reported as the carbon price paid.
 
 The firms know the price and when it starts, as they know when coal closes. The forecast looks 10 years ahead, so a price that starts in 2040 first enters it in 2030. The AER's values end in 2050, and the forecast holds the last of them in later years. Coal still closes on its fixed dates.
 
