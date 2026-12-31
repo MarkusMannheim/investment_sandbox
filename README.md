@@ -1,6 +1,6 @@
 # Investment sandbox
 
-A small agent-based model of an electricity market, in which firms decide what to build. It is designed to show how uncertainty shapes those decisions and how government contracts can change them. The model follows one region, hour by hour, for 20 years. A run takes about 40 seconds.
+A small agent-based model of an electricity market, in which firms decide what to build. It is designed to show how uncertainty shapes those decisions and how government contracts can change them. The model follows one region, hour by hour, for 20 years. A run takes about 2 minutes, depending on how many scenarios it tests.
 
 A least-cost model asks what an electricity system *should* contain, and whatever is cheapest is built because something is assumed to build it. This model asks who *would* build it. It has no planner, and no one in it knows what the future will be. It plays out a year at a time, and each year the firms decide what to build using a forecast of what new plant might earn.
 
@@ -15,14 +15,14 @@ The table compares three runs on the same demand and weather: firms with no caut
 
 | | No caution | Caution | Caution and tender |
 | --- | --- | --- | --- |
-| Unmet demand (GWh) | 27.4 | 54.3 | 15.6 |
-| Years with unmet demand (of 20) | 7 | 9 | 4 |
-| Average price paid ($/MWh) | 138 | 144 | 123 |
-| Consumers' bill ($bn) | 203.4 | 212.9 | 181.6 |
-| Cost of the tender's contracts during the run ($bn) | 0 | 0 | 10.3 |
-| Resource cost ($bn) | 140.5 | 139.7 | 140.5 |
+| Unmet demand (GWh) | 14.9 | 62.2 | 17.3 |
+| Years with unmet demand (of 20) | 3 | 10 | 3 |
+| Average price paid ($/MWh) | 126 | 143 | 118 |
+| Consumers' bill ($bn) | 185.8 | 212.9 | 174.2 |
+| Cost of the tender's contracts during the run ($bn) | 0 | 0 | 13.4 |
+| Resource cost ($bn) | 141.4 | 139.5 | 140.9 |
 
-Caution leaves more demand unmet and raises what consumers pay, while the system costs about 0.6% less to build and run. The tender reduces unmet demand, at a cost to the government that runs it.
+Caution leaves more demand unmet and raises what consumers pay, while the system costs 1.3% less to build and run. The tender reduces unmet demand, at a cost to the government that runs it.
 
 The numbers above will change depending on the model run and the parameters used.
 
@@ -40,7 +40,7 @@ The model repeats five steps each year.
 
 ## Run it
 
-The model is run from a Python notebook. The button below opens it in Colab, which requires a Google account. The notebook runs the three cases, which takes about 2 minutes, then shows the table and a set of charts.
+The model is run from a Python notebook. The button below opens it in Colab, which requires a Google account. The notebook runs the three cases under the default settings, which takes about 2 minutes, then shows the table and a set of charts.
 
 [![Open the notebook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MarkusMannheim/investment_sandbox/blob/main/notebooks/investment_sandbox.ipynb)
 
