@@ -35,7 +35,7 @@ The table shows the stack in 2027, the first year of the run, at the default gas
 
 ## The forecast and foresight
 
-The forecast looks 10 years ahead. It dispatches three of those years, the third, the sixth and the tenth, in five outlooks. The central outlook has demand growing at the rate that is arriving and gas at the run's price. Two outlooks change demand growth alone, to a slower and a faster rate, and two change the gas price alone, to a lower and a higher price. Each outlook is dispatched in three historical weather years.
+The forecast looks 10 years ahead. It dispatches three of those years, the third, the sixth and the tenth, in nine outlooks, one for each combination of three rates of demand growth and three gas prices. The central outlook has demand growing at the rate that is arriving and gas at the run's price. Each outlook is dispatched in three historical weather years.
 
 The three rates of demand growth are centred on the growth that is arriving. One is that rate, one is 1.4 percentage points a year slower and one 1.4 percentage points faster. On the central path, which grows 1.9% a year, they are 0.5%, 1.9% and 3.3%. They are treated as equally likely.
 
@@ -57,15 +57,7 @@ The firms here dislike risk. A firm values an uncertain income at the certain su
 
 A firm weighs two risks, how fast demand will grow and what gas will cost. A plant meets many weather years in its life and the good and bad ones average out, so the firm first averages each outlook's income over the three weather years.
 
-Three rates of demand growth and three gas prices make nine combinations, and the firm treats them as equally likely. The forecast dispatches five of them, the central outlook and the four that move one variable. It fills in the other four, in which both variables move, from those five.
-
-The four are filled in for each year of the plant's life. A case that lowers the year's income leaves a share of it, and it leaves the same share at every case of the other variable. If slow demand leaves 60% of the central outlook's income and dear gas leaves 20%, the two together leave 12%. A case that raises the year's income adds a sum, and it adds the same sum at every case of the other variable. Two rises are added together. Where one case raises the income and the other lowers it, the rise is added first and the fall then takes its share.
-
-Falls are taken as shares because two sums taken off together can leave a plant with less than nothing. Rises are added as sums because a rise can be many times the central outlook's income in a year when that income is small, and two such rises multiplied together would put the combination far above any income the forecast dispatched.
-
-The firm then tests the plant once on the nine combinations. The income it expects is their average. Its caution is the gap between that average and the certain sum it would accept in place of the nine.
-
-Filling in the four combinations is a stopgap, which a richer forecast is meant to replace. Dispatching all nine would take 1.8 times the computing. The filling in assumes that a case moves income by the same share, or the same sum, at every case of the other variable.
+The income the firm expects is the average of the nine outlooks. Its caution is the gap between that average and the certain sum it would accept in place of the nine.
 
 The default of 1 is a round number. [How caution decides what gets built](CAUTION.md) walks through the calculation using a forecast from the default run.
 
@@ -83,13 +75,13 @@ The table compares the two against firms with no caution.
 
 | | No caution | No caution, AEMO's rates by technology | Caution at 1 |
 | --- | --- | --- | --- |
-| Unmet demand (GWh) | 27.4 | 60.8 | 54.3 |
-| Years over the reliability standard (of 20) | 4 | 9 | 9 |
-| Resource cost ($bn) | 140.5 | 149.6 | 139.7 |
-| Gas committed (MW) | 13,484 | 13,130 | 13,654 |
-| Wind committed (MW) | 9,788 | 11,029 | 8,593 |
+| Unmet demand (GWh) | 14.9 | 34.2 | 62.2 |
+| Years over the reliability standard (of 20) | 3 | 5 | 10 |
+| Resource cost ($bn) | 141.4 | 150.0 | 139.5 |
+| Gas committed (MW) | 14,050 | 12,947 | 13,059 |
+| Wind committed (MW) | 9,668 | 10,385 | 11,046 |
 
-With AEMO's rates the system costs $9.1bn more and leaves 60.8 GWh of demand unmet, against 27.4 GWh at the single rate. With caution it costs $0.8bn less and leaves 54.3 GWh unmet.
+With AEMO's rates the system costs $8.7bn more and leaves 34.2 GWh of demand unmet, against 14.9 GWh at the single rate. With caution it costs $1.9bn less and leaves 62.2 GWh unmet.
 
 The model keeps the single 7% and charges caution on top, so caution takes the place of the premium that differs by technology. The 7% still includes a general return for risk, so the two may overlap.
 
@@ -151,15 +143,15 @@ The firms know the price and when it starts, as they know when coal closes. The 
 - Emissions are the tonnes of carbon dioxide equivalent from coal and gas. The emissions intensity divides them by the energy that coal, gas, wind and solar generated, and the renewable share is the part of that energy from wind and solar.
 - Megawatts committed are reported by technology, for the firms and for the tender.
 
-Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 54.3 GWh over the run, which is 0.0037% of demand, against a standard of 0.002%. It falls in nine of the 20 years, and all nine are over the standard. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $1.7bn with caution at 1.
+Unmet demand is small in energy, and it is best read against the reliability standard. With caution at 1 it is 62.2 GWh over the run, which is 0.0042% of demand, against a standard of 0.002%. It falls in 10 of the 20 years, and all 10 are over the standard. The resource cost leaves it out. Planning studies count it separately, at about $31,000 per megawatt hour for New South Wales in AEMO's inputs, which would put it at $1.9bn with caution at 1.
 
-The bill and the resource cost can move apart. With caution at 1 the average price rises from $138 to $144 per megawatt hour and the bill from $203.4bn to $212.9bn, while the resource cost falls from $140.5bn to $139.7bn. Consumers pay more through high prices in the hours when supply is short.
+The bill and the resource cost can move apart. With caution at 1 the average price rises from $126 to $143 per megawatt hour and the bill from $185.8bn to $212.9bn, while the resource cost falls from $141.4bn to $139.5bn. Consumers pay more through high prices in the hours when supply is short.
 
 ## Settings to change
 
 | Setting | What it changes | What to look for |
 | --- | --- | --- |
-| Caution | How strongly the firms dislike risk | From a setting of 0.5, unmet demand and the price are higher than at 0, and the resource cost is 0.6% to 0.9% lower |
+| Caution | How strongly the firms dislike risk | From a setting of 0.25, unmet demand and the price are higher than at 0, and the resource cost is 0.9% to 1.3% lower |
 | Demand path | Whether the low, central or high path arrives | How much is built and how much the contracts cost |
 | Seed | The weather year drawn for each year of the run | Prices and unmet demand change, and what is built changes little |
 | Bidders | The technologies that can bid in the tender | What the tender buys and whether it closes the gap |
@@ -182,7 +174,7 @@ It simplifies the market in these ways.
 - Storage is batteries of 4 hours, which move energy within a day. There is no pumped hydro and there are no dams.
 - The forecast's three demand paths keep the same spread and the same odds every year, whatever demand has done.
 - The forecast's three gas prices keep the same distances from the run's price and the same odds every year.
-- The forecast dispatches no outlook in which demand growth and the gas price both move. It fills those combinations in, as a stopgap, and gives all nine combinations the same odds, which treats the two variables as independent.
+- The forecast gives all nine outlooks the same odds, which treats demand growth and the gas price as independent.
 - The forecast dispatches three of the 10 years it looks ahead and reads the years between them on a straight line.
 - The other firms in the forecast weigh no risk and count on no tender, and a new plant takes the place only of plant of the same technology that they would have added.
 - The firms are identical. They share one forecast and one caution setting.

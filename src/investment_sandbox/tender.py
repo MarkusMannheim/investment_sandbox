@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .config import TechCost, Unit
-from .forward import Forecast, View, life_weights, outlooks, year_ahead
+from .forward import Forecast, View, central_outlook, life_weights, year_ahead
 from .investment import block_mw, certain, new_unit
 
 
@@ -36,7 +36,7 @@ class Contract:
 def income_under(tech: TechCost, view: View, contract_years: int) -> float:
     """What the forecast expects a megawatt to earn a year over the years a contract covers."""
     share = life_weights(tech)[:contract_years]
-    return float(share @ view.combined[tech.technology][:contract_years] @ view.odds) / float(share.sum())
+    return float(share @ view.yearly[tech.technology][:contract_years] @ view.odds) / float(share.sum())
 
 
 def fixed_sum(tech: TechCost, view: View, caution: float, contract_years: int) -> float:
@@ -60,7 +60,7 @@ def hold(market: Forecast, peak_mw: float, caution: float) -> tuple[list[Contrac
     term = {tech.technology: min(int(settings.tender["contract_years"]), tech.life_years) for tech in bidders}
     # The government reads the first year by which every bidder could be running
     ahead = max(tech.lead_years for tech in bidders)
-    central = outlooks(settings, market.arriving)[0][0]
+    central = central_outlook(settings, market.arriving)
     # Like AEMO's reliability forecast, it counts only plant standing or committed, not the plant the firms assume will come
     read = lambda units: year_ahead(units, {}, year, ahead, market.average_mw, central, settings, market.weather)
     reading = read(market.units)

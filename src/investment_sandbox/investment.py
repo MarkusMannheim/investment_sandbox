@@ -58,15 +58,15 @@ class Test:
 
 
 def certain(tech: TechCost, view: View, caution: float, contract_years: int = 0) -> float:
-    """The certainty equivalent of a plant's income in the years no contract covers, with caution charged once over every combination of the variables' cases."""
-    share, incomes = life_weights(tech)[contract_years:], view.combined[tech.technology][contract_years:]
-    # Good and bad weather years average out over a plant's life, so caution is charged on the cases alone
+    """The certainty equivalent of a plant's income in the years no contract covers, with caution charged once over the outlooks."""
+    share, incomes = life_weights(tech)[contract_years:], view.yearly[tech.technology][contract_years:]
+    # Good and bad weather years average out over a plant's life, so caution is charged on the outlooks alone
     return certainty_equivalent(share @ incomes, view.odds, coefficient(caution))
 
 
 def appraise(tech: TechCost, view: View, caution: float, contract_years: int = 0) -> Test:
     """Test a technology against its hurdle, with caution charged on its income in the years no contract covers."""
-    share, incomes = life_weights(tech)[:contract_years], view.combined[tech.technology][:contract_years]
+    share, incomes = life_weights(tech)[:contract_years], view.yearly[tech.technology][:contract_years]
     # A contract fixes the income of the plant's first years, taken here at what the forecast expects of them
     covered = float(share @ incomes @ view.odds)
     ce = covered + certain(tech, view, caution, contract_years)
