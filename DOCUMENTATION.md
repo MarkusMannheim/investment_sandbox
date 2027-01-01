@@ -167,7 +167,7 @@ This model is a much simplified version of a larger model of the whole National 
 
 It simplifies the market in these ways.
 
-- There is one region, with no network inside it and no interconnectors to other regions.
+- There is one region, with no network inside it and no interconnectors to other regions. No plant waits on transmission or a connection, and no output is curtailed by congestion.
 - Dispatch is hourly, and nothing limits how quickly a plant starts or changes its output.
 - The weather comes from three historical years.
 - The plant is 21 stylised stations, with five technologies to build.
@@ -177,9 +177,14 @@ It simplifies the market in these ways.
 - The forecast gives all nine outlooks the same odds, which treats demand growth and the gas price as independent.
 - The forecast dispatches three of the 10 years it looks ahead and reads the years between them on a straight line.
 - The other firms in the forecast weigh no risk and count on no tender, and a new plant takes the place only of plant of the same technology that they would have added.
+- Every outlook has coal closing on the same dates.
+- What a plant costs to build and the cost of capital are the same in every outlook.
+- No outlook has a tender in later years, or any other plant that a government underwrites or owns.
+- The market's rules are the same in every outlook and every year. The price cap and the reliability standard do not change, and no government caps the price of fuel or power.
 - The firms are identical. They share one forecast and one caution setting.
 - A firm judges each plant on its own income and ignores the rest of its portfolio. Whether a new plant would complement or undermine the income from what the firm already owns does not change that plant's hurdle.
 - Firms sell at the spot price alone. There is no market in contracts between generators and retailers.
 - The government has one instrument, a reliability tender held once a year.
+- No supply is held in reserve outside the market, and no station is kept open past its retirement date. Unmet demand above the reliability standard shows the years in which a government would have to step in by means like these.
 - Plant closes on its retirement date and never earlier because it is losing money.
 - Costs do not change during the run. A plant costs the same to build in 2046 as in 2027, and fuel prices do not move.
